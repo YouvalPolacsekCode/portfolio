@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { asset } from "@/lib/asset";
 import { VideoCamera } from "@phosphor-icons/react/dist/ssr";
 import type { Stat } from "@/lib/projects";
 
@@ -116,7 +117,7 @@ export function Figure({
     <figure className={className}>
       <div className="overflow-hidden border border-rule bg-raised">
         <Image
-          src={src}
+          src={asset(src)}
           alt={alt}
           width={width}
           height={height}

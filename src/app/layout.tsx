@@ -24,7 +24,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://youvalpolacsek.com"),
+  // Absolute base for OG and canonical URLs. Change this the day a custom
+  // domain is pointed here, at the same time as the basePath in next.config.
+  metadataBase: new URL("https://youvalpolacsekcode.github.io/portfolio/"),
   title: {
     default: "Youval Polacsek, Product Engineer",
     template: "%s · Youval Polacsek",

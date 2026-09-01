@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/site/Reveal";
@@ -50,7 +51,7 @@ export default function HomePage() {
           <div className="relative">
             <div className="overflow-hidden border border-rule bg-raised">
               <Image
-                src="/shots/define-full.jpg"
+                src={asset("/shots/define-full.jpg")}
                 alt="A photoreal apartment render inside the Define Your Home configurator, with twelve rooms revealed as puzzle pieces"
                 width={1600}
                 height={967}
@@ -64,7 +65,7 @@ export default function HomePage() {
                 inside the render's height instead of spilling past it. */}
             <div className="mt-4 w-[42%] overflow-hidden border border-rule bg-raised shadow-xl shadow-black/15 sm:mt-6 sm:w-[34%] lg:absolute lg:-bottom-8 lg:-left-8 lg:mt-0 lg:w-[33%]">
               <Image
-                src="/shots/ziggy-rooms-crop.jpg"
+                src={asset("/shots/ziggy-rooms-crop.jpg")}
                 alt="The Ziggy mobile app showing five rooms with live temperatures"
                 width={462}
                 height={585}
@@ -131,7 +132,7 @@ export default function HomePage() {
             >
               <div className="overflow-hidden border border-rule bg-raised">
                 <Image
-                  src="/shots/ziggy-device.png"
+                  src={asset("/shots/ziggy-device.png")}
                   alt={ziggy.coverAlt}
                   width={1400}
                   height={875}
@@ -240,7 +241,7 @@ export default function HomePage() {
               >
                 <div className="overflow-hidden border-b border-rule">
                   <Image
-                    src="/shots/define-room.jpg"
+                    src={asset("/shots/define-room.jpg")}
                     alt="A single living room zoomed in from the master apartment render, beside its configuration questions in Hebrew"
                     width={1600}
                     height={1000}
@@ -267,7 +268,7 @@ export default function HomePage() {
               >
                 <div className="overflow-hidden border-b border-rule">
                   <Image
-                    src="/shots/defensible-index.png"
+                    src={asset("/shots/defensible-index.png")}
                     alt="The Defensible curriculum index, listing seventeen modules across three parts"
                     width={1600}
                     height={942}

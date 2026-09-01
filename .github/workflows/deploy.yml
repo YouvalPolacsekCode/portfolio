@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+# Builds the static export and publishes it. Every push to main redeploys, so
+# the live site is always whatever main says. Runnable by hand from the Actions
+# tab too, which is the quickest way to re-publish without a code change.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: the job needs to read the repo and mint a Pages deployment,
+# nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race. A queued run waits rather than cancelling, so a
+# push that lands mid-deploy still ends up published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm ci` rather than `npm install`: installs exactly the lockfile, and
+      # fails loudly if package.json and the lock have drifted apart.
+      - run: npm ci
+
+      # The build is the gate. Lint and type errors fail the deploy instead of
+      # shipping a broken page.
+      - run: npx eslint src --max-warnings=0
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
