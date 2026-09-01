@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================================
+   PALETTE
+   One warm neutral family (paper / ink / terracotta). Chosen over the usual
+   cream-and-brass pairing so the page reads as printed matter rather than
+   artisan packaging: the ground is a warm grey-white, not a yellow cream,
+   and the accent is a saturated terracotta rather than a metallic brass.
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+   COLOR LOCK
+   The site accent (--accent) is the ONLY accent on shared pages (landing,
+   approach, about). Each project page overrides --accent exactly once, at its
+   root, so that page is internally locked to a single accent too. Nothing
+   else re-colours mid-page.
+
+   SHAPE LOCK
+   Figures, panels and sections are square (radius 0), for an editorial feel.
+   Interactive controls (buttons, chips, toggles) are full pills. Those are the
+   only two radii on the site.
+   ========================================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #faf8f4;
+  --paper-raised: #ffffff;
+  --band: #efece4;
+  --ink: #191713;
+  --ink-muted: #6b6459;
+  --ink-faint: #9c9488;
+  --rule: #e0dbd0;
+  --rule-strong: #cbc4b6;
+
+  --accent: #b0522a;
+  --accent-ink: #ffffff;
+  /* Only the strength lives here. The wash colour itself is mixed at the
+     element (see @theme inline below) so that a page overriding --accent
+     gets a matching wash. Declaring the mixed colour as a variable here
+     does NOT work: a custom property substitutes var() at its own
+     declaration, so it would freeze the root accent and every project page
+     would get terracotta callouts. */
+  --wash-strength: 11%;
+
+  /* Project identities. Used as the per-page --accent override, and as a
+     structural rule on each project's entry in the index. */
+  --ziggy: #0f6e68;
+  --jeff: #4741b5;
+  --define: #9a6a12;
+  --defensible: #a63a22;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #141310;
+    --paper-raised: #1c1a16;
+    --band: #201d18;
+    --ink: #f2efe8;
+    --ink-muted: #a49b8d;
+    --ink-faint: #756d61;
+    --rule: #2d2922;
+    --rule-strong: #423d33;
+
+    --accent: #e08a55;
+    --accent-ink: #1b1611;
+    --wash-strength: 16%;
+
+    --ziggy: #46b6ae;
+    --jeff: #948ff5;
+    --define: #d9a441;
+    --defensible: #e07254;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--paper-raised);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  /* `@theme inline` means utilities emit this expression verbatim, so the
+     mix is evaluated against whatever --accent is in scope on the element. */
+  --color-accent-wash: color-mix(
+    in srgb,
+    var(--accent) var(--wash-strength),
+    transparent
+  );
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* One focus treatment everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Display type. Playfair is a high-contrast face, so it wants tight
+     tracking at large sizes and real leading room for descenders. */
+  .display {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+  }
+
+  /* Italic emphasis inside display type: same family, never a second face.
+     Leading plus padding reserve keeps y/g/j/p/q descenders from clipping. */
+  .display em {
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.14;
+    padding-bottom: 0.06em;
+  }
+
+  .kicker {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    max-width: 62ch;
+  }
+
+  .prose-ed {
+    font-size: 1.0625rem;
+    line-height: 1.72;
+    color: var(--ink-muted);
+    max-width: 68ch;
+  }
+  .prose-ed p + p {
+    margin-top: 1.15em;
+  }
+  .prose-ed strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .prose-ed a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .num {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  /* Wide content (code, diagrams, byte maps) scrolls inside itself so the
+     page body never scrolls sideways.
+
+     min-width: 0 is load-bearing. A grid or flex item defaults to
+     min-width: auto, which means a min-w-max child inside it widens the
+     track instead of overflowing into this scroller. Without it, the byte
+     row in the IR decoder pushed the whole Ziggy page 109px wide on a
+     phone. Grid parents of a scroller also need min-w-0 on the item. */
+  .scroll-x {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Motion is gated per component with useReducedMotion; this disables any
+   CSS-driven animation as a backstop. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
