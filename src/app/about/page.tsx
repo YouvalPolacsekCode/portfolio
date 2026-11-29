@@ -8,7 +8,7 @@ import { ME, PROJECTS } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Youval Polacsek. Solutions engineer moving into product engineering, currently at Optimove, building smart home hardware and AI agents on the side.",
+    "Youval Polacsek. Solutions engineer moving into product engineering, currently at a B2B marketing-technology SaaS company, building smart home hardware and AI agents on the side.",
 };
 
 export default function AboutPage() {
@@ -30,7 +30,7 @@ export default function AboutPage() {
           <Reveal>
             <div className="prose-ed">
               <p>
-                I am a post-sale solutions engineer at Optimove. That job is
+                I am a post-sale solutions engineer at a B2B marketing-technology SaaS company. That job is
                 mostly the space between what a product can do and what a
                 customer needs it to do, which turns out to be excellent
                 training for building products: you spend your days watching

@@ -162,7 +162,7 @@ export const byId = (id: ProjectId): Project =>
 export const ME = {
   name: "Youval Polacsek",
   role: "Product Engineer",
-  currently: "Solutions Engineer at Optimove",
+  currently: "Solutions Engineer, B2B SaaS",
   location: "Israel",
   email: "silentyouval@gmail.com",
   github: "https://github.com/YouvalPolacsekCode",
