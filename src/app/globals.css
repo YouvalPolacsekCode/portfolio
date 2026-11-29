@@ -1,221 +1,289 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   PALETTE
-   One warm neutral family (paper / ink / terracotta). Chosen over the usual
-   cream-and-brass pairing so the page reads as printed matter rather than
-   artisan packaging: the ground is a warm grey-white, not a yellow cream,
-   and the accent is a saturated terracotta rather than a metallic brass.
+   FIELD CATALOGUE
+   The site is a product house's catalogue: plates, spec sheets, live demos.
 
-   COLOR LOCK
-   The site accent (--accent) is the ONLY accent on shared pages (landing,
-   approach, about). Each project page overrides --accent exactly once, at its
-   root, so that page is internally locked to a single accent too. Nothing
-   else re-colours mid-page.
-
-   SHAPE LOCK
-   Figures, panels and sections are square (radius 0), for an editorial feel.
-   Interactive controls (buttons, chips, toggles) are full pills. Those are the
-   only two radii on the site.
+   LOCKS (enforced by convention, see README):
+   - One site accent (--signal). Each product page sets --accent once at its
+     root; nothing else re-colours mid-page.
+   - Radius 0 everywhere. No shadows. Structure comes from 1px rules.
+   - One theme at a time, following the OS. Both are designed.
+   - No em dashes in visible text.
    ========================================================================= */
 
 :root {
   color-scheme: light dark;
 
-  --paper: #faf8f4;
-  --paper-raised: #ffffff;
-  --band: #efece4;
-  --ink: #191713;
-  --ink-muted: #6b6459;
-  --ink-faint: #9c9488;
-  --rule: #e0dbd0;
-  --rule-strong: #cbc4b6;
+  --paper: #eeece7;
+  --plate: #e4e1da;
+  --raised: #f6f5f1;
+  --rule: #cfcbc2;
+  --rule-strong: #b3aea3;
+  --ink: #121212;
+  --ink-2: #57554f;
+  --ink-3: #605d56;
 
-  --accent: #b0522a;
-  --accent-ink: #ffffff;
-  /* Only the strength lives here. The wash colour itself is mixed at the
-     element (see @theme inline below) so that a page overriding --accent
-     gets a matching wash. Declaring the mixed colour as a variable here
-     does NOT work: a custom property substitutes var() at its own
-     declaration, so it would freeze the root accent and every project page
-     would get terracotta callouts. */
-  --wash-strength: 11%;
+  /* Signal orange: fills and large marks only. --signal-ink for text. */
+  --signal: #ff4d00;
+  --signal-ink: #b83300;
+  --on-signal: #121212;
 
-  /* Project identities. Used as the per-page --accent override, and as a
-     structural rule on each project's entry in the index. */
-  --ziggy: #0f6e68;
-  --jeff: #4741b5;
-  --define: #9a6a12;
-  --defensible: #a63a22;
+  --live: #0e8a4a;
+
+  /* Night plates stay dark in both themes (hardware, demos on dark). */
+  --night: #121211;
+  --night-ink: #ecebe6;
+
+  /* Product accents. Each case study maps one of these to --accent. */
+  --ziggy: #e09a00;
+  --jeff: #3b5cff;
+  --define: #a8784a;
+  --sitesmith: #0f8f5f;
+  --revach: #d6304a;
+  --keel: #008c80;
+  --reelix: #e0306f;
+
+  --accent: var(--signal);
+  --accent-ink: var(--signal-ink);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #141310;
-    --paper-raised: #1c1a16;
-    --band: #201d18;
-    --ink: #f2efe8;
-    --ink-muted: #a49b8d;
-    --ink-faint: #756d61;
-    --rule: #2d2922;
-    --rule-strong: #423d33;
+    --paper: #0f0f0e;
+    --plate: #181816;
+    --raised: #1d1d1b;
+    --rule: #2c2b28;
+    --rule-strong: #45433e;
+    --ink: #ecebe6;
+    --ink-2: #a9a69e;
+    --ink-3: #9a978e;
 
-    --accent: #e08a55;
-    --accent-ink: #1b1611;
-    --wash-strength: 16%;
+    --signal: #ff5a14;
+    --signal-ink: #ff7a3d;
+    --on-signal: #0f0f0e;
 
-    --ziggy: #46b6ae;
-    --jeff: #948ff5;
-    --define: #d9a441;
-    --defensible: #e07254;
+    --live: #3ddc84;
+
+    /* Lifted off the page so the night plate still reads as a plate. */
+    --night: #1c1c1a;
+
+    --ziggy: #ffb31a;
+    --jeff: #7f97ff;
+    --define: #d3a575;
+    --sitesmith: #2ec98b;
+    --revach: #ff5c74;
+    --keel: #2cd3c3;
+    --reelix: #ff5c95;
   }
 }
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-raised: var(--paper-raised);
-  --color-band: var(--band);
-  --color-ink: var(--ink);
-  --color-muted: var(--ink-muted);
-  --color-faint: var(--ink-faint);
+  --color-plate: var(--plate);
+  --color-raised: var(--raised);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-on-signal: var(--on-signal);
+  --color-live: var(--live);
+  --color-night: var(--night);
+  --color-night-ink: var(--night-ink);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  /* `@theme inline` means utilities emit this expression verbatim, so the
-     mix is evaluated against whatever --accent is in scope on the element. */
-  --color-accent-wash: color-mix(
-    in srgb,
-    var(--accent) var(--wash-strength),
-    transparent
-  );
+  --color-accent-wash: color-mix(in oklab, var(--accent) 12%, var(--paper));
 
-  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-sans: var(--font-switzer), var(--font-hebrew), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+  --font-he: var(--font-hebrew), var(--font-switzer), sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
-@layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  body {
-    background-color: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  }
-
-  ::selection {
-    background-color: var(--accent);
-    color: var(--accent-ink);
-  }
-
-  /* One focus treatment everywhere. */
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-playfair), Georgia, serif;
-    font-weight: 700;
-  }
+/* Hebrew reads smaller at the same size and must never be negatively tracked. */
+:lang(he) {
+  font-family: var(--font-he);
+  letter-spacing: 0 !important;
+  font-size-adjust: 0.52;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ---------- Type scale ---------- */
 @layer components {
-  /* Display type. Playfair is a high-contrast face, so it wants tight
-     tracking at large sizes and real leading room for descenders. */
-  .display {
-    font-family: var(--font-playfair), Georgia, serif;
-    font-weight: 700;
-    letter-spacing: -0.022em;
-    line-height: 1.05;
+  .t-display-xl {
+    font-size: clamp(3rem, 7.6vw, 7.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    font-weight: 520;
   }
-
-  /* Italic emphasis inside display type: same family, never a second face.
-     Leading plus padding reserve keeps y/g/j/p/q descenders from clipping. */
-  .display em {
-    font-style: italic;
-    font-weight: 700;
-    line-height: 1.14;
-    padding-bottom: 0.06em;
+  .t-display {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 520;
   }
-
-  .kicker {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.6875rem;
-    letter-spacing: 0.2em;
+  .t-h2 {
+    font-size: clamp(1.75rem, 2.7vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 520;
+  }
+  .t-h3 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    font-weight: 540;
+  }
+  .t-lead {
+    font-size: clamp(1.125rem, 1.4vw, 1.3rem);
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+  }
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    font-weight: 500;
   }
-
-  .lede {
-    font-size: 1.1875rem;
-    line-height: 1.62;
-    color: var(--ink-muted);
-    max-width: 62ch;
-  }
-
-  .prose-ed {
-    font-size: 1.0625rem;
-    line-height: 1.72;
-    color: var(--ink-muted);
-    max-width: 68ch;
-  }
-  .prose-ed p + p {
-    margin-top: 1.15em;
-  }
-  .prose-ed strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .prose-ed a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .num {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
+  .t-spec {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Wide content (code, diagrams, byte maps) scrolls inside itself so the
-     page body never scrolls sideways.
+  /* Long-form prose in case studies */
+  .prose-cat {
+    max-width: 64ch;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .prose-cat p + p {
+    margin-top: 1em;
+  }
+  .prose-cat strong {
+    color: var(--ink);
+    font-weight: 560;
+  }
+  .prose-cat a:not(.btn),
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 160ms var(--ease-out-quart);
+  }
+  .prose-cat a:not(.btn):hover,
+  .link:hover {
+    text-decoration-color: var(--accent);
+  }
 
-     min-width: 0 is load-bearing. A grid or flex item defaults to
-     min-width: auto, which means a min-w-max child inside it widens the
-     track instead of overflowing into this scroller. Without it, the byte
-     row in the IR decoder pushed the whole Ziggy page 109px wide on a
-     phone. Grid parents of a scroller also need min-w-0 on the item. */
+  /* Horizontal scrollers: grid/flex children default to min-width:auto. */
   .scroll-x {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
     min-width: 0;
-    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+
+  .frame {
+    background: var(--plate);
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
   }
 }
 
-/* Motion is gated per component with useReducedMotion; this disables any
-   CSS-driven animation as a backstop. */
+/* Buttons: square, honest, tactile. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 3rem;
+    padding-inline: 1.25rem;
+    font-weight: 540;
+    font-size: 0.975rem;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    border: 1px solid var(--ink);
+    transition:
+      background-color 160ms var(--ease-out-quart),
+      color 160ms var(--ease-out-quart),
+      transform 120ms var(--ease-out-quart);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--on-signal);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-ghost:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@media (max-width: 480px) {
+  .t-display-xl {
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

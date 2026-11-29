@@ -1,358 +1,251 @@
-import Image from "next/image";
-import { asset } from "@/lib/asset";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { Wrap, Band } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
-import { Wrap, Section, Kicker, H2 } from "@/components/site/Bits";
-import { PROJECTS } from "@/lib/projects";
-import { LoopRail } from "@/components/site/LoopRail";
+import { Rack } from "@/components/home/Rack";
+import { Phone, Screen, Shot } from "@/components/media/Media";
+import { WORK } from "@/lib/work";
+import { CTA } from "@/lib/site";
+import { TOTALS } from "@/lib/totals";
 
-const [ziggy, jeff, define, defensible] = PROJECTS;
+const CAPABILITIES: { need: string; body: string; proof: { slug: string; name: string }[] }[] = [
+  {
+    need: "AI agents that act, safely",
+    body: "Tool-using assistants with approval gates, grounding checks and budgets. An instruction hidden in an email can\u2019t make them send anything.",
+    proof: [
+      { slug: "jeff", name: "Jeff" },
+      { slug: "keel", name: "Keel" },
+    ],
+  },
+  {
+    need: "Products where the numbers must be right",
+    body: "Deterministic engines under the AI. Money in integers, accounting tested against scenarios, unknown values kept unknown.",
+    proof: [
+      { slug: "revach", name: "Revach" },
+      { slug: "keel", name: "Keel" },
+    ],
+  },
+  {
+    need: "Hardware with software that survives real homes",
+    body: "A hub, sensors and an app designed together, with local control, updates and fleet health.",
+    proof: [{ slug: "ziggy", name: "Ziggy" }],
+  },
+  {
+    need: "Marketing sites and 3D configurators",
+    body: "Distinctive marketing sites, real-time 3D configurators and the pipelines that produce them at quality.",
+    proof: [
+      { slug: "sitesmith", name: "SiteSmith" },
+      { slug: "define", name: "Define Your Home" },
+    ],
+  },
+  {
+    need: "Creative tools on top of models",
+    body: "Media pipelines where the AI edits and the person keeps control, with Hebrew handled properly from speech to captions.",
+    proof: [{ slug: "reelix", name: "Reelix" }],
+  },
+];
 
-export default function HomePage() {
+const METHOD = [
+  {
+    verb: "Frame",
+    body: "Find the decision the product makes for someone, and what would make it wrong.",
+    proof: { href: "/work/revach/", label: "Four ways budgeting apps get a household wrong" },
+  },
+  {
+    verb: "Prototype",
+    body: "Something real in days, on a phone, with honest data shapes. Throw it away if it's wrong.",
+    proof: { href: "/work/define/", label: "Three architectures in eight days" },
+  },
+  {
+    verb: "Ship",
+    body: "Tests, accessibility, packaging and the dull parts that keep it running.",
+    proof: { href: "/work/reelix/", label: "103 of 103 acceptance checks" },
+  },
+  {
+    verb: "Run",
+    body: "Heartbeats, staged releases and a written record of every failure.",
+    proof: { href: "/work/ziggy/", label: "72 staged releases to real homes" },
+  },
+];
+
+export default function Home() {
   return (
     <>
-      {/* ───────────────────────── hero ─────────────────────────
-          Asymmetric split. Three text elements only: headline, subtext,
-          two CTAs of different intent. The visual is a real render from
-          the Define configurator with a real app screenshot in front of
-          it, not a mocked-up product frame. */}
-      <section className="border-b border-rule">
-        <Wrap className="grid items-center gap-12 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
-            <h1 className="display text-[2.5rem] leading-[1.06] sm:text-[3.25rem] lg:text-[3.625rem]">
-              My code runs in houses <em>I don&rsquo;t live in.</em>
-            </h1>
-
-            <p className="lede mt-7">
-              Product engineer. I find hard problems, build systems around them,
-              and debug them in production until they hold.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[0.9375rem] font-medium text-paper transition-transform active:scale-[0.98]"
-              >
-                See the work
-                <ArrowRight aria-hidden size={16} weight="bold" />
-              </a>
-              <Link
-                href="/approach"
-                className="inline-flex items-center gap-2 rounded-full border border-rule-strong px-6 py-3 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-band active:scale-[0.98]"
-              >
-                How I work
-              </Link>
-            </div>
+      {/* Hero: a claim with nouns a client can picture, then straight into the catalogue */}
+      <Wrap className="grid gap-8 pt-12 pb-10 md:pt-16 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pb-12">
+        <div className="lg:col-span-9">
+          <h1 className="max-w-[23ch] text-balance text-[clamp(2.5rem,4.5vw,4.25rem)] leading-[1] font-[520] tracking-[-0.04em]">
+            Seven <em className="font-[460] italic">working</em> products, from a smart-home kit to an AI chief of staff.
+          </h1>
+          <p className="t-lead mt-6 max-w-[48ch] text-ink-2">
+            An independent studio for product design, engineering and operations. Every product below has a demo you can try.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/contact/" className="btn btn-primary">
+              {CTA.contact}
+            </Link>
+            <Link href="#work" className="btn btn-ghost">
+              {CTA.work}
+            </Link>
           </div>
-
-          {/* Two real images, layered. On mobile the phone drops below the
-              render instead of overlapping it. */}
-          <div className="relative">
-            <div className="overflow-hidden border border-rule bg-raised">
-              <Image
-                src={asset("/shots/define-full.jpg")}
-                alt="A photoreal apartment render inside the Define Your Home configurator, with twelve rooms revealed as puzzle pieces"
-                width={1600}
-                height={967}
-                priority
-                sizes="(max-width: 1024px) 100vw, 46vw"
-                className="h-auto w-full"
-              />
+        </div>
+        <dl className="grid grid-cols-3 border-t border-rule lg:col-span-3 lg:grid-cols-1 lg:border-t-0 lg:border-s lg:ps-6">
+          {TOTALS.map((t) => (
+            <div key={t.label} className="flex flex-col-reverse py-4 pe-3 lg:flex-row lg:items-baseline lg:gap-4 lg:py-2.5">
+              <dt className="mt-1 text-[0.85rem] leading-snug text-ink-2 lg:mt-0">{t.label}</dt>
+              <dd className="num text-[clamp(1.5rem,2.2vw,2rem)] leading-none font-[520] tracking-[-0.035em] lg:order-first lg:w-[6.25rem] lg:shrink-0">
+                {t.value}
+              </dd>
             </div>
+          ))}
+        </dl>
+      </Wrap>
 
-            {/* Cropped to 462x585, on a card boundary, so the phone sits
-                inside the render's height instead of spilling past it. */}
-            <div className="mt-4 w-[42%] overflow-hidden border border-rule bg-raised shadow-xl shadow-black/15 sm:mt-6 sm:w-[34%] lg:absolute lg:-bottom-8 lg:-left-8 lg:mt-0 lg:w-[33%]">
-              <Image
-                src={asset("/shots/ziggy-rooms-crop.jpg")}
-                alt="The Ziggy mobile app showing five rooms with live temperatures"
-                width={462}
-                height={585}
-                priority
-                sizes="(max-width: 1024px) 42vw, 16vw"
-                className="h-auto w-full"
-              />
-            </div>
+      {/* The catalogue */}
+      <section id="work" aria-labelledby="work-h" className="border-t border-rule">
+        <h2 id="work-h" className="sr-only">
+          Work
+        </h2>
+        <Wrap className="px-0 sm:px-0 md:px-0 lg:px-[clamp(20px,4vw,64px)]">
+          <div className="border-rule lg:border-x">
+            <Rack items={WORK} />
           </div>
         </Wrap>
       </section>
 
-      {/* ─────────────────── verified numbers band ───────────────────
-          Sits under the hero, never inside it. Every figure here is
-          counted from a repository, not estimated. */}
-      <section className="border-b border-rule bg-band">
-        <Wrap className="py-10 md:py-12">
-          <div className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center md:gap-14">
-            <p className="max-w-xs text-[0.9375rem] leading-relaxed text-muted">
-              Four systems, three of them running in production. Every number on
-              this site was counted from the repository.
-            </p>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4">
-              {[
-                // git rev-list --count --all, Ziggy 979 + Jeff 109
-                { v: "1,088", l: "commits, Ziggy and Jeff" },
-                { v: "13", l: "months of shipping" },
-                { v: "3", l: "homes on the update channel" },
-                // grep -c 'def test_' across both repos, plus Define's 37
-                { v: "2,528", l: "test functions" },
-              ].map((s) => (
-                <div key={s.l}>
-                  <dt className="sr-only">{s.l}</dt>
-                  <dd>
-                    <span className="num block text-[1.75rem] leading-none text-ink">
-                      {s.v}
-                    </span>
-                    <span className="mt-1.5 block text-[0.75rem] leading-snug text-muted">
-                      {s.l}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Wrap>
-      </section>
-
-      {/* ──────────────────── featured project ──────────────────── */}
-      <Section id="work">
+      {/* Working, not mocked */}
+      <Band label="Live demos">
         <Wrap>
           <Reveal>
-            <Kicker>Selected work</Kicker>
-            <H2 className="mt-5 max-w-[21ch]">
-              Four things I built because something was broken.
-            </H2>
+            <h2 className="t-display max-w-[16ch]">Working software, not mockups.</h2>
+            <p className="t-lead mt-6 max-w-[56ch] text-ink-2">
+              Every case study has something to try. They run on fictional data in your browser, using the same rules as the
+              real products.
+            </p>
           </Reveal>
 
-          <Reveal delay={0.08} className="mt-14">
+          <div className="mt-14 grid gap-px bg-rule md:grid-cols-6 md:grid-rows-[auto_auto]">
             <Link
-              href={ziggy.href}
-              className="group block"
-              style={{ ["--accent" as string]: ziggy.colorVar }}
+              href="/work/jeff/#demo"
+              className="group relative flex flex-col bg-night p-6 text-night-ink md:col-span-4 md:row-span-2 md:p-8"
             >
-              <div className="overflow-hidden border border-rule bg-raised">
-                <Image
-                  src={asset("/shots/ziggy-device.png")}
-                  alt={ziggy.coverAlt}
-                  width={1400}
-                  height={875}
-                  sizes="(max-width: 768px) 100vw, 90vw"
-                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.015]"
+              <span className="t-label text-night-ink/60">Jeff</span>
+              <span className="t-h2 mt-3 max-w-[20ch]">Try to make an AI assistant send an email without permission.</span>
+              <div className="relative mt-8 flex-1 overflow-hidden border border-night-ink/15">
+                <Shot
+                  k="jeff/kinetic-desktop-drafted-and-held"
+                  alt="Jeff's answer typeset in motion: drafted and held, nothing goes out until you tap approve"
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  className="aspect-[16/10] h-full"
                 />
               </div>
+              <span className="mt-6 inline-flex items-center gap-2 font-[540]">
+                Open the approval gate <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
 
-              <div
-                className="mt-7 border-l-2 pl-5"
-                style={{ borderColor: ziggy.colorVar }}
-              >
-                <p className="num text-[0.75rem]" style={{ color: ziggy.colorVar }}>
-                  {ziggy.index}
-                </p>
-                <h3 className="display mt-2 text-[1.75rem] md:text-[2.25rem]">
-                  {ziggy.name}
-                </h3>
-                <p className="mt-2 max-w-[56ch] text-[1.0625rem] leading-relaxed text-muted">
-                  {ziggy.tagline}. It started when the air conditioner switched
-                  itself off with someone still in the room.
-                </p>
-                <span className="mt-4 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-ink">
-                  Read the case study
-                  <ArrowRight
-                    aria-hidden
-                    size={16}
-                    weight="bold"
-                    className="transition-transform group-hover:translate-x-1"
-                  />
+            <Link href="/work/revach/#demo" className="group grid grid-cols-[1fr_auto] gap-5 bg-plate p-6 md:col-span-2">
+              <div>
+                <span className="t-label text-ink-3">Revach</span>
+                <span className="mt-3 block text-[1.15rem] leading-snug font-[540]">Can we afford it? Ask the ledger.</span>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm text-ink-2 group-hover:text-ink">
+                  Run the simulator <ArrowRight size={14} aria-hidden />
                 </span>
               </div>
+              <div className="w-[104px] shrink-0 sm:w-[120px]">
+                <Phone k="revach/revach-m05-purchase-dont-buy" alt="Revach purchase decision on the demo household" sizes="120px" />
+              </div>
             </Link>
-          </Reveal>
-        </Wrap>
-      </Section>
 
-      {/* ─────────────── the other three, as a bento ───────────────
-          Exactly three cells for three projects. The two image cells
-          carry real screenshots; the third is typographic on purpose so
-          the row is not three identical tiles. */}
-      <Section className="pt-0 md:pt-0">
-        <Wrap>
-          <div className="grid gap-5 md:grid-cols-3 md:gap-6">
-            {/* Jeff: no screenshot exists that can be shown publicly, so
-                this cell is typographic and carries the tier split instead. */}
-            <Reveal>
-              <Link
-                href={jeff.href}
-                className="group flex h-full min-h-[340px] flex-col justify-between border border-rule bg-raised p-6 transition-colors hover:bg-band"
-              >
-                <div>
-                  <p className="num text-[0.75rem]" style={{ color: jeff.colorVar }}>
-                    {jeff.index}
-                  </p>
-                  <h3 className="display mt-2 text-[1.5rem]">{jeff.name}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-                    {jeff.tagline}.
-                  </p>
-
-                  {/* No screenshot of this one can be shown publicly, so the
-                      cell carries the thing that actually matters: which
-                      tools are structurally unable to run on their own. */}
-                  <ul className="mt-7 grid gap-2 border-t border-rule pt-5">
-                    {["gmail_send", "calendar_create", "github_create_issue"].map(
-                      (t) => (
-                        <li
-                          key={t}
-                          className="flex items-baseline justify-between gap-3 font-mono text-[0.75rem]"
-                        >
-                          <span className="text-ink">{t}</span>
-                          <span className="text-faint">drafted</span>
-                        </li>
-                      ),
-                    )}
-                  </ul>
-                </div>
-
-                {/* Real tier split: 23 read, 17 write, 7 gated. */}
-                <div className="mt-8">
-                  <div className="flex h-2 w-full overflow-hidden">
-                    <span
-                      className="h-full"
-                      style={{ width: "49%", background: jeff.colorVar, opacity: 0.3 }}
-                    />
-                    <span
-                      className="h-full"
-                      style={{ width: "36%", background: jeff.colorVar, opacity: 0.6 }}
-                    />
-                    <span
-                      className="h-full"
-                      style={{ width: "15%", background: jeff.colorVar }}
-                    />
-                  </div>
-                  <p className="mt-3 font-mono text-[0.6875rem] leading-relaxed text-muted">
-                    23 read · 17 write · 7 held for approval
-                  </p>
-                </div>
-              </Link>
-            </Reveal>
-
-            <Reveal delay={0.07}>
-              <Link
-                href={define.href}
-                className="group flex h-full min-h-[340px] flex-col border border-rule bg-raised transition-colors hover:bg-band"
-              >
-                <div className="overflow-hidden border-b border-rule">
-                  <Image
-                    src={asset("/shots/define-room.jpg")}
-                    alt="A single living room zoomed in from the master apartment render, beside its configuration questions in Hebrew"
-                    width={1600}
-                    height={1000}
-                    sizes="(max-width: 768px) 100vw, 32vw"
-                    className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="p-6">
-                  <p className="num text-[0.75rem]" style={{ color: define.colorVar }}>
-                    {define.index}
-                  </p>
-                  <h3 className="display mt-2 text-[1.5rem]">{define.name}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-                    {define.tagline}.
-                  </p>
-                </div>
-              </Link>
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <Link
-                href={defensible.href}
-                className="group flex h-full min-h-[340px] flex-col border border-rule bg-raised transition-colors hover:bg-band"
-              >
-                <div className="overflow-hidden border-b border-rule">
-                  <Image
-                    src={asset("/shots/defensible-index.png")}
-                    alt="The Defensible curriculum index, listing seventeen modules across three parts"
-                    width={1600}
-                    height={942}
-                    sizes="(max-width: 768px) 100vw, 32vw"
-                    className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="p-6">
-                  <p
-                    className="num text-[0.75rem]"
-                    style={{ color: defensible.colorVar }}
-                  >
-                    {defensible.index}
-                  </p>
-                  <h3 className="display mt-2 text-[1.5rem]">{defensible.name}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-                    {defensible.tagline}.
-                  </p>
-                </div>
-              </Link>
-            </Reveal>
+            <Link href="/work/keel/#demo" className="group flex flex-col bg-paper p-6 md:col-span-2">
+              <span className="t-label text-ink-3">Keel</span>
+              <span className="mt-3 block text-[1.15rem] leading-snug font-[540]">Crash the market. Watch the portfolio.</span>
+              <Screen k="keel/keel-d07-scenario" alt="Keel what-if scenario on synthetic holdings" sizes="30vw" className="mt-5" />
+              <span className="mt-4 inline-flex items-center gap-2 text-sm text-ink-2 group-hover:text-ink">
+                Stress-test it <ArrowRight size={14} aria-hidden />
+              </span>
+            </Link>
           </div>
         </Wrap>
-      </Section>
+      </Band>
 
-      {/* ───────────────────── the working loop ───────────────────── */}
-      <Section band>
-        <Wrap>
-          <Reveal>
-            <H2 className="max-w-[18ch]">
-              Everything here followed the same six steps.
-            </H2>
-            <p className="lede mt-5">
-              Not a methodology. Just what actually happens, in order, every
-              time.
-            </p>
-          </Reveal>
-
-          <LoopRail />
-        </Wrap>
-      </Section>
-
-      {/* ───────────────────────── on AI ───────────────────────── */}
-      <Section>
-        <Wrap size="text" className="text-center">
-          <Reveal>
-            <Kicker>The obvious question</Kicker>
-            <p className="display mt-6 text-[1.75rem] leading-[1.35] md:text-[2.25rem]">
-              &ldquo;How much of this did you actually write?&rdquo;
-            </p>
-            <div className="prose-ed mx-auto mt-8 text-left">
-              <p>
-                Most of the characters were typed by a model. I use AI-assisted
-                development as my primary tool and I am not going to pretend
-                otherwise.
+      {/* What you can hire this for */}
+      <Band tone="plate" label="Capabilities">
+        <Wrap className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-24">
+              <h2 className="t-display max-w-[11ch]">What I build for others.</h2>
+              <p className="mt-6 max-w-[38ch] text-ink-2">
+                Freelance builds, partnerships and product roles. Each capability below is backed by a product you can inspect.
               </p>
-              <p>
-                What the model did not do: decide that presence detection needed
-                a state machine instead of an OR gate. Sit with a Broadlink
-                receiver and walk an air conditioner through 36 states to find
-                out that the power bit was never a power bit. Notice that a
-                comment in the code said &ldquo;nothing here calls useCart&rdquo;
-                while four components called useCart. Choose to gate the send
-                button structurally instead of asking a prompt nicely.
-              </p>
-              <p>
-                <strong>
-                  The interesting part of this work was never the typing.
-                </strong>{" "}
-                It was knowing what to build, noticing when it was quietly wrong,
-                and being stubborn about it until it held up in someone
-                else&rsquo;s house.
-              </p>
+              <Link href="/contact/" className="btn btn-primary mt-8">
+                {CTA.contact}
+              </Link>
             </div>
-            <Link
-              href="/approach"
-              className="mt-9 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-accent"
-            >
-              How I work, in more detail
-              <ArrowUpRight aria-hidden size={15} weight="bold" />
-            </Link>
-          </Reveal>
+          </div>
+          <ul className="lg:col-span-7 lg:col-start-6">
+            {CAPABILITIES.map((c, i) => (
+              <Reveal as="li" key={c.need} delay={i * 0.03} className="border-t border-rule-strong py-8 first:border-t-0 first:pt-0">
+                <h3 className="t-h3">{c.need}</h3>
+                <p className="mt-3 max-w-[58ch] text-ink-2">{c.body}</p>
+                <p className="mt-4 flex flex-wrap gap-2">
+                  {c.proof.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/work/${p.slug}/`}
+                      className="t-label inline-flex items-center gap-1.5 border border-rule-strong px-2.5 py-1.5 text-ink hover:border-ink"
+                    >
+                      {p.name} <ArrowRight size={11} aria-hidden />
+                    </Link>
+                  ))}
+                </p>
+              </Reveal>
+            ))}
+          </ul>
         </Wrap>
-      </Section>
+      </Band>
+
+      {/* The physical product: real app, honest about the hardware */}
+      <section aria-label="Ziggy" className="border-t border-rule bg-night text-night-ink" style={{ ["--accent" as string]: "var(--ziggy)" }}>
+        <Wrap className="grid items-center gap-12 py-20 md:grid-cols-12 md:py-28">
+          <div className="md:col-span-5">
+            <p className="t-label text-night-ink/60">Ziggy</p>
+            <h2 className="t-display mt-4 max-w-[13ch]">A smart home that speaks Hebrew.</h2>
+            <p className="mt-6 max-w-[44ch] text-night-ink/75">
+              Off-the-shelf radios, sensors and a mini-PC, paired at the bench and shipped as one kit. Above them sits the part
+              I designed: a bilingual app, a chat agent with 35 tools, and fleet updates that roll out in stages.
+            </p>
+            <Link href="/work/ziggy/" className="mt-8 inline-flex items-center gap-2 font-[540] text-night-ink underline decoration-night-ink/30 underline-offset-4 hover:decoration-[var(--ziggy)]">
+              Inside Ziggy <ArrowRight size={14} aria-hidden />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 items-end gap-6 md:col-span-7">
+            <Phone video="ziggy/video/app-chat-mobile-en" poster="/media/ziggy/app/chat-mobile-en-780.webp" alt="Ziggy chat: turning off the living room and cooling the bedroom in one sentence" />
+            <Phone k="ziggy/app/home-mobile-he" alt="Ziggy home screen in Hebrew with rooms and pinned devices" className="mb-12" />
+          </div>
+        </Wrap>
+      </section>
+
+      {/* Method */}
+      <Band label="Method">
+        <Wrap>
+          <h2 className="t-h2 max-w-[24ch]">One person from the first sketch to the pager.</h2>
+          <ol className="mt-12 grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
+            {METHOD.map((m) => (
+              <li key={m.verb} className="flex flex-col bg-paper p-5 md:p-6">
+                <p className="text-[1.5rem] font-[540] tracking-[-0.025em]">{m.verb}</p>
+                <p className="mt-3 text-ink-2">{m.body}</p>
+                <Link href={m.proof.href} className="link mt-auto inline-flex items-center gap-2 pt-6 text-[0.92rem]">
+                  {m.proof.label} <ArrowRight size={13} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <Link href="/studio/" className="link mt-8 inline-flex items-center gap-2">
+            How the studio works <ArrowRight size={14} aria-hidden />
+          </Link>
+        </Wrap>
+      </Band>
     </>
   );
 }

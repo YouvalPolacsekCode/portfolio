@@ -1,99 +1,69 @@
-# Portfolio
+# Youval Polacsek: product studio site
 
-Editorial case-study site for Youval Polacsek. Next.js 16 (App Router), Tailwind
-v4, Motion. Exports to plain static files.
+The portfolio, rebuilt as a product catalogue ("Field Catalogue"): seven
+self-initiated products, each with a case study and a live demo that runs on
+fictional data in the browser. Next.js 16 App Router, Tailwind v4, Motion,
+static export to GitHub Pages at `/portfolio`.
 
 ## Run
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # static export into ./out
-npx eslint src     # lint
+npm ci
+npm run dev                   # http://localhost:3000/portfolio
+npm run build                 # static export into ./out
+npx eslint src --max-warnings=0
+node scripts/media.mjs        # rebuild public/media + src/lib/media.json from research/assets
+node scripts/shoot.mjs <dir> / /work/jeff/   # full-page QA screenshots (BASE, SIZES, THEME, FOLD env)
 ```
 
-`next.config.ts` sets `output: "export"`, so `npm run build` writes a fully
-static `out/` directory. It needs no Node runtime and drops onto Vercel,
-GitHub Pages, Fly, Netlify, S3, or any web server.
-
-Because there is no image optimisation server in an export, images are
-pre-sized and compressed by hand into `public/shots` rather than optimised at
-request time.
-
-## Deploying
-
-| Target | What to do |
-| --- | --- |
-| Vercel | Import the repo. It detects Next and the export automatically. |
-| GitHub Pages | Publish `out/`. If the repo is not at the domain root, set `basePath` in `next.config.ts` first. |
-| Netlify / Cloudflare Pages | Build `npm run build`, publish directory `out`. |
-| Any web server | Copy `out/` into the document root. |
+`research/` holds the design research and one brief per product
+(`research/<slug>.md`), with the command behind every number. Raw captures in
+`research/assets` are git-ignored; only processed derivatives in
+`public/media` ship.
 
 ## Structure
 
 ```
-src/app/                 one route per page, all statically prerendered
-  layout.tsx             fonts, metadata, nav and footer
-  globals.css            design tokens, the colour and shape locks
-  page.tsx               landing
-  ziggy|jeff|define|defensible/   case studies
-  approach|about/        how I work, and contact
-src/components/site/     layout and type primitives, scroll reveal
-src/components/interactive/  the four working demos
-src/components/diagrams/ inline SVG mechanism diagrams
-src/lib/projects.ts      project data and every headline number
-public/shots/            real screenshots, pre-compressed
+src/app/page.tsx              home: hero, the Rack (catalogue index), demos, capabilities, Ziggy, method
+src/app/work/<slug>/page.tsx  one bespoke case study per product
+src/app/studio, contact       about the studio; project brief (composes an email, nothing stored)
+src/components/case/Case.tsx  CaseRoot, CaseHeader, Chapter, DemoStage, Proof (shared case-study parts)
+src/components/demos/<slug>/  each product's interactive demo (client components)
+src/components/media/         Shot (responsive still), Screen (desktop frame), Phone (phone frame), Loop (video)
+src/components/site/Bits.tsx  Wrap, Band, Status, SpecGrid, Figures, Caption, DemoBadge
+src/lib/work.ts               the catalogue: every product's copy, figures, accent, cover
+src/lib/media.json            generated: intrinsic sizes for every media key
 ```
 
-## Design rules this site holds itself to
+Media keys are paths under `public/media` without the width suffix, for
+example `<Shot k="jeff/web-desktop-today" />`. Videos: `<Loop src="jeff/kinetic-desktop-replay" />`
+(expects `.webm`, `.mp4` and a generated `-poster.webp`).
 
-Enforced by convention rather than tooling, so they are written down.
+## Rules the site holds itself to
 
-**One accent per page.** `--accent` is terracotta on shared pages. Each case
-study overrides it once, at its root element, and nothing else re-colours
-mid-page. `--accent-wash` is mixed from `--accent` at the element via
-`color-mix` inside `@theme inline`. Declaring it as a plain variable does not
-work: a custom property substitutes `var()` at its own declaration, so it would
-freeze the root accent and every case study would get terracotta callouts.
-
-**Two radii, no others.** Figures, panels and sections are square. Buttons,
-chips and toggles are full pills.
-
-**One theme at a time.** Light and dark are both designed. No section inverts
-mid-page.
-
-**Reduced motion is real.** Every animated component checks
-`useReducedMotion()` and renders static. CSS animation is disabled as a
-backstop in `globals.css`.
-
-**No em dashes** anywhere in visible text. Use a comma, a period, or a
-sentence break.
-
-**Numbers come from the repository.** Every figure in `src/lib/projects.ts`
-carries the command that produced it in a comment beside it. A number that
-cannot be re-derived in ten seconds should not be on the site.
-
-**Scrollers need `min-w-0`.** A grid or flex item defaults to
-`min-width: auto`, so a `min-w-max` child widens the track instead of
-overflowing into its own scroller. This is why `.scroll-x` sets `min-width: 0`
-and why grid parents of a scroller carry `min-w-0`.
-
-## The four demos
-
-Each is a faithful reimplementation of real code, not an illustration.
-
-| Demo | Ports | Page |
-| --- | --- | --- |
-| `IrDecoder` | `encode_tadiran_state` and `tadiran_checksum` from Ziggy's `services/ir_protocol.py` | `/ziggy` |
-| `PresenceMachine` | the state machine in Ziggy's `services/room_presence_engine.py`, beside the plain OR it replaced | `/ziggy` |
-| `AutonomyGate` | the tier branch in Jeff's `jeff/jeff_agent.py::_gate`, with the real 47-tool registry split | `/jeff` |
-| `KitRecommender` | a reduced version of the Define Your Home pack engine, with real prices and thresholds | `/define` |
-
-## Still to do
-
-- Record the five walkthrough videos. The slots are built and sized 16:9 in
-  `VideoSlot`, so dropping an iframe in later causes no layout shift.
-- Add a screenshot of Jeff's `/approvals` view if one can be captured without
-  exposing real mail. The page currently says plainly that there is none.
-- Set the real domain in `metadataBase` in `src/app/layout.tsx`.
-- Add an OG image once the domain is settled.
+- **Honesty first.** Every product is self-initiated; nothing is presented as
+  client work. Every figure comes from the product's repository (see the
+  research briefs). Synthetic data carries a visible `DemoBadge`. AI-generated
+  imagery is captioned as such. Ziggy's hardware is off-the-shelf parts,
+  pre-paired: never imply a custom enclosure or PCB.
+- **No em dashes or en dashes** in visible text. Use a comma, colon, period or
+  parentheses. Ranges use a hyphen.
+- **One accent per page.** Shared pages use `--signal`. A case study sets
+  `--accent` once in `CaseRoot`; use `bg-accent`, `text-accent-ink`,
+  `bg-accent-wash` inside it and no other colours.
+- **Night plates** (`bg-night text-night-ink`) stay dark in both themes. Use
+  them for at most one deliberate dark plate per page, never `bg-ink`
+  (which inverts in dark mode).
+- **Radius 0, no shadows.** Structure comes from 1px `border-rule` lines.
+- **Type:** `t-display-xl`, `t-display`, `t-h2`, `t-h3`, `t-lead`, `t-label`
+  (mono caps, use sparingly: at most one small label per three sections),
+  `t-spec`, `prose-cat` for long copy. Hebrew text gets `lang="he" dir="rtl"`.
+- **Motion is motivated and once-only.** `Reveal` for entrances. Demos animate
+  state changes. Everything respects reduced motion (`MotionConfig` is set in
+  the layout; never branch markup on `useReducedMotion` during render).
+- **No continuous React state from scroll or pointer.** Use motion values.
+- **Scrollers need `min-w-0`** (`.scroll-x` sets it).
+- **Mobile is designed,** not left to wrap: every multi-column layout declares
+  its single-column form.
+- **Accessibility:** real buttons and labels, visible focus, keyboard paths for
+  every demo, `aria-live` for demo results, contrast AA in both themes.

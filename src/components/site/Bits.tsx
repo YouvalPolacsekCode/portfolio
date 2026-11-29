@@ -1,92 +1,73 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-import { asset } from "@/lib/asset";
-import { VideoCamera } from "@phosphor-icons/react/dist/ssr";
-import type { Stat } from "@/lib/projects";
 
-/* ---------------------------------------------------------------- layout */
-
-export function Wrap({
-  children,
-  className = "",
-  size = "wide",
-}: {
-  children: ReactNode;
-  className?: string;
-  size?: "wide" | "text";
-}) {
-  const max = size === "text" ? "max-w-[820px]" : "max-w-[1400px]";
-  return (
-    <div className={`mx-auto ${max} px-5 md:px-8 ${className}`}>{children}</div>
-  );
+/** Page container: 1440 max, fluid margins. */
+export function Wrap({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`mx-auto w-full max-w-[1440px] px-[clamp(20px,4vw,64px)] ${className}`}>{children}</div>;
 }
 
-export function Section({
+/** A full-width band separated from the previous one by a single rule. */
+export function Band({
   children,
   className = "",
-  band = false,
   id,
+  tone = "paper",
+  label,
 }: {
   children: ReactNode;
   className?: string;
-  band?: boolean;
   id?: string;
+  tone?: "paper" | "plate";
+  label?: string;
 }) {
   return (
     <section
       id={id}
-      className={`py-20 md:py-28 ${band ? "bg-band" : ""} ${className}`}
+      aria-label={label}
+      className={`border-t border-rule ${tone === "plate" ? "bg-plate" : ""} py-20 md:py-28 ${className}`}
     >
       {children}
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ type */
-
-export function Kicker({ children }: { children: ReactNode }) {
-  return <p className="kicker">{children}</p>;
+export function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <p className={`t-label text-ink-2 ${className}`}>{children}</p>;
 }
 
-export function H2({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function Status({ label, live }: { label: string; live: boolean }) {
   return (
-    <h2 className={`display text-[2rem] md:text-[2.75rem] ${className}`}>
-      {children}
-    </h2>
+    <span className="t-label inline-flex items-center gap-2 text-ink-2">
+      <span aria-hidden className={`size-1.5 ${live ? "bg-live" : "bg-ink-3"}`} />
+      {label}
+    </span>
   );
 }
 
-export function H3({ children }: { children: ReactNode }) {
+/** Mono key/value spec rows, Teenage Engineering style, grouped not ruled. */
+export function SpecGrid({ rows, className = "" }: { rows: [string, ReactNode][]; className?: string }) {
   return (
-    <h3 className="display text-[1.375rem] md:text-[1.625rem]">{children}</h3>
+    <dl className={`grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4 ${className}`}>
+      {rows.map(([k, v]) => (
+        <div key={k} className="border-t border-rule pt-3">
+          <dt className="t-label text-ink-3">{k}</dt>
+          <dd className="mt-1.5 text-[0.95rem] leading-snug text-ink">{v}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
-/* ----------------------------------------------------------------- stats */
-
-/**
- * Numbers get plain layout and a hairline above, not a card. At this density
- * a box around each figure would add weight without adding hierarchy.
- */
-export function StatRow({ stats }: { stats: Stat[] }) {
+export function Figures({ items, className = "" }: { items: { value: string; label: string }[]; className?: string }) {
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-      {stats.map((s) => (
-        <div key={s.label} className="border-t border-rule-strong pt-4">
-          <dt className="sr-only">{s.label}</dt>
+    <dl className={`grid grid-cols-2 gap-px bg-rule lg:grid-cols-4 ${className}`}>
+      {items.map((f) => (
+        <div key={f.label} className="bg-paper p-5 md:p-6">
+          <dt className="sr-only">{f.label}</dt>
           <dd>
-            <span className="num block text-[2rem] leading-none text-ink md:text-[2.5rem]">
-              {s.value}
+            <span className="num block text-[clamp(1.9rem,3.4vw,3rem)] leading-none font-[520] tracking-[-0.035em] text-ink">
+              {f.value}
             </span>
-            <span className="mt-2 block text-[0.8125rem] text-muted">
-              {s.label}
-            </span>
+            <span className="mt-3 block text-[0.9rem] leading-snug text-ink-2">{f.label}</span>
           </dd>
         </div>
       ))}
@@ -94,119 +75,17 @@ export function StatRow({ stats }: { stats: Stat[] }) {
   );
 }
 
-/* --------------------------------------------------------------- figures */
-
-export function Figure({
-  src,
-  alt,
-  caption,
-  width,
-  height,
-  priority = false,
-  className = "",
-}: {
-  src: string;
-  alt: string;
-  caption?: string;
-  width: number;
-  height: number;
-  priority?: boolean;
-  className?: string;
-}) {
-  return (
-    <figure className={className}>
-      <div className="overflow-hidden border border-rule bg-raised">
-        <Image
-          src={asset(src)}
-          alt={alt}
-          width={width}
-          height={height}
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 60vw"
-          className="h-auto w-full"
-        />
-      </div>
-      {caption && (
-        <figcaption className="mt-3 text-[0.8125rem] leading-relaxed text-faint">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
-  );
+/** Caption under a figure: plain and functional. */
+export function Caption({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <figcaption className={`t-spec mt-3 text-ink-3 ${className}`}>{children}</figcaption>;
 }
 
-/* ------------------------------------------------------------ video slot */
-
-/**
- * Reserved slot for a recorded walkthrough. Deliberately sized at 16:9 so
- * dropping an iframe in later causes no layout shift.
- */
-export function VideoSlot({
-  title,
-  note,
-}: {
-  title: string;
-  note: string;
-}) {
+/** The marker used on every synthetic-data surface. */
+export function DemoBadge({ children = "Demo data. Every figure is fictional." }: { children?: ReactNode }) {
   return (
-    <div className="border border-dashed border-rule-strong bg-raised">
-      <div className="flex aspect-video flex-col items-center justify-center gap-4 px-6 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-wash text-accent">
-          <VideoCamera aria-hidden size={22} weight="regular" />
-        </span>
-        <div>
-          <p className="display text-lg text-ink">{title}</p>
-          <p className="mt-1.5 max-w-sm text-[0.875rem] leading-relaxed text-muted">
-            {note}
-          </p>
-        </div>
-        <p className="kicker">Walkthrough coming soon</p>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ code */
-
-export function Code({
-  children,
-  filename,
-  lang = "python",
-}: {
-  children: string;
-  filename?: string;
-  lang?: string;
-}) {
-  return (
-    <div className="border border-rule bg-raised">
-      {filename && (
-        <div className="flex items-center justify-between border-b border-rule px-4 py-2.5">
-          <span className="font-mono text-[0.75rem] text-muted">{filename}</span>
-          <span className="kicker">{lang}</span>
-        </div>
-      )}
-      <pre className="scroll-x p-4 text-[0.8125rem] leading-[1.7]">
-        <code className="font-mono text-ink">{children}</code>
-      </pre>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------- callouts */
-
-export function Note({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <aside className="border-l-2 border-accent bg-accent-wash px-5 py-4">
-      <p className="kicker">{label}</p>
-      <div className="mt-2 text-[0.9375rem] leading-relaxed text-ink">
-        {children}
-      </div>
-    </aside>
+    <span className="t-label inline-flex items-center gap-2 border border-ink px-2 py-1 text-ink">
+      <span aria-hidden className="size-1.5 bg-signal" />
+      {children}
+    </span>
   );
 }

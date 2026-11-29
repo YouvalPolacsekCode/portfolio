@@ -1,66 +1,91 @@
-import type { Metadata } from "next";
-import { Playfair_Display, Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Hebrew } from "next/font/google";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { Motion } from "@/components/site/Motion";
+import { ME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-  style: ["normal", "italic"],
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
+const switzer = localFont({
+  src: [
+    { path: "./fonts/Switzer-Variable.woff2", style: "normal", weight: "100 900" },
+    { path: "./fonts/Switzer-VariableItalic.woff2", style: "italic", weight: "100 900" },
+  ],
+  variable: "--font-switzer",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
+
+const plexHebrew = IBM_Plex_Sans_Hebrew({
+  subsets: ["hebrew"],
+  weight: ["400", "500", "600"],
+  variable: "--font-hebrew",
+  display: "swap",
+  preload: false,
+});
+
+const DESCRIPTION =
+  "Youval Polacsek is an independent product studio. Smart-home hardware, AI agents, finance software and creative tools, designed, engineered and shipped end to end.";
 
 export const metadata: Metadata = {
-  // Absolute base for OG and canonical URLs. Change this the day a custom
-  // domain is pointed here, at the same time as the basePath in next.config.
-  metadataBase: new URL("https://youvalpolacsekcode.github.io/portfolio/"),
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "Youval Polacsek, Product Engineer",
+    default: "Youval Polacsek, independent product studio",
     template: "%s · Youval Polacsek",
   },
-  description:
-    "I find hard problems in the real world, design systems to solve them, debug through production failures, and iterate until it actually works.",
+  description: DESCRIPTION,
+  alternates: { canonical: "./" },
   openGraph: {
-    title: "Youval Polacsek, Product Engineer",
-    description:
-      "Smart home hardware, an AI chief of staff, and the production failures that shaped both.",
     type: "website",
+    siteName: "Youval Polacsek",
+    title: "Youval Polacsek, independent product studio",
+    description: DESCRIPTION,
+    images: [{ url: "og.png", width: 1200, height: 630 }],
   },
+  twitter: { card: "summary_large_image" },
+  authors: [{ name: ME.name, url: SITE_URL }],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eeece7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f0e" },
+  ],
+};
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: ME.name,
+  url: SITE_URL,
+  jobTitle: "Independent product engineer",
+  sameAs: [ME.github],
+  knowsAbout: ["Product design", "AI agents", "Full-stack engineering", "Smart home hardware", "Hebrew RTL software"],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${geist.variable} ${geistMono.variable}`}
-    >
-      <body className="bg-paper text-ink">
+    <html lang="en" className={`${switzer.variable} ${plexMono.variable} ${plexHebrew.variable}`}>
+      <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
         >
           Skip to content
         </a>
         <Nav />
-        <main id="main">{children}</main>
+        <main id="main">
+          <Motion>{children}</Motion>
+        </main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </body>
     </html>
   );

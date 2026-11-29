@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+const b = await chromium.launch({ channel: "chrome" });
+const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+await p.goto((process.env.BASE ?? "http://localhost:4500/portfolio") + "/work/jeff/", { waitUntil: "networkidle" });
+await p.click('button[aria-controls="mobile-menu"]');
+await p.waitForTimeout(300);
+const r = await p.$eval("#mobile-menu", (e) => e.getBoundingClientRect().height);
+console.log("menu height", r);
+await p.screenshot({ path: process.argv[2] });
+await p.click('#mobile-menu a[href*="/work/keel"]');
+await p.waitForURL(/keel/);
+console.log("after nav, menu present:", await p.$("#mobile-menu") !== null);
+await b.close();
