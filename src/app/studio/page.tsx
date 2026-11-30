@@ -12,27 +12,12 @@ export const metadata: Metadata = {
 };
 
 const PRINCIPLES = [
-  {
-    t: "The model explains. Code decides.",
-    b: "In every AI product here, money, permissions and facts go through deterministic code the model cannot talk its way around. Revach quotes its engine instead of doing arithmetic. Jeff's approval gate sits in a function wrapper the model never sees.",
-  },
-  {
-    t: "Unknown stays unknown.",
-    b: "When data is stale or missing, the product says so. Keel returns a risk metric as empty with a reason rather than a guess. SiteSmith will not publish a claim without a source.",
-  },
-  {
-    t: "Hebrew is a first language, not a locale.",
-    b: "Right-to-left layout, Hebrew speech recognition, captions and copy checked by a dedicated gate. Most products here are bilingual from the first commit.",
-  },
-  {
-    t: "Quiet failure is a failure.",
-    b: "Heartbeats, canaries and dead-man switches, because a loop that stopped and a loop with nothing to do look the same from the outside.",
-  },
-  {
-    t: "Write it down.",
-    b: "Decision records, audits and status documents that say what is verified and what is not. They are the reason a one-person studio can keep seven products straight.",
-  },
-];
+  { t: "The model explains. Code decides.", b: "Money, permissions and facts go through tested code the model can't talk its way around." },
+  { t: "Unknown stays unknown.", b: "When data is missing, the product says so instead of guessing." },
+  { t: "Two languages from day one.", b: "English and Hebrew, left-to-right and right-to-left, from the first commit." },
+  { t: "Quiet failure is a failure.", b: "Heartbeats and canaries, because a stopped loop and an idle one look the same." },
+  { t: "Write it down.", b: "Every decision and failure recorded. It's how one person keeps eight products straight." },
+]
 
 export default function Studio() {
   return (
@@ -43,20 +28,14 @@ export default function Studio() {
         </div>
         <div className="prose-cat lg:col-span-5 lg:pt-4">
           <p>
-            I am Youval Polacsek. I design and build products end to end: the research, the interface, the backend, the
-            hardware integration, the deploy and the monitoring that tells me when something broke at 4am.
+            I&apos;m Youval Polacsek. I design and build products end to end, from the interface to the deploy to the alert at 4am.
           </p>
           <p>
-            By day I work as a solutions engineer at a B2B software company, which means watching closely where software fails
-            real customers. The products on this site are my own, built in the rest of the time. Several now run every day in
-            homes, including mine.
+            By day I&apos;m a solutions engineer at a B2B software company. These products are my own. I build with AI coding agents
+            and own the decisions, the architecture, the review and the running.
           </p>
           <p>
-            I build with AI coding agents as part of the team. I own what they can&apos;t: the product decisions, the architecture,
-            the review, the tests that hold them to account, and running the result in production.
-          </p>
-          <p>
-            <strong>I take on a small number of outside projects</strong>, and I am open to partnerships and product roles.
+            <strong>I take on a few outside projects</strong>, and I&apos;m open to partnerships and product roles.
           </p>
         </div>
       </Wrap>
@@ -81,14 +60,7 @@ export default function Studio() {
             <h2 className="t-h2">Working together</h2>
           </div>
           <div className="prose-cat md:col-span-6 md:col-start-7">
-            <p>
-              Projects usually start small: frame the problem and put a working
-              prototype in your hands quickly. From there we decide together whether to build it out.
-            </p>
-            <p>
-              You get the source, the decision records and a product that is tested and monitored. Hebrew and English both work
-              from day one if your users need them.
-            </p>
+            <p>Projects start small: a working prototype in your hands quickly, then we decide together whether to build it out.</p>
             <Link href="/contact/" className="btn btn-primary mt-8 no-underline">
               {CTA.contact}
             </Link>

@@ -44,6 +44,9 @@ export interface Row {
   changePct: number;
   weightBefore: number;
   weightAfter: number;
+  /** Shekel change of this position: its price move and the exchange-rate move together. */
+  changeIls: number;
+  changeIlsPct: number;
 }
 
 export interface Concentration {
@@ -105,6 +108,8 @@ export function run(indexPct: number, fxPct: number): Result {
     changePct: r.changePct,
     weightBefore: r.before / beforeUsd,
     weightAfter: r.after / afterUsd,
+    changeIls: r.after * rateAfter - r.before * USD_ILS,
+    changeIlsPct: ((r.after * rateAfter) / (r.before * USD_ILS) - 1) * 100,
   }));
   return {
     rows,

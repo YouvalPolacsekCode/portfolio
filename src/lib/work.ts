@@ -9,7 +9,7 @@
  * Every product is self-initiated. None is presented as client work.
  */
 
-export type Slug = "ziggy" | "jeff" | "revach" | "keel" | "sitesmith" | "reelix" | "define";
+export type Slug = "ziggy" | "jeff" | "kinetic" | "revach" | "keel" | "sitesmith" | "reelix" | "define";
 
 export interface Figure {
   value: string;
@@ -50,19 +50,19 @@ export const WORK: Product[] = [
     name: "Ziggy",
     he: "זיגי",
     kind: "Smart-home kit: hub, sensors and app",
-    line: "A Hebrew-first smart home in one box, paired at the bench and running in real homes.",
+    line: "A smart home in one box, paired at the bench and running in real homes.",
     summary:
       "A mini-PC hub, Zigbee radios, an IR blaster and sensors arrive already joined. The family talks to the house in Hebrew or English, rooms know when they are empty, and everything keeps working when the internet doesn't.",
-    status: { label: "Running in 3 homes", live: true },
+    status: { label: "Live", live: true },
     year: "2025-2026",
     platform: "Mini-PC hub, iOS, Android, wall tablet",
     role: "Product, architecture, operations",
     stack: ["Python", "FastAPI", "Home Assistant", "Zigbee2MQTT", "Matter", "React", "Capacitor", "Docker", "Fly.io"],
     accent: "var(--ziggy)",
     cover: "ziggy/site/live-hero-desktop-en",
-    coverAlt: "Ziggy app on two phones: the Hebrew home screen and an English chat turning off one room and cooling another",
+    coverAlt: "Ziggy website hero: a cut-away house that reacts to typed commands",
     loop: "ziggy/video/app-chat-mobile-en",
-    plate: { kind: "phones", keys: ["ziggy/app/home-mobile-he", "ziggy/app/chat-mobile-en"] },
+    plate: { kind: "phones", keys: ["ziggy/app/home-mobile-en", "ziggy/app/chat-mobile-en"] },
     figures: [
       // grep -hE '^\s*(async )?def test_' tests | wc -l  (origin/main)
       { value: "2,978", label: "backend tests" },
@@ -80,48 +80,76 @@ export const WORK: Product[] = [
     index: "02",
     name: "Jeff",
     kind: "Personal AI chief of staff",
-    line: "An always-on AI assistant with real credentials, built so it cannot misuse them.",
+    line: "A personal AI that runs my day with the full context of my life.",
     summary:
-      "Jeff reads mail, calendar, messages, meetings and money into a memory kept in git. Anything that reaches another person is drafted and held until its owner taps Approve. The rule lives in code, not in the prompt.",
-    status: { label: "1 user, daily since July", live: true },
+      "Jeff reads my mail, messages, meetings, calendar and money, keeps it all in one memory, and acts on it: briefs, drafts, bookings, browser errands, code fixes. Anything that reaches another person waits for my tap.",
+    status: { label: "In daily use", live: true },
     year: "2026",
     platform: "Server agent, PWA, home box",
     role: "Design, engineering, operations",
     stack: ["Python", "FastAPI", "Claude tool use", "React 19", "three.js", "Matrix", "Podman", "Tailscale", "Fly.io"],
     accent: "var(--jeff)",
-    cover: "jeff/kinetic-desktop-drafted-and-held",
-    coverAlt: "Jeff on a phone: a drafted email held for approval, and the answer typeset as drafted and held",
-    loop: "jeff/kinetic-desktop-replay",
-    plate: { kind: "phones", keys: ["jeff/web-mobile-approval-sheet", "jeff/kinetic-mobile-drafted-and-held"] },
+    cover: "jeff/web-mobile-today",
+    coverAlt: "Jeff on two phones: Today with what needs you, and the morning brief in chat with drafted replies",
+    plate: { kind: "phones", keys: ["jeff/web-mobile-today", "jeff/web-mobile-chat-inline-approvals"] },
     figures: [
+      // Counter(tools.tiers().values())
+      { value: "84", label: "tools it can call" },
+      // ls jeff/skills | wc -l
+      { value: "48", label: "bundled skills" },
       // pytest --collect-only -q | tail -1
       { value: "2,373", label: "backend tests" },
-      // Counter(tools.tiers().values())
-      { value: "84", label: "tools, 9 held for approval" },
-      // len(scheduler.JOBS)
-      { value: "19", label: "scheduled jobs" },
       // git rev-list --count HEAD (jeff + jeff-web)
       { value: "956", label: "commits since July" },
     ],
   },
   {
-    slug: "revach",
+    slug: "kinetic",
     index: "03",
+    name: "Kinetic",
+    kind: "Answers as moving type",
+    line: "A notebook that answers in moving type, for businesses, guides and anyone who explains things.",
+    summary:
+      "Ask a question and the answer is set, not printed: split-flap boards, hand-drawn circles, comic panels, a typewriter. Any brain plugs in with a key, from Jeff's memory to a business expert to a general oracle.",
+    status: { label: "Live", live: true },
+    year: "2026",
+    platform: "Web app, installable per source",
+    role: "Design, motion engine, engineering",
+    stack: ["React 19", "Vite", "anime.js", "TypeScript", "FastAPI", "Claude", "Cartesia voice"],
+    accent: "var(--kinetic)",
+    cover: "kinetic/desktop-splitflap",
+    coverAlt: "Kinetic answering on a split-flap board: doors open at 08:30, the time circled by hand",
+    loop: "kinetic/desktop-signatures",
+    plate: { kind: "screen", key: "kinetic/desktop-splitflap" },
+    figures: [
+      // wc -l on web/src (ts, tsx, css)
+      { value: "14,595", label: "lines in the web engine" },
+      // wc -l on api/kinetic
+      { value: "2,306", label: "lines in the API" },
+      // vitest cases + pytest def test_
+      { value: "154 + 49", label: "web and API tests" },
+      // git rev-list --count HEAD, 2026-09-04 to 09-06
+      { value: "33", label: "commits in 3 days" },
+    ],
+  },
+  {
+    slug: "revach",
+    index: "04",
     name: "Revach",
     he: "רווח",
-    kind: "Household finance PWA",
-    line: "A Hebrew-first money app for two people that refuses to invent a number.",
+    kind: "Household finance app",
+    line: "A money app for two people that refuses to invent a number.",
     summary:
       "One reconciled ledger for personal and joint accounts, credit-card cycles and installments. It answers the daily questions: how much is safe to spend, can we buy this, is a tight month coming. Each partner's privacy is enforced on the server.",
-    status: { label: "1 household, daily", live: true },
+    status: { label: "In daily use", live: true },
     year: "2026",
-    platform: "PWA, Hebrew and English",
+    platform: "PWA, English and Hebrew",
     role: "Product, design, engineering",
     stack: ["Next.js 16", "React 19", "TypeScript", "Drizzle", "PGlite", "Better Auth", "Claude tool use", "Fly.io"],
     accent: "var(--revach)",
-    cover: "revach/revach-m02-home-safe-to-spend",
-    coverAlt: "Revach on two phones in Hebrew: safe-to-spend and a purchase decision for the demo household",
-    plate: { kind: "phones", keys: ["revach/revach-m02-home-safe-to-spend", "revach/revach-m05-purchase-dont-buy"] },
+    cover: "revach/revach-en-m01-home",
+    coverAlt: "Revach on two phones in English: safe-to-spend and a purchase decision for the demo household",
+    plate: { kind: "phones", keys: ["revach/revach-en-m01-home", "revach/revach-en-m04-purchase-dont-buy"] },
     figures: [
       // npx vitest run
       { value: "220", label: "tests, embedded Postgres" },
@@ -135,26 +163,26 @@ export const WORK: Product[] = [
   },
   {
     slug: "keel",
-    index: "04",
+    index: "05",
     name: "Keel",
     kind: "AI investment terminal",
-    line: "A read-only research terminal for one investor. It explains the portfolio and cannot place a trade.",
+    line: "A read-only research terminal that explains a portfolio and cannot place a trade.",
     summary:
       "Keel reads a brokerage with no public API through a signed home connector, keeps the accounting a quant would check, and pairs it with an assistant grounded in the actual positions. No code path exists that could trade.",
-    status: { label: "1 investor, daily", live: true },
+    status: { label: "In daily use", live: true },
     year: "2026",
     platform: "PWA, Python home connector",
     role: "Product, design, engineering",
     stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Drizzle", "decimal.js", "Python", "Playwright", "Claude tool use"],
     accent: "var(--keel)",
-    cover: "keel/keel-d01-portfolio",
-    coverAlt: "Keel portfolio screen with synthetic demo holdings",
-    plate: { kind: "screen", key: "keel/keel-d01-portfolio" },
+    cover: "keel/keel-v2-d-portfolio",
+    coverAlt: "Keel portfolio terminal with synthetic demo holdings, a return chart and developments",
+    plate: { kind: "screen", key: "keel/keel-v2-d-portfolio" },
     figures: [
-      // pnpm test
-      { value: "350", label: "unit tests" },
-      // grep -c "pgTable(\|pgView("
-      { value: "52", label: "tables, 2 views" },
+      // pnpm test (origin/main, 2026-11-30)
+      { value: "385", label: "unit tests" },
+      // grep -c "pgTable(" src/server/db/schema.ts
+      { value: "55", label: "tables, 2 views" },
       // src/server/ai/tools.ts
       { value: "27", label: "AI tools" },
       { value: "0", label: "ways to trade" },
@@ -162,19 +190,19 @@ export const WORK: Product[] = [
   },
   {
     slug: "sitesmith",
-    index: "05",
+    index: "06",
     name: "SiteSmith",
     kind: "AI website studio",
     line: "Bespoke websites for local businesses, built before the sale and checked before anyone sees them.",
     summary:
       "SiteSmith finds Israeli trades that need a site, then produces a distinctive Hebrew demo cheap enough to show before anyone pays. Gates block invented facts and weak Hebrew, and every page is checked at five screen sizes.",
-    status: { label: "Going to market", live: true },
+    status: { label: "Live", live: true },
     year: "2026",
     platform: "Operator desk, site runtime, worker",
     role: "Product, design system, engineering, sales",
     stack: ["TypeScript", "Next.js 16", "pnpm monorepo", "PostgreSQL", "zod", "Claude", "Playwright", "axe", "Lighthouse"],
     accent: "var(--sitesmith)",
-    cover: "sitesmith/piano-score/desktop-fold",
+    cover: "sitesmith/sign-tyres/desktop-fold",
     coverAlt: "A SiteSmith sample design for a fictional tyre shop: an enamel street sign at night",
     loop: "sitesmith/washing-machine-dial/scroll",
     plate: { kind: "screen", key: "sitesmith/sign-tyres/desktop-fold" },
@@ -186,25 +214,26 @@ export const WORK: Product[] = [
       { value: "14", label: "visual styles" },
       { value: "5", label: "screen sizes checked per page" },
     ],
+    link: { label: "sitesmith-ai.com", href: "https://sitesmith-ai.com" },
   },
   {
     slug: "reelix",
-    index: "06",
+    index: "07",
     name: "Reelix",
     kind: "AI video editor, desktop",
     line: "Drop in footage, say what you want in Hebrew or English, get a finished, editable video.",
     summary:
       "A desktop editor for people who have never edited. The AI cuts, captions and mixes on the same timeline the user can open by hand, and it is blocked from overwriting anything the user changed.",
-    status: { label: "Release candidate", live: false },
+    status: { label: "Desktop app", live: false },
     year: "2026",
     platform: "macOS, Windows, Android PWA",
     role: "Product, design, engineering",
     stack: ["Electron", "React 19", "TypeScript", "FFmpeg", "whisper.cpp", "Claude Code", "MCP"],
     accent: "var(--reelix)",
-    cover: "reelix/ui/03-editor",
+    cover: "reelix/ui-en/03-editor",
     coverAlt: "Reelix timeline editor with an AI-built cut",
     loop: "reelix/before-after",
-    plate: { kind: "screen", key: "reelix/ui/03-editor" },
+    plate: { kind: "screen", key: "reelix/ui-en/03-editor" },
     figures: [
       // grep -oE 'name: "[a-z_]+"' src/main/tools.ts | wc -l
       { value: "34", label: "editing tools for the AI" },
@@ -217,7 +246,7 @@ export const WORK: Product[] = [
   },
   {
     slug: "define",
-    index: "07",
+    index: "08",
     name: "Define Your Home",
     kind: "3D configurator",
     line: "Build your home room by room in real-time 3D, walk through it, and get an honest kit.",

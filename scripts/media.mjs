@@ -33,7 +33,13 @@ function widthsFor(w, h) {
 }
 
 const manifest = {};
-const files = walk(SRC).map((f) => path.relative(SRC, f)).filter((f) => !SKIP.some((r) => r.test(f)));
+// ONLY=revach,keel limits a run to some products, so parallel runs don't redo
+// each other's work. The manifest is merged, not replaced.
+const ONLY = process.env.ONLY?.split(",").map((s) => s.trim() + "/");
+const files = walk(SRC)
+  .map((f) => path.relative(SRC, f))
+  .filter((f) => !SKIP.some((r) => r.test(f)))
+  .filter((f) => !ONLY || ONLY.some((o) => f.startsWith(o)));
 
 for (const rel of files) {
   const ext = path.extname(rel).toLowerCase();
@@ -74,5 +80,6 @@ for (const rel of files) {
   manifest[key] = { w: meta.width, h, widths };
 }
 
-fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 0) + "\n");
+const prior = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
+fs.writeFileSync(MANIFEST, JSON.stringify(ONLY ? { ...prior, ...manifest } : manifest, null, 0) + "\n");
 console.log(`${Object.keys(manifest).length} images -> public/media`);

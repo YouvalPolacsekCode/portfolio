@@ -42,6 +42,3 @@ next-env.d.ts
 
 # raw research captures (curated copies live in public/)
 /research/
-
-# local tooling
-/.claude/

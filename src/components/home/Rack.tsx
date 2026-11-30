@@ -9,7 +9,7 @@ import { Plate } from "@/components/media/Plate";
 
 /**
  * The Rack: the catalogue index. Hovering, focusing or arrow-keying a row
- * swaps the preview plate, so a visitor can survey seven products without
+ * swaps the preview plate, so a visitor can survey eight products without
  * leaving the first screen. On touch devices each row carries its own image.
  */
 export function Rack({ items }: { items: Product[] }) {
@@ -89,7 +89,7 @@ export function Rack({ items }: { items: Product[] }) {
                 </span>
               </span>
               <span className="flex items-center gap-3 self-center">
-                <span className="t-label hidden text-ink-3 xl:inline">{it.status.label}</span>
+                
                 <ArrowRight
                   size={18}
                   aria-hidden

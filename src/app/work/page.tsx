@@ -8,7 +8,7 @@ import { WORK } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Seven self-initiated products: hardware, AI agents, finance software, a website studio, a video editor and a 3D configurator.",
+  description: "Eight self-initiated products: hardware, AI agents, a moving-type notebook, finance software, a website studio, a video editor and a 3D configurator.",
   alternates: { canonical: "./" },
 };
 
@@ -18,7 +18,7 @@ export default function WorkIndex() {
       <Wrap className="pt-14 pb-12 md:pt-20">
         <h1 className="t-display-xl">Work</h1>
         <p className="t-lead mt-6 max-w-[52ch] text-ink-2">
-          Seven products, each designed, built and run by me. All are self-initiated: no client work is shown here, and every
+          Eight products, each designed, built and run by me. All are self-initiated, and every
           demo runs on fictional data.
         </p>
       </Wrap>

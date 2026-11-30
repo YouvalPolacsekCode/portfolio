@@ -1,5 +1,5 @@
 /**
- * The eight reference designs. All are fictional businesses with placeholder
+ * The reference designs. All are fictional businesses with placeholder
  * numbers; the caption below travels with every one of them.
  */
 export const CAPTION = "Sample design generated with SiteSmith. Fictional business.";
@@ -18,15 +18,6 @@ export type Design = {
 
 export const DESIGNS: Design[] = [
   {
-    slug: "piano-score",
-    he: "תמר אלון",
-    name: "Tamar Alon",
-    trade: "Piano teacher",
-    town: "Givatayim",
-    idea: "The site is a sheet of music: the facts are lyrics under real notation, and Play performs each piece.",
-    loop: true,
-  },
-  {
     slug: "washing-machine-dial",
     he: "שלומי דהן",
     name: "Shlomi Dahan",
@@ -36,21 +27,21 @@ export const DESIGNS: Design[] = [
     loop: true,
   },
   {
-    slug: "sign-tyres",
-    he: "פנצ׳ריית עזרא",
-    name: "Ezra Tyres",
-    trade: "Tyre shop",
-    town: "Holon",
-    idea: "An enamel street sign, a street that turns to night, and a neon sign switched by the opening hours.",
-    loop: true,
-  },
-  {
     slug: "widgets-pilates",
     he: "סטודיו שקד",
     name: "Studio Shaked",
     trade: "Pilates studio",
     town: "Ramat Gan",
     idea: "A phone home screen of frosted widgets: an open-now timeline, the rating, a call tile, reviews as notifications.",
+    loop: true,
+  },
+  {
+    slug: "piano-score",
+    he: "תמר אלון",
+    name: "Tamar Alon",
+    trade: "Piano teacher",
+    town: "Givatayim",
+    idea: "The site is a sheet of music: the facts are lyrics under real notation, and Play performs each piece.",
     loop: true,
   },
   {
@@ -85,5 +76,23 @@ export const DESIGNS: Design[] = [
     town: "Ramat Gan",
     idea: "A film-still hero of a brass tap and an editorial serif: calm, slow and premium.",
     fullDesktop: false,
+  },
+  {
+    slug: "sign-tyres",
+    he: "פנצ׳ריית עזרא",
+    name: "Ezra Tyres",
+    trade: "Tyre shop",
+    town: "Holon",
+    idea: "An enamel street sign, a street that turns to night, and a neon sign switched by the opening hours.",
+    loop: true,
+  },
+  {
+    slug: "building-salon",
+    he: "מספרת נוי",
+    name: "Noy Salon",
+    trade: "Hair salon",
+    town: "Kfar Saba",
+    idea: "An illustrated apartment block: every floor is a section, the lift is the menu, the salon opens onto the street.",
+    loop: true,
   },
 ];

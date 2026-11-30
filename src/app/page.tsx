@@ -3,7 +3,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Wrap, Band } from "@/components/site/Bits";
 import { Reveal } from "@/components/site/Reveal";
 import { Rack } from "@/components/home/Rack";
-import { Phone, Screen, Shot } from "@/components/media/Media";
+import { Phone, Screen } from "@/components/media/Media";
 import { WORK } from "@/lib/work";
 import { CTA } from "@/lib/site";
 import { TOTALS } from "@/lib/totals";
@@ -11,7 +11,7 @@ import { TOTALS } from "@/lib/totals";
 const CAPABILITIES: { need: string; body: string; proof: { slug: string; name: string }[] }[] = [
   {
     need: "AI agents that act, safely",
-    body: "Tool-using assistants with approval gates, grounding checks and budgets. An instruction hidden in an email can\u2019t make them send anything.",
+    body: "Assistants that read, plan and act, with a tap before anything goes out.",
     proof: [
       { slug: "jeff", name: "Jeff" },
       { slug: "keel", name: "Keel" },
@@ -19,7 +19,7 @@ const CAPABILITIES: { need: string; body: string; proof: { slug: string; name: s
   },
   {
     need: "Products where the numbers must be right",
-    body: "Deterministic engines under the AI. Money in integers, accounting tested against scenarios, unknown values kept unknown.",
+    body: "Tested engines under the AI, so the figures are right.",
     proof: [
       { slug: "revach", name: "Revach" },
       { slug: "keel", name: "Keel" },
@@ -27,12 +27,12 @@ const CAPABILITIES: { need: string; body: string; proof: { slug: string; name: s
   },
   {
     need: "Hardware with software that survives real homes",
-    body: "A hub, sensors and an app designed together, with local control, updates and fleet health.",
+    body: "A hub, sensors and an app as one product, with staged updates.",
     proof: [{ slug: "ziggy", name: "Ziggy" }],
   },
   {
     need: "Marketing sites and 3D configurators",
-    body: "Distinctive marketing sites, real-time 3D configurators and the pipelines that produce them at quality.",
+    body: "Distinctive sites, real-time 3D, and pipelines that make them.",
     proof: [
       { slug: "sitesmith", name: "SiteSmith" },
       { slug: "define", name: "Define Your Home" },
@@ -40,8 +40,11 @@ const CAPABILITIES: { need: string; body: string; proof: { slug: string; name: s
   },
   {
     need: "Creative tools on top of models",
-    body: "Media pipelines where the AI edits and the person keeps control, with Hebrew handled properly from speech to captions.",
-    proof: [{ slug: "reelix", name: "Reelix" }],
+    body: "Video and type that move, with the person still in control.",
+    proof: [
+      { slug: "reelix", name: "Reelix" },
+      { slug: "kinetic", name: "Kinetic" },
+    ],
   },
 ];
 
@@ -75,7 +78,7 @@ export default function Home() {
       <Wrap className="grid gap-8 pt-12 pb-10 md:pt-16 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pb-12">
         <div className="lg:col-span-9">
           <h1 className="max-w-[23ch] text-balance text-[clamp(2.5rem,4.5vw,4.25rem)] leading-[1] font-[520] tracking-[-0.04em]">
-            Seven <em className="font-[460] italic">working</em> products, from a smart-home kit to an AI chief of staff.
+            Eight <em className="font-[460] italic">working</em> products, from a smart-home kit to an AI chief of staff.
           </h1>
           <p className="t-lead mt-6 max-w-[48ch] text-ink-2">
             An independent studio for product design, engineering and operations. Every product below has a demo you can try.
@@ -119,8 +122,7 @@ export default function Home() {
           <Reveal>
             <h2 className="t-display max-w-[16ch]">Working software, not mockups.</h2>
             <p className="t-lead mt-6 max-w-[56ch] text-ink-2">
-              Every case study has something to try. They run on fictional data in your browser, using the same rules as the
-              real products.
+              Every case study has something to try, running on fictional data in your browser.
             </p>
           </Reveal>
 
@@ -130,17 +132,15 @@ export default function Home() {
               className="group relative flex flex-col bg-night p-6 text-night-ink md:col-span-4 md:row-span-2 md:p-8"
             >
               <span className="t-label text-night-ink/60">Jeff</span>
-              <span className="t-h2 mt-3 max-w-[20ch]">Try to make an AI assistant send an email without permission.</span>
+              <span className="t-h2 mt-3 max-w-[20ch]">Spend a day with an AI chief of staff.</span>
               <div className="relative mt-8 flex-1 overflow-hidden border border-night-ink/15">
-                <Shot
-                  k="jeff/kinetic-desktop-drafted-and-held"
-                  alt="Jeff's answer typeset in motion: drafted and held, nothing goes out until you tap approve"
-                  sizes="(min-width: 768px) 60vw, 100vw"
-                  className="aspect-[16/10] h-full"
-                />
+                <div className="grid aspect-[16/10] h-full grid-cols-2 items-start gap-[8%] overflow-hidden bg-[color-mix(in_oklab,var(--jeff)_22%,var(--night))] px-[16%] pt-[6%]">
+                  <Phone k="jeff/web-mobile-today" alt="Jeff's Today view: what needs you and what is coming up" sizes="22vw" className="max-w-none" />
+                  <Phone k="jeff/web-mobile-chat-inline-approvals" alt="Jeff's chat with drafted actions waiting for approval" sizes="22vw" className="mt-[12%] max-w-none" />
+                </div>
               </div>
               <span className="mt-6 inline-flex items-center gap-2 font-[540]">
-                Open the approval gate <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
+                Open the day <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
 
@@ -153,14 +153,14 @@ export default function Home() {
                 </span>
               </div>
               <div className="w-[104px] shrink-0 sm:w-[120px]">
-                <Phone k="revach/revach-m05-purchase-dont-buy" alt="Revach purchase decision on the demo household" sizes="120px" />
+                <Phone k="revach/revach-en-m04-purchase-dont-buy" alt="Revach purchase decision on the demo household" sizes="120px" />
               </div>
             </Link>
 
             <Link href="/work/keel/#demo" className="group flex flex-col bg-paper p-6 md:col-span-2">
               <span className="t-label text-ink-3">Keel</span>
               <span className="mt-3 block text-[1.15rem] leading-snug font-[540]">Crash the market. Watch the portfolio.</span>
-              <Screen k="keel/keel-d07-scenario" alt="Keel what-if scenario on synthetic holdings" sizes="30vw" className="mt-5" />
+              <Screen k="keel/keel-v2-d-scenario" alt="Keel what-if scenario on synthetic holdings" sizes="30vw" className="mt-5" />
               <span className="mt-4 inline-flex items-center gap-2 text-sm text-ink-2 group-hover:text-ink">
                 Stress-test it <ArrowRight size={14} aria-hidden />
               </span>
@@ -176,7 +176,7 @@ export default function Home() {
             <div className="lg:sticky lg:top-24">
               <h2 className="t-display max-w-[11ch]">What I build for others.</h2>
               <p className="mt-6 max-w-[38ch] text-ink-2">
-                Freelance builds, partnerships and product roles. Each capability below is backed by a product you can inspect.
+                Freelance builds, partnerships and product roles.
               </p>
               <Link href="/contact/" className="btn btn-primary mt-8">
                 {CTA.contact}
@@ -210,10 +210,9 @@ export default function Home() {
         <Wrap className="grid items-center gap-12 py-20 md:grid-cols-12 md:py-28">
           <div className="md:col-span-5">
             <p className="t-label text-night-ink/60">Ziggy</p>
-            <h2 className="t-display mt-4 max-w-[13ch]">A smart home that speaks Hebrew.</h2>
+            <h2 className="t-display mt-4 max-w-[13ch]">A smart home you can talk to.</h2>
             <p className="mt-6 max-w-[44ch] text-night-ink/75">
-              Off-the-shelf radios, sensors and a mini-PC, paired at the bench and shipped as one kit. Above them sits the part
-              I designed: a bilingual app, a chat agent with 35 tools, and fleet updates that roll out in stages.
+              Radios, sensors and a mini-PC, paired at the bench and shipped as one kit, with an app and a chat agent on top.
             </p>
             <Link href="/work/ziggy/" className="mt-8 inline-flex items-center gap-2 font-[540] text-night-ink underline decoration-night-ink/30 underline-offset-4 hover:decoration-[var(--ziggy)]">
               Inside Ziggy <ArrowRight size={14} aria-hidden />
@@ -221,7 +220,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 items-end gap-6 md:col-span-7">
             <Phone video="ziggy/video/app-chat-mobile-en" poster="/media/ziggy/app/chat-mobile-en-780.webp" alt="Ziggy chat: turning off the living room and cooling the bedroom in one sentence" />
-            <Phone k="ziggy/app/home-mobile-he" alt="Ziggy home screen in Hebrew with rooms and pinned devices" className="mb-12" />
+            <Phone k="ziggy/app/home-mobile-en" alt="Ziggy home screen with rooms and pinned devices" className="mb-12" />
           </div>
         </Wrap>
       </section>

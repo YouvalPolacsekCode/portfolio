@@ -9,40 +9,37 @@ type Lens = "avi" | "noa" | "totals";
 
 interface Acct {
   id: string;
-  he: string;
+  name: string;
   mask: string;
   value: string;
   note?: string;
 }
 
-const JOINT: Acct = { id: "joint", he: "מזרחי משותף", mask: "3302", value: ils(24380) };
-const SAVINGS: Acct = { id: "sav", he: "חיסכון משותף", mask: "Joint savings", value: ils(23000) };
-const SH_CARD: Acct = { id: "shcard", he: "כרטיס משותף", mask: "9922", value: `${ils(3258)} due 10 Dec` };
-const AVI: Acct = { id: "avi", he: "מזרחי · Avi", mask: "1201", value: ils(11240) };
-const AVI_CARD: Acct = { id: "avicard", he: "כרטיס · Avi", mask: "9911", value: `${ils(1472)} due 10 Dec` };
-const NOA: Acct = { id: "noa", he: "חשבון · Noa", mask: "4403", value: ils(8920) };
-const NOA_CARD: Acct = { id: "noacard", he: "כרטיס · Noa", mask: "4417", value: `${ils(412)} due 10 Dec` };
-const NOA_TOTAL: Acct = { id: "noa", he: "Noa · סך הכול", mask: "totals only", value: ils(8920), note: "No transactions, no merchants" };
+const JOINT: Acct = { id: "joint", name: "Mizrahi joint", mask: "3302", value: ils(24380) };
+const SAVINGS: Acct = { id: "sav", name: "Joint savings", mask: "", value: ils(23000) };
+const SH_CARD: Acct = { id: "shcard", name: "Shared card", mask: "9922", value: `${ils(3258)} due 10 Dec` };
+const AVI: Acct = { id: "avi", name: "Mizrahi · Avi", mask: "1201", value: ils(11240) };
+const AVI_CARD: Acct = { id: "avicard", name: "Card · Avi", mask: "9911", value: `${ils(1472)} due 10 Dec` };
+const NOA: Acct = { id: "noa", name: "Leumi · Noa", mask: "4403", value: ils(8920) };
+const NOA_CARD: Acct = { id: "noacard", name: "Card · Noa", mask: "4417", value: `${ils(412)} due 10 Dec` };
+const NOA_TOTAL: Acct = { id: "noa", name: "Noa, total only", mask: "", value: ils(8920), note: "No transactions, no merchants" };
 
 const LENSES: Record<
   Lens,
-  { tab: string; he: string; viewer: string; accounts: Acct[]; parts: [string, number][]; reason: string; probe: string }
+  { tab: string; viewer: string; accounts: Acct[]; parts: [string, number][]; reason: string }
 > = {
   avi: {
     tab: "As Avi",
-    he: "בתור אבי",
     viewer: "Avi",
     accounts: [JOINT, AVI, AVI_CARD, SH_CARD, SAVINGS],
     parts: [
       ["Avi's room", 1512],
       ["Joint account room", 447],
     ],
-    reason: "Noa's private money is not included. If it were, Avi could work out her balance by subtraction.",
-    probe: "GET one of Noa's transactions by id: 404, the same answer as an id that never existed.",
+    reason: "Noa's private money is left out.",
   },
   totals: {
     tab: "Noa shares totals",
-    he: "נועה משתפת סכומים",
     viewer: "Avi",
     accounts: [JOINT, AVI, NOA_TOTAL, AVI_CARD, SH_CARD, SAVINGS],
     parts: [
@@ -50,20 +47,17 @@ const LENSES: Record<
       ["Noa's room, shared as a total", 1189],
       ["Joint account room", 447],
     ],
-    reason: "Noa chose to share totals, so her room counts. The choice is logged and she can revoke it.",
-    probe: "Her transactions still return 404. Totals is the first of three levels; details need more consent.",
+    reason: "Noa shares totals, so her room counts.",
   },
   noa: {
     tab: "As Noa",
-    he: "בתור נועה",
     viewer: "Noa",
     accounts: [JOINT, NOA, NOA_CARD, SH_CARD, SAVINGS],
     parts: [
       ["Noa's room", 1189],
       ["Joint account room", 447],
     ],
-    reason: "Avi's private money is not included. Shared accounts look the same from both sides.",
-    probe: "GET one of Avi's transactions by id: 404. The lens runs on the server, before any response is built.",
+    reason: "Avi's private money is left out.",
   },
 };
 
@@ -111,9 +105,6 @@ export function PrivacyLens() {
               className={`flex flex-col items-center px-2 py-2.5 text-center transition-colors [&+&]:border-s [&+&]:border-rule ${on ? "bg-ink text-paper" : "hover:bg-raised"}`}
             >
               <span className="text-[0.88rem] leading-tight font-[540]">{LENSES[k].tab}</span>
-              <span lang="he" dir="rtl" className="mt-0.5 text-[0.78rem] opacity-70">
-                {LENSES[k].he}
-              </span>
             </button>
           );
         })}
@@ -122,10 +113,7 @@ export function PrivacyLens() {
       <div role="tabpanel" id={`${base}-p`} aria-labelledby={`${base}-t-${lens}`} className="p-4 md:p-5">
         <div aria-live="polite" aria-atomic="true">
           <p className="text-[0.82rem] text-ink-3">
-            Household safe to spend, seen by {L.viewer}{" "}
-            <span lang="he" dir="rtl">
-              · אפשר להוציא בבטחה
-            </span>
+            Safe to spend, as {L.viewer} sees it
           </p>
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
@@ -157,9 +145,7 @@ export function PrivacyLens() {
               >
                 <div className="flex items-baseline justify-between gap-3 border-b border-rule py-2">
                   <span className="min-w-0">
-                    <span lang="he" dir="rtl" className="text-[0.95rem]">
-                      {a.he}
-                    </span>{" "}
+                    <span className="text-[0.95rem]">{a.name}</span>{" "}
                     <span className="t-spec text-ink-3">{a.mask}</span>
                     {a.note && <span className="block text-[0.8rem] text-ink-3">{a.note}</span>}
                   </span>
@@ -169,7 +155,6 @@ export function PrivacyLens() {
             ))}
           </AnimatePresence>
         </ul>
-        <p className="t-spec mt-4 text-ink-3">{L.probe}</p>
       </div>
     </div>
   );

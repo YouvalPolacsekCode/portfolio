@@ -38,6 +38,7 @@
   /* Product accents. Each case study maps one of these to --accent. */
   --ziggy: #e09a00;
   --jeff: #3b5cff;
+  --kinetic: #6a4cf0;
   --define: #a8784a;
   --sitesmith: #0f8f5f;
   --revach: #d6304a;
@@ -70,6 +71,7 @@
 
     --ziggy: #ffb31a;
     --jeff: #7f97ff;
+    --kinetic: #a594ff;
     --define: #d3a575;
     --sitesmith: #2ec98b;
     --revach: #ff5c74;
