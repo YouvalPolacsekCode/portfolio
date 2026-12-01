@@ -115,34 +115,32 @@ const Plug = ({ i }: { i: number }) => (
   </svg>
 );
 
-type Part = { n: string; name: string; model: string; note: string; art: ReactNode; pos: string; w: string; mw?: string };
+type Part = { n: string; name: string; model: string; art: ReactNode; pos: string; w: string; mw?: string; secondary?: boolean };
 
 /* xl positions are percentages of the mat; below xl the parts flow in a grid. */
 const PARTS: Part[] = [
   {
     n: "01",
     name: "Brain",
-    model: "Beelink S12 Pro mini PC",
-    note: "Runs Ziggy and Home Assistant. Keeps the radio backup.",
+    model: "Beelink S12 Pro",
     art: <MiniPC i={0} />,
-    mw: "max-w-[150px]",
+    mw: "max-w-[96px] md:max-w-[150px]",
     pos: "xl:left-[44%] xl:top-[7%]",
     w: "xl:w-[17%]",
   },
   {
     n: "02",
-    name: "Zigbee coordinator",
-    model: "SMLIGHT SLZB-07 or Sonoff Dongle-E",
-    note: "Holds the network key.",
+    name: "Zigbee radio",
+    model: "SLZB-07 or Dongle-E",
     art: <Dongle i={1} />,
     pos: "xl:left-[3%] xl:top-[66%]",
     w: "xl:w-[15%]",
   },
   {
     n: "03",
+    secondary: true,
     name: "Thread radio",
-    model: "A second SLZB-07, optional",
-    note: "For Matter devices.",
+    model: "Optional SLZB-07",
     art: <Dongle i={2} dashed />,
     pos: "xl:left-[21%] xl:top-[66%]",
     w: "xl:w-[15%]",
@@ -151,17 +149,16 @@ const PARTS: Part[] = [
     n: "04",
     name: "IR blaster",
     model: "Broadlink RM4",
-    note: "Drives the home's own AC and TV.",
     art: <IrBlaster i={3} />,
-    mw: "max-w-[96px]",
+    mw: "max-w-[64px] md:max-w-[96px]",
     pos: "xl:left-[64%] xl:top-[9%]",
     w: "xl:w-[9%]",
   },
   {
     n: "05",
+    secondary: true,
     name: "Sensors",
-    model: "Sonoff door, temperature, motion, mmWave",
-    note: "Who is in which room, and how warm it is.",
+    model: "Door, temp, motion, mmWave",
     art: (
       <div className="grid grid-cols-4 items-end gap-[8%]">
         <Door i={4} />
@@ -175,9 +172,9 @@ const PARTS: Part[] = [
   },
   {
     n: "06",
+    secondary: true,
     name: "Light and power",
-    model: "Three Zigbee bulbs, one plug",
-    note: "The plug takes an Israeli socket.",
+    model: "3 bulbs, 1 plug",
     art: (
       <div className="grid grid-cols-4 items-end gap-[6%]">
         <Bulb i={8} />
@@ -193,13 +190,12 @@ const PARTS: Part[] = [
 
 function Callout({ p }: { p: Part }) {
   return (
-    <figcaption className="mt-3">
+    <figcaption className="mt-2 md:mt-3">
       <p className="flex items-baseline gap-2">
         <span className="t-spec bg-ink px-1.5 text-[0.75rem] leading-[1.35rem] text-paper">{p.n}</span>
         <span className="font-guest text-[1.02rem] leading-tight font-medium text-ink">{p.name}</span>
       </p>
-      <p className="t-spec mt-1 text-[0.75rem] leading-snug text-ink-2">{p.model}</p>
-      <p className="mt-1 max-w-[30ch] text-[0.85rem] leading-snug text-ink-2">{p.note}</p>
+      <p className="t-spec mt-1 hidden text-[0.75rem] leading-snug text-ink-2 md:block">{p.model}</p>
     </figcaption>
   );
 }
@@ -240,21 +236,21 @@ export function Bench({ children }: { children: ReactNode }) {
           backgroundRepeat: "repeat-x",
         }}
       />
-      <div className="relative px-5 pt-8 pb-8 sm:px-8 xl:min-h-[780px] xl:px-12 xl:pt-12">
+      <div className="relative px-5 pt-5 pb-5 sm:px-8 md:pt-8 md:pb-8 xl:min-h-[780px] xl:px-12 xl:pt-12">
         {/* The label card on the mat: lockup and claim. */}
         <div className="relative z-10 xl:w-[38%]">{children}</div>
 
-        <figure className="mt-12 xl:mt-0">
-          <ul aria-label="What is in the box" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:block">
+        <figure className="mt-8 md:mt-12 xl:mt-0">
+          <ul aria-label="What is in the box" className="grid grid-cols-3 items-end gap-x-4 gap-y-5 md:gap-x-6 md:gap-y-10 xl:block">
             {PARTS.map((p, k) => (
-              <li key={p.n} className={`zg-part group xl:absolute ${p.pos} ${p.w}`} style={{ animationDelay: `${k * 70}ms` }}>
+              <li key={p.n} className={`zg-part group xl:absolute ${p.secondary ? "hidden md:list-item" : ""} ${p.pos} ${p.w}`} style={{ animationDelay: `${k * 70}ms` }}>
                 <figure>
                   <div className={`transition-transform duration-300 ease-out group-hover:-translate-y-0.5 ${p.mw ?? ""} xl:max-w-none`}>{p.art}</div>
                   <Callout p={p} />
                 </figure>
               </li>
             ))}
-            <li className="zg-part col-span-2 sm:col-span-1 xl:absolute xl:top-[6%] xl:right-[3%] xl:w-[13%]" style={{ animationDelay: "420ms" }}>
+            <li className="zg-part hidden md:block xl:absolute xl:top-[6%] xl:right-[3%] xl:w-[13%]" style={{ animationDelay: "420ms" }}>
               <figure>
                 <div className="mx-auto max-w-[180px] rotate-[3deg] xl:max-w-[220px]">
                   <Phone k="ziggy/app/home-mobile-en" alt="The Ziggy app home screen on a demo home: rooms and pinned devices" sizes="(min-width:1280px) 13vw, 45vw" />
@@ -264,14 +260,12 @@ export function Bench({ children }: { children: ReactNode }) {
                     <span className="t-spec bg-ink px-1.5 text-[0.75rem] leading-[1.35rem] text-paper">07</span>
                     <span className="font-guest text-[1.02rem] leading-tight font-medium text-ink">The app</span>
                   </p>
-                  <p className="mt-1 max-w-[30ch] text-[0.85rem] leading-snug text-ink-2">The only part the family sees. Real build, demo home.</p>
                 </figcaption>
               </figure>
             </li>
           </ul>
-          <figcaption className="t-label mt-12 flex flex-wrap gap-x-6 gap-y-1 text-ink-3 xl:absolute xl:bottom-5 xl:left-12 xl:mt-0">
-            <span>Fig. 01 · The kit, as it ships</span>
-            <span>Stock parts, paired at the bench · Line drawings, not product photos</span>
+          <figcaption className="t-label mt-12 hidden md:flex flex-wrap gap-x-6 gap-y-1 text-ink-3 xl:absolute xl:bottom-5 xl:left-12 xl:mt-0">
+            <span>Stock parts, paired at the bench</span>
           </figcaption>
         </figure>
       </div>

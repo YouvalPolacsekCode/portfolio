@@ -78,7 +78,7 @@ export function PurchaseSim() {
         {/* Controls */}
         <div className="border-b border-rule-strong p-5 md:p-7 lg:col-span-5 lg:border-e lg:border-b-0">
           <DemoBadge>Demo household</DemoBadge>
-          <div className="mt-7">
+          <div className="mt-5 md:mt-7">
             <div className="flex items-baseline justify-between gap-3">
               <label htmlFor={amountId} className="font-[540]">
                 Price
@@ -100,7 +100,7 @@ export function PurchaseSim() {
               style={{ accentColor: AMBER }}
             />
           </div>
-          <div className="mt-7 grid gap-5">
+          <div className="mt-6 grid grid-cols-2 gap-4 md:mt-7 md:grid-cols-1 md:gap-5">
             <Choice<number>
               legend="Card payments"
               value={payments}
@@ -112,7 +112,7 @@ export function PurchaseSim() {
               value={payer}
               onChange={setPayer}
               options={[
-                { v: "mine", label: "My money" },
+                { v: "mine", label: "Mine" },
                 { v: "shared", label: "Shared" },
               ]}
             />
@@ -124,7 +124,7 @@ export function PurchaseSim() {
           <p className="sr-only" aria-live="polite" aria-atomic="true">
             {`${meta.en}. ${d.reasons[0]}`}
           </p>
-          <div className="relative h-[84px] overflow-hidden" aria-hidden>
+          <div className="relative h-[64px] overflow-hidden md:h-[84px]" aria-hidden>
             <AnimatePresence initial={false} mode="popLayout">
               <motion.div
                 key={d.verdict}
@@ -146,7 +146,7 @@ export function PurchaseSim() {
             </AnimatePresence>
           </div>
           <p className="mt-4 min-h-[2.8em] text-[1.02rem] leading-snug text-ink">{d.reasons.join(" ")}</p>
-          <div className="mt-5">
+          <div className="mt-4 md:mt-5">
             <p className="text-[0.85rem] text-ink-3">{d.account.name}, next 45 days</p>
             <CashLine d={d} />
           </div>

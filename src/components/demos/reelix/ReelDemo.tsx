@@ -99,10 +99,10 @@ export function ReelDemo() {
             </button>
           ))}
         </div>
-        <DemoBadge>Test project, Commons footage</DemoBadge>
+        <DemoBadge>Test project</DemoBadge>
       </div>
 
-      <div className="relative mt-5 aspect-[4/5] overflow-hidden bg-black sm:aspect-[16/9]">
+      <div className="relative mt-4 aspect-square overflow-hidden bg-black sm:mt-5 sm:aspect-[16/9]">
         {mode === "raw" ? <Raw /> : <Reel muted={muted} />}
         {mode === "reel" && (
           <button

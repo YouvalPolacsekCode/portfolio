@@ -5,7 +5,8 @@ import { motion } from "motion/react";
 import { ACCOUNTS, HORIZON_DAYS, fmtDate, ils, type Decision } from "./engine";
 import { AMBER, RED } from "./tokens";
 
-const H = 244;
+const TALL = 244;
+const SHORT = 184;
 const PAD = { t: 26, r: 14, b: 40, l: 14 };
 const TICKS = [0, 11, 33, 45];
 const ease = [0.2, 0, 0, 1] as const;
@@ -34,6 +35,7 @@ export function CashLine({ d }: { d: Decision }) {
     return () => ro.disconnect();
   }, []);
 
+  const H = w < 520 ? SHORT : TALL;
   const acc = d.account;
   const base = d.base.map((p) => p.balance);
   const after = d.after.map((p) => p.balance);
@@ -164,7 +166,7 @@ export function CashLine({ d }: { d: Decision }) {
           ))}
         </svg>
       </div>
-      <figcaption className="t-spec mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-ink-3">
+      <figcaption aria-hidden className="t-spec mt-3 hidden flex-wrap gap-x-5 gap-y-1.5 text-ink-3 md:flex">
         <span className="inline-flex items-center gap-2">
           <span aria-hidden className="h-[2px] w-5 bg-ink" /> With the purchase
         </span>

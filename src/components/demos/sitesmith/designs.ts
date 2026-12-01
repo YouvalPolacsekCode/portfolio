@@ -2,7 +2,7 @@
  * The reference designs, tyre shop first. All are fictional businesses with placeholder
  * numbers; the caption below travels with every one of them.
  */
-export const CAPTION = "Sample design generated with SiteSmith. Fictional business.";
+export const CAPTION = "Fictional business.";
 
 export type Design = {
   slug: string;

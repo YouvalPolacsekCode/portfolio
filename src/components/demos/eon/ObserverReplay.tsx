@@ -17,6 +17,15 @@ export function ObserverReplay() {
   const [at, setAt] = useState(0);
   const [holding, setHolding] = useState(false);
   const reduce = useReducedMotion();
+  // Phones get a strip of the plan around the wall; wider screens the whole square.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const m = DAY[at];
   const last = at === DAY.length - 1;
@@ -40,16 +49,15 @@ export function ObserverReplay() {
 
   return (
     <div className="border border-rule-strong bg-paper">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-3 md:px-6">
-        <p className="t-label text-ink-2">Test being · scripted mind · cycle engine</p>
-        <DemoBadge>Scripted day, fictional prices. Not the being.</DemoBadge>
-      </div>
 
       <div className="grid md:grid-cols-12">
         {/* Survey view: overhead plan, north up. */}
         <figure className="border-b border-rule p-4 md:col-span-5 md:border-e md:border-b-0 md:p-6">
-          <p className="t-label mb-3 text-ink-3">Survey view · overhead, north up</p>
-          <svg viewBox="0 0 240 240" className="aspect-square w-full border border-rule text-ink" role="img" aria-label={`Overhead plan at ${m.time}: ${m.label.toLowerCase()}`}>
+          <div className="mb-2 md:mb-3">
+            <DemoBadge>Scripted, fictional prices</DemoBadge>
+          </div>
+          <p className="t-label mb-3 hidden text-ink-3 md:block">Survey view, north up</p>
+          <svg viewBox={wide ? "0 0 240 240" : "0 84 240 96"} className="aspect-[5/2] w-full border border-rule text-ink md:aspect-square" role="img" aria-label={`Overhead plan at ${m.time}: ${m.label.toLowerCase()}`}>
             <defs>
               <pattern id="eon-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" strokeWidth="1" />
@@ -125,15 +133,15 @@ export function ObserverReplay() {
                   {cur && (
                     <div className="mt-3 grid gap-3">
                       <div>
-                        <p className="t-label text-ink-3">Confirmed by the platform</p>
+                        <p className="t-label text-ink-3">Platform fact</p>
                         <p className="mt-1 text-ink">{d.fact}</p>
                       </div>
                       <div className="border-s border-ink ps-4">
-                        <p className="font-guest text-[1.3rem] leading-snug text-ink italic">
+                        <p className="font-guest text-[1.12rem] leading-snug text-ink italic md:text-[1.3rem]">
                           <span className="t-spec not-italic text-ink-3">[fixture] </span>
                           {d.words}
                         </p>
-                        <p className="t-label mt-1 text-ink-3">Text the mind wrote. Not a verified fact.</p>
+                        <p className="t-label mt-1 text-ink-3">The mind&apos;s words, unverified</p>
                       </div>
                     </div>
                   )}
@@ -148,7 +156,7 @@ export function ObserverReplay() {
       <div className="border-t border-rule px-4 py-4 md:px-6">
         <div className="t-spec flex flex-wrap justify-between gap-2 text-ink-2">
           <span>
-            Today&apos;s share <span className="text-ink">{usd(SHARE)}</span> of a $100 month
+            Today&apos;s share <span className="text-ink">{usd(SHARE)}</span>
           </span>
           <span>
             settled <span className="text-ink">{usd(settled)}</span>
@@ -158,7 +166,7 @@ export function ObserverReplay() {
                 · reserved <span className="text-ink">{usd(held)}</span> max
               </>
             ) : (
-              <> · {usd(m.max - m.cost)} returned</>
+              <span className="hidden sm:inline"> · {usd(m.max - m.cost)} returned</span>
             )}
           </span>
         </div>
@@ -168,11 +176,11 @@ export function ObserverReplay() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-rule px-4 py-4 md:px-6">
-        <button type="button" className="btn btn-ghost h-10 px-4" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous moment">
+      <div className="flex items-center gap-3 border-t border-rule px-4 py-4 md:px-6">
+        <button type="button" className="btn btn-ghost h-10 shrink-0 px-4" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous moment">
           Back
         </button>
-        <label className="flex min-w-[10rem] flex-1 items-center gap-3">
+        <label className="flex min-w-0 flex-1 items-center gap-3">
           <span className="sr-only">Moment in the day</span>
           <input
             type="range"
@@ -185,8 +193,8 @@ export function ObserverReplay() {
             className="w-full accent-[var(--ink)]"
           />
         </label>
-        <button type="button" className="btn btn-primary h-10 px-4" onClick={() => (last ? go(0) : go(at + 1))}>
-          {last ? "Replay the day" : "Next moment"}
+        <button type="button" className="btn btn-primary h-10 shrink-0 px-4" onClick={() => (last ? go(0) : go(at + 1))}>
+          {last ? "Replay" : "Next"}
         </button>
       </div>
 
@@ -195,7 +203,7 @@ export function ObserverReplay() {
       </p>
       {last && (
         <p className="border-t border-rule px-4 py-3 text-ink-2 md:px-6">
-          The day settled at <span className="text-ink">{usd(DAY.reduce((s, d) => s + d.cost, 0))}</span>, inside today&apos;s share. Nothing was refused. With a live mind, a call whose maximum did not fit would be refused before it was made.
+          Settled at <span className="text-ink">{usd(DAY.reduce((s, d) => s + d.cost, 0))}</span>, inside today&apos;s share. A call whose maximum did not fit would be refused before it ran.
         </p>
       )}
     </div>

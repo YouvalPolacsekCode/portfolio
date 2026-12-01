@@ -10,10 +10,8 @@ export function FooterPitch() {
   if (path?.startsWith("/contact")) return null;
   return (
     <div className="md:col-span-6">
-      <p className="t-display max-w-[15ch]">Tell me what you&apos;re building.</p>
-      <p className="t-lead mt-6 max-w-[44ch] text-ink-2">
-        I reply to every message, usually within two working days. A few lines is enough to start.
-      </p>
+      <p className="max-w-[15ch] text-[2rem] leading-[1] font-[520] tracking-[-0.03em] md:text-[clamp(2.5rem,5vw,4.5rem)]">Tell me what you&apos;re building.</p>
+      <p className="mt-4 max-w-[44ch] text-ink-2">A few lines is enough. I reply within two working days.</p>
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
         <Link href="/contact/" className="btn btn-primary">
           {CTA.contact}

@@ -63,14 +63,9 @@ export function Specimen() {
   const s = SPECIMENS[sel];
   return (
     <div ref={root}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-y border-ink py-2">
-        <p className="t-label text-ink">Specimen · one answer, twelve hands</p>
-        <p className="t-label text-ink-3">&ldquo;{LINE}&rdquo; · palettes from the product</p>
-      </div>
-
-      <div className="mt-px grid grid-cols-3 gap-px bg-rule-strong md:grid-cols-6">
+      <div className="grid grid-cols-6 gap-px border border-rule-strong bg-rule-strong">
         {/* the big stage */}
-        <figure className="col-span-3 flex flex-col bg-paper md:row-span-2">
+        <figure className="col-span-6 flex flex-col bg-paper md:col-span-3 md:row-span-2">
           <div className="relative aspect-[4/3] md:aspect-auto md:flex-1">
             <Board s={s} run={bigRun} big />
           </div>
@@ -88,6 +83,7 @@ export function Specimen() {
             key={x.key}
             type="button"
             aria-pressed={k === sel}
+            aria-label={`${x.title}. Set it on the big stage.`}
             onClick={() => choose(k)}
             onPointerEnter={() => replay(k)}
             onFocus={(e) => e.currentTarget.matches(":focus-visible") && replay(k)}
@@ -97,11 +93,8 @@ export function Specimen() {
               <Board s={x} run={runs[k]} />
               {k === sel && <span aria-hidden className="absolute inset-0 outline-[3px] -outline-offset-[3px] outline-accent outline" />}
             </span>
-            <span className="flex items-baseline gap-2 border-t border-rule px-2 py-1.5">
-              <span aria-hidden className="t-label num text-ink-3">{String(k + 1).padStart(2, "0")}</span>
-              <span className="truncate text-[0.82rem] font-[560] text-ink group-hover:underline">{x.title}</span>
-              <span className="sr-only">. Set it on the big stage.</span>
-              <span aria-hidden className="t-label ms-auto hidden text-ink-3 xl:inline">{x.pal.name}</span>
+            <span aria-hidden className="t-label num hidden border-t border-rule px-2 py-1.5 text-ink-3 group-hover:text-ink md:block">
+              {String(k + 1).padStart(2, "0")}
             </span>
           </button>
         ))}

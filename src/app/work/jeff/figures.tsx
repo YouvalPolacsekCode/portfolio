@@ -21,11 +21,11 @@ export function Memory() {
   return (
     <figure>
       <div className="grid items-stretch gap-6 md:grid-cols-[minmax(0,15rem)_minmax(4rem,1fr)_minmax(0,26rem)] md:gap-0">
-        <ul className="grid content-center" aria-label="Channels it reads">
+        <ul className="flex flex-wrap content-center gap-1.5 md:grid md:gap-0" aria-label="Channels it reads">
           {CHANNELS.map((c) => (
-            <li key={c} className="flex h-11 items-center justify-between gap-3 border-t border-rule first:border-t-0">
-              <span className="text-[1rem] text-ink">{c}</span>
-              <span aria-hidden className="size-1.5 bg-ink-3" />
+            <li key={c} className="flex items-center justify-between gap-3 border border-rule px-2 py-1 md:h-11 md:border-0 md:border-t md:px-0 md:py-0 md:first:border-t-0">
+              <span className="text-[0.9rem] text-ink md:text-[1rem]">{c}</span>
+              <span aria-hidden className="hidden size-1.5 bg-ink-3 md:block" />
             </li>
           ))}
         </ul>
@@ -46,13 +46,13 @@ export function Memory() {
             <span className="t-label text-ink-2">brain/</span>
             <span className="t-label text-ink-3">private git repo</span>
           </div>
-          <ul className="t-spec grid gap-1.5 px-4 py-4">
+          <ul className="t-spec grid grid-cols-2 gap-1.5 px-4 py-4 sm:grid-cols-1">
             {TREE.map((d) => (
-              <li key={d.dir} className="grid grid-cols-[7rem_1fr] gap-2">
+              <li key={d.dir} className={`grid gap-x-2 sm:grid-cols-[7rem_1fr] ${d.locked ? "col-span-2 grid-cols-[auto_1fr] sm:col-span-1" : ""}`}>
                 <span className={d.locked ? "text-accent" : "text-ink"}>{d.dir}</span>
                 <span className="text-ink-3">
-                  {d.files.join("  ")}
-                  {d.locked && <span className="text-accent"> · no tool can write</span>}
+                  <span className="hidden sm:inline">{d.files.join("  ")}</span>
+                  {d.locked && <span className="text-accent"><span className="hidden sm:inline"> · </span>no tool can write</span>}
                 </span>
               </li>
             ))}
@@ -60,9 +60,6 @@ export function Memory() {
           <p className="t-spec border-t border-rule px-4 py-2.5 text-ink-2">git pull → run → git commit</p>
         </div>
       </div>
-      <figcaption className="t-spec mt-4 text-ink-3">
-        Fig. 1 · Channels in, one memory. File names are fictional; the folders are the real layout.
-      </figcaption>
     </figure>
   );
 }
@@ -80,8 +77,8 @@ export function Device({ k, alt, className = "", sizes = "(min-width:1024px) 22v
 
 function Node({ title, sub, children, accent }: { title: string; sub: string; children?: ReactNode; accent?: boolean }) {
   return (
-    <div className={`border bg-paper p-5 ${accent ? "border-accent" : "border-rule-strong"}`}>
-      <p className="font-guest text-[1.5rem] leading-tight text-ink">{title}</p>
+    <div className={`border bg-paper p-3 sm:p-5 ${accent ? "border-accent" : "border-rule-strong"}`}>
+      <p className="font-guest text-[1.25rem] leading-tight text-ink sm:text-[1.5rem]">{title}</p>
       <p className="t-label mt-1 text-ink-3">{sub}</p>
       {children}
     </div>
@@ -92,31 +89,27 @@ function Node({ title, sub, children, accent }: { title: string; sub: string; ch
 export function HomeBox() {
   return (
     <figure>
-      <div className="grid items-center gap-4 md:grid-cols-[1fr_9rem_1fr]">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 md:grid-cols-[1fr_9rem_1fr] md:items-center md:gap-4">
         <Node title="Jeff" sub="Always on, in the cloud">
-          <ul className="mt-4 grid gap-1.5 text-[0.95rem] text-ink-2">
+          <ul className="mt-3 grid gap-1.5 text-[0.9rem] leading-snug text-ink-2 sm:mt-4 sm:text-[0.95rem]">
             <li>The brain and the gate</li>
-            <li>Queues a job when you ask for an errand</li>
-            <li>Posts the result back into the chat</li>
+            <li>Posts results back to the chat</li>
           </ul>
         </Node>
-        <div className="flex flex-col items-center gap-2 py-2 text-center" aria-hidden>
-          <span className="t-label text-ink-3">polls for jobs</span>
-          <span className="flex w-full items-center">
+        <div className="flex flex-col items-center justify-center gap-2 py-2 text-center" aria-hidden>
+          <span className="t-label hidden text-ink-3 md:block">polls for jobs</span>
+          <span className="flex w-5 items-center md:w-full">
             <span className="text-accent">◂</span>
             <span className="h-px flex-1 bg-accent" />
           </span>
-          <span className="t-label text-ink-3">over HTTP</span>
         </div>
         <Node title="The home box" sub="Tailnet only, no inbound port" accent>
-          <ul className="mt-4 grid gap-1.5 text-[0.95rem] text-ink-2">
-            <li>Browser worker: a real browser, paused for any SMS code</li>
-            <li>Logins filled from a sealed vault the model never sees</li>
-            <li>Code worker: Claude Code in a clone, opens a pull request</li>
+          <ul className="mt-3 grid gap-1.5 text-[0.9rem] leading-snug text-ink-2 sm:mt-4 sm:text-[0.95rem]">
+            <li>A real browser for errands</li>
+            <li>Claude Code for code jobs</li>
           </ul>
         </Node>
       </div>
-      <figcaption className="t-spec mt-4 text-ink-3">Fig. 3 · The house asks the cloud for work.</figcaption>
     </figure>
   );
 }

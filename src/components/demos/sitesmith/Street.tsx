@@ -21,7 +21,8 @@ export function Street() {
     el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.8, 520), behavior: "smooth" });
   };
   const [lead, ...rest] = DESIGNS;
-  const shops: (Design | "stop")[] = [lead, rest[0], "stop", ...rest.slice(1)];
+  // A short street: the viewer below shows every design.
+  const shops: (Design | "stop")[] = [lead, rest[0], "stop", ...rest.slice(1, 3)];
 
   return (
     <div>
@@ -92,7 +93,7 @@ function Stamp({ children, i, tone = "cream" }: { children: React.ReactNode; i: 
 
 function Shop({ d, n, lead }: { d: Design; n: number; lead: boolean }) {
   return (
-    <li className={`snap-start ${lead ? "w-[min(84vw,700px)]" : "w-[min(72vw,430px)]"}`}>
+    <li className={`snap-start ${lead ? "w-[min(78vw,700px)]" : "w-[min(72vw,430px)]"}`}>
       <Fascia title={d.trade} he={d.he} sub={d.town} />
       <div className="relative aspect-[16/10] overflow-hidden border border-rule-strong bg-plate">
         <Shot

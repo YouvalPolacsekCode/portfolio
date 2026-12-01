@@ -9,10 +9,10 @@ import { Code } from "@/components/brand/Marks";
 export function Footer() {
   return (
     <footer className="border-t border-rule">
-      <Wrap className="grid gap-12 py-16 md:grid-cols-12 md:py-24">
+      <Wrap className="grid gap-10 py-12 md:grid-cols-12 md:py-24">
         <FooterPitch />
 
-        <nav aria-label="Work" className="md:col-span-3 md:col-start-8">
+        <nav aria-label="Work" className="hidden md:col-span-3 md:col-start-8 md:block">
           <p className="t-label text-ink-3">Work</p>
           <ul className="mt-4 space-y-2">
             {WORK.map((p) => (

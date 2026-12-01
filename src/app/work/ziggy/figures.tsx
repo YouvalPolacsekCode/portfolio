@@ -3,12 +3,12 @@
 /** D1: the matched set. What each half holds, and why either can be replaced. */
 export function Halves() {
   const half = (title: string, model: string, holds: string[]) => (
-    <div className="border border-ink bg-paper p-5 sm:p-6">
-      <p className="font-guest text-[1.35rem] leading-tight font-medium">{title}</p>
+    <div className="border border-ink bg-paper p-4 sm:p-6">
+      <p className="font-guest text-[1.15rem] leading-tight font-medium sm:text-[1.35rem]">{title}</p>
       <p className="t-spec mt-1 text-ink-3">{model}</p>
-      <ul className="mt-5 grid gap-2">
+      <ul className="mt-4 grid gap-2 sm:mt-5">
         {holds.map((h) => (
-          <li key={h} className="flex items-center gap-3 border-t border-rule pt-2 text-[0.98rem] text-ink">
+          <li key={h} className="flex items-center gap-2 border-t border-rule pt-2 text-[0.92rem] text-ink sm:gap-3 sm:text-[0.98rem]">
             <span aria-hidden className="size-2 shrink-0 bg-accent" />
             {h}
           </li>
@@ -18,26 +18,15 @@ export function Halves() {
   );
   return (
     <figure>
-      <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr] md:gap-0">
-        {half("The dongle", "Zigbee coordinator", ["The network key"])}
-        <div className="flex items-center justify-center md:w-36" aria-hidden>
+      <div className="relative grid grid-cols-2 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-0">
+        {half("The dongle", "Zigbee radio", ["Network key"])}
+        <div className="absolute top-1/2 left-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center md:static md:w-36 md:translate-none" aria-hidden>
           <span className="hidden h-px flex-1 bg-ink md:block" />
           <span className="t-label border border-ink bg-accent px-2 py-1 text-ink">paired</span>
           <span className="hidden h-px flex-1 bg-ink md:block" />
         </div>
-        {half("The mini PC", "The brain", ["The device list", "A backup of the coordinator"])}
+        {half("The mini PC", "The brain", ["Device list", "Radio backup"])}
       </div>
-      <dl className="mt-6 grid gap-px border border-rule bg-rule sm:grid-cols-2">
-        {[
-          ["If the dongle dies", "The backup goes onto a new dongle of the same family. Nothing is re-paired."],
-          ["If the PC dies", "The daily backup goes onto a new PC, and the same dongle plugs in."],
-        ].map(([k, v]) => (
-          <div key={k} className="bg-paper p-5">
-            <dt className="t-label text-ink-3">{k}</dt>
-            <dd className="mt-2 text-[0.98rem] leading-snug text-ink">{v}</dd>
-          </div>
-        ))}
-      </dl>
     </figure>
   );
 }

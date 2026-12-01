@@ -26,7 +26,7 @@ const names = (ids: string[]) => joinNames(ids.map((id) => LABEL[id] ?? id));
 const RISE = [0.2, 0.8, 0.2, 1] as const;
 
 export function Playground() {
-  const [on, setOn] = useState<string[]>(["living-1", "kitchen-1", "bedroom-1"]);
+  const [on, setOn] = useState<string[]>(["bedroom-1"]);
   const [last, setLast] = useState<string>("bedroom-1");
 
   const rooms = useMemo(() => TILES.filter((t) => on.includes(t.id)).map(make), [on]);
@@ -47,9 +47,9 @@ export function Playground() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="border border-rule-strong bg-paper">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-3 sm:px-5">
-          <p className="font-guest text-[1.2rem]">Tap rooms to build the home</p>
-          <DemoBadge>Demo home. Published catalogue prices.</DemoBadge>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-3 sm:gap-3 sm:px-5">
+          <p className="font-guest text-[1.1rem] sm:text-[1.2rem]">Tap rooms to build</p>
+          <DemoBadge>Demo. Published prices.</DemoBadge>
         </div>
 
         <div className="grid lg:grid-cols-12">
@@ -58,7 +58,7 @@ export function Playground() {
             <div
               role="group"
               aria-label="Rooms"
-              className="grid aspect-[4/3] gap-[3px] border-[3px] border-ink bg-ink sm:aspect-[16/9]"
+              className="grid aspect-[3/2] gap-[3px] border-[3px] border-ink bg-ink sm:aspect-[16/9]"
               style={{
                 gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
                 gridTemplateRows: "1fr 1.25fr 0.55fr",
@@ -100,7 +100,7 @@ export function Playground() {
                 );
               })}
             </div>
-            <p aria-live="polite" className="mt-4 min-h-[2.75rem] border-s-2 border-accent ps-3 text-[0.92rem] leading-snug text-ink-2">
+            <p aria-live="polite" className="mt-3 min-h-[2.75rem] sm:mt-4 border-s-2 border-accent ps-3 text-[0.92rem] leading-snug text-ink-2">
               {line}
             </p>
           </div>
@@ -136,6 +136,9 @@ export function Playground() {
                   </motion.li>
                 ))}
               </AnimatePresence>
+              {rec.packs.length === 0 && flags.length === 0 && (
+                <li className="hidden px-5 py-4 text-[0.92rem] leading-snug text-ink-3 lg:block">Add a room. A pack joins only when a room needs most of it.</li>
+              )}
               {flags.length > 0 && (
                 <li className="px-4 py-3 sm:px-5">
                   <p className="t-label text-ink-3">Not sold, said</p>

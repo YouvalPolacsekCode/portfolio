@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 /*
  * The hero: a split terminal. On the left, the day coming in. On the right,
@@ -19,12 +19,10 @@ interface Line {
 }
 
 const DAY: Line[] = [
-  { t: "06:12", src: "Home", text: "Water heater reported a fault. The breaker is off.", draft: "sam" },
-  { t: "07:40", src: "Gmail", text: "Omar sent the quote for 40 sensor kits.", draft: "omar" },
-  { t: "08:00", src: "Brief", text: "Three things today. The dentist moved to Thursday." },
-  { t: "09:12", src: "WhatsApp", text: "Noa: Still on for Friday? Can we push to 20:30?", draft: "noa" },
-  { t: "10:20", src: "Calendar", text: "Friday is free after 19:00." },
-  { t: "11:05", src: "Bank feed", text: "Streaming service charged twice on the 3rd." },
+  { t: "06:12", src: "Home", text: "Water heater fault. The breaker is off.", draft: "sam" },
+  { t: "07:40", src: "Gmail", text: "Omar sent the quote for 40 kits.", draft: "omar" },
+  { t: "09:12", src: "WhatsApp", text: "Noa: Can we push Friday to 20:30?", draft: "noa" },
+  { t: "11:05", src: "Bank feed", text: "Streaming charged twice on the 3rd." },
 ];
 
 interface Held {
@@ -40,8 +38,8 @@ const HELD: Held[] = [
     id: "omar",
     tool: "Gmail send",
     to: "omar@supplier.example",
-    draft: "Hi Omar, thanks for the quote. Yes to 40 kits at the price you sent; please confirm delivery by the 12th.",
-    does: "Sends this email from your Gmail, as drafted. A short window to undo follows.",
+    draft: "Hi Omar, yes to 40 kits at your price. Please confirm delivery by the 12th.",
+    does: "Sends this email from your Gmail, as drafted.",
   },
   {
     id: "noa",
@@ -54,10 +52,17 @@ const HELD: Held[] = [
     id: "sam",
     tool: "WhatsApp send",
     to: "Sam, plumber",
-    draft: "Hi Sam, the water heater faulted at 06:12 and the breaker is off. Could you come by today?",
+    draft: "Hi Sam, the water heater faulted and the breaker is off. Could you come today?",
     does: "Sends this message to Sam on WhatsApp, as drafted.",
   },
 ];
+
+const WIDE = "(min-width: 768px)";
+function subscribeWide(cb: () => void) {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
 
 export function Terminal() {
   // queue order of held drafts; the first is the card in front
@@ -83,6 +88,8 @@ export function Terminal() {
     setSaid("The drafts are held again.");
   };
 
+  // Phones show only the held card: the incoming pane is CSS-hidden there, and left out once hydrated.
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
   const state = (l: Line) => (!l.draft ? null : approved.includes(l.draft) ? "approved" : "held");
 
   return (
@@ -94,7 +101,8 @@ export function Terminal() {
 
       <div className="grid md:grid-cols-[1.05fr_1fr]">
         {/* the day, coming in */}
-        <section aria-label="The day, coming in" className="border-b border-rule md:border-e md:border-b-0">
+        {wide && (
+        <section aria-label="The day, coming in" className="hidden border-b border-rule md:block md:border-e md:border-b-0">
           <p className="t-label px-4 pt-4 text-ink-3 md:px-6 md:pt-5">Coming in</p>
           <ol className="mt-2 pb-2 md:pb-4">
             {DAY.map((l) => {
@@ -119,6 +127,7 @@ export function Terminal() {
             })}
           </ol>
         </section>
+        )}
 
         {/* drafts, held behind the card */}
         <section aria-label="Held for you" className="flex flex-col bg-plate p-4 md:px-6 md:pt-5 md:pb-4">
@@ -140,18 +149,18 @@ export function Terminal() {
             {front ? (
               <article
                 aria-label={`${front.tool} to ${front.to}`}
-                className="relative flex h-full min-h-[18rem] flex-col border border-rule-strong bg-paper p-5 md:p-6"
+                className="relative flex h-full min-h-[15rem] flex-col border border-rule-strong bg-paper p-4 md:min-h-[18rem] md:p-6"
               >
                 <p className="t-label flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-3">
                   <span className="border border-accent px-1.5 py-0.5 text-accent">Drafted by Jeff</span>
                   {front.tool}
                 </p>
                 <p className="mt-3 text-[0.95rem] text-ink-2">To {front.to}</p>
-                <p className="font-guest mt-4 text-[1.35rem] leading-[1.4] text-ink md:text-[1.5rem]">{front.draft}</p>
-                <p className="mt-5 border-t border-rule pt-3 text-[0.9rem] leading-snug text-ink-2">
+                <p className="font-guest mt-3 text-[1.25rem] leading-[1.35] text-ink md:mt-4 md:text-[1.5rem] md:leading-[1.4]">{front.draft}</p>
+                <p className="mt-4 border-t border-rule pt-3 text-[0.9rem] leading-snug text-ink-2 md:mt-5">
                   <span className="text-ink">What Approve does.</span> {front.does}
                 </p>
-                <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                <div className="mt-auto flex flex-wrap gap-2 pt-4 md:pt-5">
                   <button type="button" onClick={approve} className="btn border-accent bg-accent text-paper hover:bg-paper hover:text-accent active:scale-[0.97]">
                     Approve
                   </button>
@@ -174,9 +183,7 @@ export function Terminal() {
       </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-rule px-4 py-2.5 md:px-5">
-        <p className="t-label num text-ink-3">Read 6</p>
-        <p className="t-label num text-ink-3">Drafted 3</p>
-        <p className="t-label num text-ink-3">Approved {approved.length}</p>
+        <p className="t-label num hidden text-ink-3 md:block">Approved {approved.length}</p>
         <p className="t-label num ms-auto text-ink-2">Sent without you 0</p>
       </div>
       <p className="sr-only" aria-live="polite">

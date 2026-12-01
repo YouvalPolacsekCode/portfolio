@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HOLDINGS, SYNCED, TOTAL, pc, plain, usd } from "./snapshot";
 import { CORAL } from "./tokens";
+import { useWide } from "./useWide";
 
 type Prompt = "why" | "alert" | "sell";
 type Card = "pending" | "approved" | "rejected";
@@ -57,11 +58,6 @@ const WHY: Line[] = [
     from: ["get_news_and_events", "1 independent source"],
     cites: ["AMZN"],
   },
-  {
-    text: <>Index funds, VOO and QQQ, are 27.6% of the book. The index set most of the day.</>,
-    from: ["get_allocation"],
-    cites: ["VOO", "QQQ"],
-  },
 ];
 
 const STEP_MS = 420;
@@ -76,8 +72,9 @@ export function SplitTerminal() {
   const [shown, setShown] = useState(99); // server render: the whole first answer
   const [card, setCard] = useState<Card>("pending");
   const timer = useRef<number | null>(null);
+  const wide = useWide();
 
-  const total = prompt === "why" ? WHY.length : 2;
+  const total = prompt === "why" ? (wide ? WHY.length : 2) : 2;
 
   const ask = (k: Prompt) => {
     setPrompt(k);
@@ -115,59 +112,61 @@ export function SplitTerminal() {
           <span aria-hidden className="size-1.5 bg-accent" />
           Demo · synthetic data
         </span>
-        <span className="ms-auto text-ink-3">Synthetic prices on real tickers · synced {SYNCED} · not advice</span>
+        <span className="ms-auto text-ink-3">Synced {SYNCED} · not advice</span>
       </div>
 
       <div className="grid lg:grid-cols-12">
         {/* Portfolio pane */}
         <div className="min-w-0 border-b border-rule lg:col-span-7 lg:border-e lg:border-b-0">
-          <dl className="grid grid-cols-2 border-b border-rule sm:grid-cols-3">
+          <dl className="grid grid-cols-2 border-rule sm:grid-cols-3 md:border-b">
             <Fig k="Total value" v={plain(TOTAL.value)} big />
             <Fig k="Today" v={`${usd(TOTAL.dayUsd)}  ${pc(TOTAL.dayPct)}`} color={CORAL} />
             <Fig k="Unrealized" v={`${usd(TOTAL.unrealized)}  ${pc(TOTAL.unrealizedPct)}`} className="hidden sm:block" accent />
           </dl>
-          <div className="scroll-x">
-            <table className="w-full min-w-[360px] font-mono text-[0.78rem]">
-              <caption className="sr-only">Synthetic holdings, change today</caption>
-              <thead>
-                <tr className="t-label text-ink-3">
-                  <th scope="col" className="px-4 py-2 text-start font-[500]">
-                    Symbol
-                  </th>
-                  <th scope="col" className="hidden px-2 py-2 text-end font-[500] sm:table-cell">
-                    Value
-                  </th>
-                  <th scope="col" className="px-2 py-2 text-end font-[500]">
-                    Day
-                  </th>
-                  <th scope="col" className="py-2 pe-4 ps-2 text-end font-[500]">
-                    Day %
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {HOLDINGS.map((h) => {
-                  const on = cited.has(h.symbol);
-                  return (
-                    <tr key={h.symbol} className={`border-t border-rule ${on ? "bg-raised" : ""}`}>
-                      <th scope="row" className="relative px-4 py-[7px] text-start font-[500] text-ink">
-                        <span aria-hidden className={`absolute inset-y-0 start-0 w-[3px] ${on ? "bg-accent" : ""}`} />
-                        {h.symbol}
-                        <span className="ms-2 hidden text-ink-3 xl:inline">{h.name}</span>
-                      </th>
-                      <td className="hidden px-2 py-[7px] text-end text-ink-2 sm:table-cell">{plain(h.value)}</td>
-                      <td className="px-2 py-[7px] text-end" style={{ color: CORAL }}>
-                        {usd(h.dayUsd)}
-                      </td>
-                      <td className="py-[7px] pe-4 ps-2 text-end" style={{ color: CORAL }}>
-                        {pc(h.dayPct)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          {wide && (
+            <div className="scroll-x hidden md:block">
+              <table className="w-full min-w-[360px] font-mono text-[0.78rem]">
+                <caption className="sr-only">Synthetic holdings, change today</caption>
+                <thead>
+                  <tr className="t-label text-ink-3">
+                    <th scope="col" className="px-4 py-2 text-start font-[500]">
+                      Symbol
+                    </th>
+                    <th scope="col" className="hidden px-2 py-2 text-end font-[500] sm:table-cell">
+                      Value
+                    </th>
+                    <th scope="col" className="px-2 py-2 text-end font-[500]">
+                      Day
+                    </th>
+                    <th scope="col" className="py-2 pe-4 ps-2 text-end font-[500]">
+                      Day %
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {HOLDINGS.map((h) => {
+                    const on = cited.has(h.symbol);
+                    return (
+                      <tr key={h.symbol} className={`border-t border-rule ${on ? "bg-raised" : ""}`}>
+                        <th scope="row" className="relative px-4 py-[7px] text-start font-[500] text-ink">
+                          <span aria-hidden className={`absolute inset-y-0 start-0 w-[3px] ${on ? "bg-accent" : ""}`} />
+                          {h.symbol}
+                          <span className="ms-2 hidden text-ink-3 xl:inline">{h.name}</span>
+                        </th>
+                        <td className="hidden px-2 py-[7px] text-end text-ink-2 sm:table-cell">{plain(h.value)}</td>
+                        <td className="px-2 py-[7px] text-end" style={{ color: CORAL }}>
+                          {usd(h.dayUsd)}
+                        </td>
+                        <td className="py-[7px] pe-4 ps-2 text-end" style={{ color: CORAL }}>
+                          {pc(h.dayPct)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
 
         {/* Assistant pane */}
@@ -177,7 +176,7 @@ export function SplitTerminal() {
             <p className="ms-auto w-fit max-w-[90%] border border-rule-strong px-3 py-2 text-[0.92rem] text-ink">{q.ask}</p>
             <div className="mt-4 grid gap-3.5 text-[0.95rem] leading-snug text-ink">
               {prompt === "why" &&
-                WHY.slice(0, shown).map((l, i) => (
+                WHY.slice(0, Math.min(shown, wide ? WHY.length : 2)).map((l, i) => (
                   <div key={i}>
                     <p>{l.text}</p>
                     <Chips from={l.from} />
@@ -195,15 +194,15 @@ export function SplitTerminal() {
             </div>
           </div>
           <div className="border-t border-rule px-4 py-3">
-            <p className="t-label text-ink-3">Ask</p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <p className="t-label hidden text-ink-3 md:block">Ask</p>
+            <div className="scroll-x flex gap-2 md:mt-2 md:flex-wrap">
               {PROMPTS.map((p) => (
                 <button
                   key={p.k}
                   type="button"
                   onClick={() => ask(p.k)}
                   aria-pressed={prompt === p.k}
-                  className={`border px-2.5 py-1.5 text-start text-[0.86rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`shrink-0 border px-2.5 py-1.5 text-start text-[0.86rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     prompt === p.k ? "border-ink bg-ink text-paper" : "border-rule-strong text-ink hover:border-ink"
                   }`}
                 >

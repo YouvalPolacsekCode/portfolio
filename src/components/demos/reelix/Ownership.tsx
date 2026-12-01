@@ -57,8 +57,8 @@ export function Ownership() {
   return (
     <div className="border border-rule bg-plate p-4 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="t-label text-ink-3">Tap a lock to mark a clip as hand-edited</p>
-        <DemoBadge>Real clips, made-up edit history</DemoBadge>
+        <p className="t-label text-ink-3">Tap to lock</p>
+        <DemoBadge>Made-up edit history</DemoBadge>
       </div>
 
       <div className="scroll-x mt-5">
@@ -90,10 +90,10 @@ export function Ownership() {
         </ol>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-3 md:mt-5">
         {!asked ? (
           <button type="button" onClick={ask} className="btn btn-primary">
-            Ask the AI: &ldquo;make it more dynamic&rdquo;
+            Ask: &ldquo;make it more dynamic&rdquo;
           </button>
         ) : (
           <button type="button" onClick={reset} className="btn btn-ghost">
@@ -103,9 +103,9 @@ export function Ownership() {
         <span className="t-spec text-ink-3">Total {total.toFixed(1)} s</span>
       </div>
 
-      <div aria-live="polite" className="mt-4 min-h-[7.5rem] border-t border-rule pt-3">
-        {asked ? (
-          <ol className="t-spec grid gap-1 text-ink-2">
+      <div aria-live="polite">
+        {asked && (
+          <ol className="t-spec mt-4 grid gap-1 border-t border-rule pt-3 text-ink-2">
             {log.map((l) => (
               <li key={l} className={l.includes("refused") ? "text-ink" : ""}>
                 {l.includes("refused") && <LockSimple size={12} weight="fill" aria-hidden className="me-1.5 inline text-accent" />}
@@ -113,8 +113,6 @@ export function Ownership() {
               </li>
             ))}
           </ol>
-        ) : (
-          <p className="t-spec text-ink-3">The AI&apos;s answer appears here.</p>
         )}
       </div>
     </div>

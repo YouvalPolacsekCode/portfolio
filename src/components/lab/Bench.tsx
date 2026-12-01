@@ -276,29 +276,22 @@ export function Bench() {
         </div>
 
         {/* Entry anatomy */}
-        <div className="grid gap-x-12 gap-y-8 border-x border-b border-rule bg-paper p-5 md:p-8 lg:grid-cols-12">
+        <div className="grid gap-x-12 gap-y-5 border-x border-b border-rule bg-paper p-5 md:p-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="t-label text-ink-3">
-              {labCode(e)} · {e.date}
-            </p>
-            <h2 className="t-h2 mt-3 max-w-[22ch]">{e.name}</h2>
-            <p className="t-lead mt-3 max-w-[46ch] text-ink-2">{e.question}</p>
-            <div className="mt-5">
+            <h2 className="t-h2 max-w-[22ch]">{e.name}</h2>
+            <p className="t-lead mt-2 max-w-[46ch] text-ink-2 md:mt-3">{e.question}</p>
+            <div className="mt-4">
               <Status e={e} />
             </div>
           </div>
           <div className="lg:col-span-5">
-            <dl className="grid gap-4">
-              <div className="border-t border-rule pt-3">
-                <dt className="t-label text-ink-3">Runs on</dt>
-                <dd className="mt-1">{e.runsOn}</dd>
-              </div>
-              <div className="border-t border-rule pt-3">
-                <dt className="t-label text-ink-3">Made with</dt>
-                <dd className="mt-1">{e.madeWith}</dd>
-              </div>
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-rule pt-3 text-[0.95rem]">
+              <dt className="t-label pt-0.5 text-ink-3">Runs on</dt>
+              <dd>{e.runsOn}</dd>
+              <dt className="t-label pt-0.5 text-ink-3">Made with</dt>
+              <dd>{e.madeWith}</dd>
             </dl>
-            <details className="group mt-5 border-t border-rule pt-3">
+            <details className="group mt-4 border-t border-rule pt-3">
               <summary className="t-label flex cursor-pointer list-none items-center justify-between text-ink marker:content-none">
                 Notes
                 <span aria-hidden className="text-ink-3 group-open:hidden">+</span>
@@ -329,16 +322,16 @@ export function BenchGrid() {
             onClick={(ev) => {
               ev.preventDefault();
               pick(e.n);
-            }} className="group flex h-full flex-col p-5">
-            <span className="t-label flex justify-between text-ink-3">
+            }} className="group flex h-full flex-col px-4 py-3 sm:p-5">
+            <span className="t-label flex justify-between gap-3 text-ink-3">
               <span>{labCode(e)}</span>
               <span>{e.date}</span>
             </span>
-            <span className="mt-6 text-[1.1rem] leading-snug font-[560] tracking-[-0.01em] text-ink group-hover:underline group-hover:decoration-rule-strong group-hover:underline-offset-4">
+            <span className="mt-1.5 text-[1.02rem] leading-snug font-[560] tracking-[-0.01em] text-ink group-hover:underline group-hover:decoration-rule-strong group-hover:underline-offset-4 sm:mt-6 sm:text-[1.1rem]">
               {e.name}
             </span>
-            <span className="mt-2 text-[0.92rem] text-ink-2">{e.question}</span>
-            <span className="mt-auto pt-6">
+            <span className="mt-2 hidden text-[0.92rem] text-ink-2 sm:block">{e.question}</span>
+            <span className="mt-auto pt-2 sm:pt-6">
               <Status e={e} link={false} />
             </span>
           </a>

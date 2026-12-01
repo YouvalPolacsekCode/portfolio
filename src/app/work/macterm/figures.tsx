@@ -92,34 +92,18 @@ export function Architecture() {
 /** Chapter 2: what a request has to pass, outside in. */
 export function Layers() {
   const rows: [string, string][] = [
-    [
-      "Network",
-      "Your own Tailscale network: WireGuard, device-authenticated.",
-    ],
-    [
-      "Listener",
-      "The daemon binds 127.0.0.1 only. tailscale serve is the one way in.",
-    ],
-    [
-      "Pairing",
-      "A code that lasts 10 minutes and works once, traded for a device token.",
-    ],
-    [
-      "Every call",
-      "A 256-bit per-device token, plus an Origin check. Sockets must authenticate within 5 s.",
-    ],
-    [
-      "At rest",
-      "SHA-256 hashes only, compared in constant time.",
-    ],
-    ["Revoke", "Kills that device's terminals and closes its sockets at once."],
+    ["Network", "Your own Tailscale network only."],
+    ["Listener", "The daemon binds 127.0.0.1."],
+    ["Pairing", "A one-time code the Mac shows, valid 10 minutes."],
+    ["Every call", "A 256-bit device token, stored hashed."],
+    ["Revoke", "Closes that device's terminals at once."],
   ];
   return (
     <ol className="border-t border-ink">
       {rows.map(([k, v], i) => (
         <li
           key={k}
-          className="grid grid-cols-[2.2rem_7rem_1fr] gap-x-3 border-b border-rule py-3 sm:grid-cols-[2.5rem_9rem_1fr]"
+          className="grid grid-cols-[1.6rem_6.2rem_1fr] gap-x-3 border-b border-rule py-2.5 sm:grid-cols-[2.5rem_9rem_1fr] md:py-3"
         >
           <span className="font-guest text-accent-ink">{i + 1}</span>
           <span className="t-label pt-0.5 text-ink">{k}</span>
@@ -164,7 +148,7 @@ function Chain({
 export function TccChains() {
   return (
     <figure className="grid gap-px border border-rule bg-rule">
-      <div className="bg-paper p-5 md:p-6">
+      <div className="bg-paper p-4 md:p-6">
         <p className="t-label text-ink-3">Before · started by launchd</p>
         <div className="mt-3">
           <Chain
@@ -174,10 +158,10 @@ export function TccChains() {
           />
         </div>
         <p className="t-spec mt-3 text-ink-3">
-          Background job. The privacy prompt waits on a screen nobody sees.
+          A background job: the prompt never shows.
         </p>
       </div>
-      <div className="bg-paper p-5 md:p-6">
+      <div className="bg-paper p-4 md:p-6">
         <p className="t-label text-accent-ink">
           After · started through Terminal.app
         </p>
@@ -194,8 +178,7 @@ export function TccChains() {
           />
         </div>
         <p className="t-spec mt-3 text-ink-3">
-          The window closes itself. Every pane inherits Terminal&apos;s
-          permissions.
+          Every pane inherits Terminal&apos;s permissions.
         </p>
       </div>
     </figure>

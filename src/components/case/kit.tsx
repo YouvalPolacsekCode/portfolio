@@ -194,19 +194,20 @@ export function Decision({
   );
 }
 
-/** Statements that would fail a test or a reader's check if untrue. */
-export function Evidence({ p, title = "What holds it up" }: { p: Product; title?: string }) {
+/** Statements that would fail a test or a reader's check if untrue. Three, short. */
+export function Evidence({ p, title = "Proof", items }: { p: Product; title?: string; items?: Product["evidence"] }) {
+  const list = (items ?? p.evidence).slice(0, 3);
   return (
-    <section aria-labelledby="evidence-h" className="border-t border-rule py-16 md:py-24">
-      <Wrap>
-        <h2 id="evidence-h" className="t-h2">
+    <section aria-labelledby="evidence-h" className="border-t border-rule py-12 md:py-20">
+      <Wrap className="grid gap-6 md:grid-cols-12">
+        <h2 id="evidence-h" className="t-h2 md:col-span-3">
           {title}
         </h2>
-        <ol className="mt-10 grid gap-px bg-rule md:grid-cols-2">
-          {p.evidence.map((e) => (
-            <li key={e.claim} className="bg-paper p-6 md:p-8">
-              <p className="text-[1.08rem] leading-snug text-ink">{e.claim}</p>
-              <p className="t-spec mt-4 break-words text-ink-3">{e.source}</p>
+        <ol className="md:col-span-9">
+          {list.map((e) => (
+            <li key={e.claim} className="border-t border-rule py-4 first:border-t-0 first:pt-0 md:first:border-t md:first:pt-4">
+              <p className="text-[1.02rem] leading-snug text-ink">{e.claim}</p>
+              <p className="t-spec mt-1.5 break-words text-ink-3">{e.source}</p>
             </li>
           ))}
         </ol>
@@ -242,18 +243,18 @@ function Ledger({ p, children }: { p: Product; children?: ReactNode }) {
       )}
       <div data-product={n.slug} className={`${GUEST[n.slug]} border-t border-rule`}>
         <Link href={`/work/${n.slug}/`} className="group block">
-          <Wrap className="grid items-center gap-8 py-14 md:grid-cols-12 md:py-20">
+          <Wrap className="grid items-center gap-8 py-8 md:grid-cols-12 md:py-20">
             <div className="md:col-span-5">
               <p className="t-label flex items-center gap-3 text-ink-3">
                 Next <Code p={n} />
               </p>
-              <p className="font-guest mt-4 text-[clamp(2.6rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink">{n.name}</p>
-              <p className="mt-4 max-w-[40ch] text-ink-2">{n.line}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-[540] text-ink">
+              <p className="font-guest mt-3 text-[clamp(2.2rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink">{n.name}</p>
+              <p className="mt-3 max-w-[40ch] text-ink-2">{n.line}</p>
+              <span className="mt-4 inline-flex items-center gap-2 font-[540] text-ink">
                 Open <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
               </span>
             </div>
-            <div className="overflow-hidden border border-rule md:col-span-7">
+            <div className="hidden overflow-hidden border border-rule md:col-span-7 md:block">
               <Plate p={n} sizes="56vw" className="transition-transform duration-500 group-hover:scale-[1.01]" />
             </div>
           </Wrap>

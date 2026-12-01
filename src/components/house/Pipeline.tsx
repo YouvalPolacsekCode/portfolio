@@ -20,22 +20,20 @@ const STAGES: Stage[] = [
     id: "spec",
     n: "01",
     name: "Spec",
-    me: "Decide what to build and why. Approve the design and its trade-offs.",
+    me: "Decide what to build and why. Approve the trade-offs.",
     agents: "Research the options and draft the spec.",
     path: "jeff-web/docs/superpowers/specs/2026-07-06-jeff-web-design.md",
-    excerpt: ["docs/superpowers/specs/   12 design specs", "docs/superpowers/plans/   11 plans", "", "2026-07-06-jeff-web-design.md  →  plans/2026-07-06-jeff-web.md"],
+    excerpt: ["docs/superpowers/specs/   12 design specs", "docs/superpowers/plans/   11 plans"],
     note: "A new agent session inherits the reasoning, not only the code.",
   },
   {
     id: "plan",
     n: "02",
     name: "Plan",
-    me: "Cut the work into tasks with exact files, interfaces and a failing test each. Set the constraints every task obeys.",
+    me: "Cut the work into tasks, each with exact files and a failing test first.",
     agents: "Turn the plan into one brief per task.",
     path: "jeff-web/.superpowers/sdd/global-constraints.md",
     excerpt: [
-      "- Auth fails closed: unset `DASH_PASSCODE` → `/api/login` always 403,",
-      "  every other `/api/*` route 401.",
       "- The A3 gate is never bypassed.",
       "- Commit after every green task.",
     ],
@@ -46,14 +44,12 @@ const STAGES: Stage[] = [
     n: "03",
     name: "Parallel build",
     me: "Decide what can run in parallel and what must wait.",
-    agents: "Fresh subagents, one git worktree and one branch per task, so no agent can overwrite another.",
+    agents: "Fresh subagents, one git worktree per task, so none can collide.",
     path: "git worktree list  (jeff, excerpt)",
     excerpt: [
       "~/Code/jeff                 3981b1e [main]",
       "~/Code/jeff-kinetic         e2e9b09 [feat/kinetic-director]",
       "~/Code/jeff-wt/chat         2af27bd [fix/audit-chat]",
-      "~/Code/jeff-wt/cs           a128417 [fix/close-scope-noise]",
-      "~/Code/jeff-wt/decisions    b364b5f [fix/decision-provenance]",
     ],
     note: "38 worktrees on this one repo at survey time.",
   },
@@ -61,15 +57,12 @@ const STAGES: Stage[] = [
     id: "review",
     n: "04",
     name: "Review",
-    me: "Read the review, rule on what must be fixed, and run the final whole-branch review.",
-    agents: "A second agent reviews each task before the next one starts, and the task loops until it is clean.",
+    me: "Rule on what must be fixed, then review the whole branch.",
+    agents: "A second agent reviews each task until it is clean.",
     path: "jeff-web/.superpowers/sdd/progress.md",
     excerpt: [
       "Task A2: complete (commits 861daf4..95cc99a, review clean after 1 fix)",
-      "Task A5: complete (commits 01b93a2..6de6610, review clean after run_id-scope fix)",
       "FINAL: whole-branch review (both repos) → Ready to merge",
-      "  (all 5 must-fix resolved: voice threadpool, openai max_completion_tokens,",
-      "   passcode rotated+scrubbed, run lock, theme toggle)",
     ],
     note: "Minor issues are written down and deferred, not dropped.",
   },
@@ -77,19 +70,17 @@ const STAGES: Stage[] = [
     id: "gates",
     n: "05",
     name: "Gates",
-    me: "Choose what 'green' means: the shipped bundle, on a phone profile, not a narrow desktop window.",
-    agents: "Run them. Skipping one is a deliberate act, said out loud.",
+    me: "Define green: the shipped bundle, on a phone profile.",
+    agents: "Run them. Skipping one is said out loud.",
     path: "jeff-web/scripts/ship.sh",
     excerpt: [
       '[ "$(git rev-parse --git-common-dir)" = ".git" ] || { echo "refusing to deploy from a worktree"; exit 2; }',
       '[ -z "$(git status --porcelain)" ] || { echo "refusing to deploy a dirty tree"; exit 2; }',
       "npx tsc -b",
-      "npx vitest run",
-      "npm run build",
       "npx playwright test",
       "flyctl deploy --now",
     ],
-    note: "set -euo pipefail: any red step stops the deploy.",
+    note: "Any red step stops the deploy.",
   },
   {
     id: "release",
@@ -100,7 +91,7 @@ const STAGES: Stage[] = [
     path: "jeff-web/.superpowers/sdd/progress.md",
     excerpt: [
       "Backend merged jeff-web-api→main (ff), tagged jeff-web-v1; frontend tagged v1.0.",
-      "Both apps redeployed & live-verified (new passcode 200 / old 403 / old cookies 401 / ISO next_run).",
+
     ],
     note: "Tags are used here, not in most repos.",
   },
@@ -108,33 +99,28 @@ const STAGES: Stage[] = [
     id: "operate",
     n: "07",
     name: "Operate",
-    me: "Set the limits: one session at a time, a watchdog, a strike rule, a heartbeat on the Desk.",
+    me: "Set the limits: one session at a time, a watchdog, a strike rule.",
     agents: "Headless Claude Code sessions do the long work inside those limits.",
     path: "SiteSmith scripts/supervisor/run.sh",
     excerpt: [
-      "# A session shorter than 4 minutes made nothing (a real demo takes 10+): that is a",
       "# strike for its project. A project with 3 strikes in a row is skipped until someone",
       "# looks at it (founder, 2026-10-25: one blocked demo restarted ~250 times overnight",
       "# and used up the Claude plan).",
-      'STALL="${SUPERVISOR_STALL_SEC:-600}"',
     ],
-    note: "A session whose log is silent for 10 minutes is killed and counted.",
+    note: "A session silent for 10 minutes is killed and counted.",
   },
   {
     id: "rules",
     n: "08",
     name: "Failures become rules",
-    me: "Turn each incident into a standing rule or a test, and write down why.",
+    me: "Turn each incident into a standing rule or a test.",
     agents: "Read the rules at the start of every session.",
     path: "jeff-web/docs/parchment-handoff.md  →  scripts/ship.sh",
     excerpt: [
       "2. `flyctl deploy` ships the working tree, not the commit. Deploying from a",
       "   clean git worktree once took production down [...]",
-      "",
-      "# Ship jeff-web: every gate, then flyctl. Ships the WORKING TREE, so it refuses",
-      "# a dirty tree and a worktree (docs/parchment-handoff.md, trap 2).",
     ],
-    note: "The loop closes: the next spec starts with this rule in place.",
+    note: "The next spec starts with this rule in place.",
   },
 ];
 
@@ -169,7 +155,7 @@ export function Pipeline() {
         aria-controls="pipeline-panel"
         tabIndex={on ? 0 : -1}
         onClick={() => setSel(k)}
-        className={`relative flex min-w-0 flex-col items-start border px-3 py-3 text-start transition-colors ${
+        className={`relative flex min-w-0 flex-col items-start border px-3 py-2 text-start md:py-3 transition-colors ${
           on ? "border-ink bg-ink text-paper" : "border-rule-strong bg-paper text-ink hover:border-ink"
         } ${extra}`}
       >
@@ -226,12 +212,12 @@ export function Pipeline() {
         </ol>
       </div>
 
-      <div id="pipeline-panel" role="tabpanel" aria-live="polite" className="mt-6 grid gap-6 border border-rule bg-paper p-5 md:p-7 lg:grid-cols-12">
+      <div id="pipeline-panel" role="tabpanel" aria-live="polite" className="mt-4 grid gap-5 border border-rule bg-paper p-4 md:mt-6 md:gap-6 md:p-7 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="t-label text-ink-3">
             {s.n} · {s.name}
           </p>
-          <dl className="mt-4 grid gap-4">
+          <dl className="mt-3 grid gap-3 md:mt-4 md:gap-4">
             <div className="border-t border-ink pt-3">
               <dt className="t-label text-ink">My part</dt>
               <dd className="mt-1.5 text-[1rem] text-ink">{s.me}</dd>
@@ -250,7 +236,7 @@ export function Pipeline() {
           <figcaption className="mt-2.5 text-[0.88rem] text-ink-3">{s.note}</figcaption>
         </figure>
       </div>
-      <p className="t-label mt-3 text-ink-3">Click a stage, or use the arrow keys. Excerpts are quoted from the files named, trimmed.</p>
+      <p className="t-label mt-3 text-ink-3">Pick a stage. Excerpts quoted from the files named, trimmed.</p>
     </div>
   );
 }

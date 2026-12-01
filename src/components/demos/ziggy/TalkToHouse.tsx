@@ -25,7 +25,6 @@ import {
 const SUGGEST: { text: string; lang: Lang }[] = [
   { text: "Turn off the living room and cool the bedroom to 23", lang: "en" },
   { text: "תדליק את האור בחדר הילדים ותעמעם את חדר העבודה", lang: "he" },
-  { text: "Is anyone in the bathroom?", lang: "en" },
   { text: "Pre-cool the bedroom before bed", lang: "en" },
 ];
 
@@ -56,7 +55,7 @@ function Room({ id, d, touched }: { id: RoomId; d: HomeDevices[RoomId]; touched:
     .filter(Boolean)
     .join(", ");
   return (
-    <li aria-label={label} className={`relative isolate flex min-h-[96px] flex-col justify-between overflow-hidden bg-paper p-3 sm:p-4 ${AREA[id]}`}>
+    <li aria-label={label} className={`relative isolate flex min-h-[72px] flex-col justify-between gap-2 overflow-hidden bg-paper p-2.5 sm:min-h-[96px] sm:p-4 ${AREA[id]}`}>
       {/* The lamp: a warm pool that fades up and down like a dimmer. */}
       <span
         aria-hidden
@@ -78,8 +77,8 @@ function Room({ id, d, touched }: { id: RoomId; d: HomeDevices[RoomId]; touched:
           />
         )}
       </AnimatePresence>
-      <span className="font-guest text-[1rem] leading-tight font-medium sm:text-[1.1rem]">{roomName(id)}</span>
-      <span className="t-spec flex flex-wrap gap-x-3 gap-y-1 text-[0.75rem] text-ink-2" aria-hidden>
+      <span className="font-guest text-[0.95rem] leading-tight font-medium sm:text-[1.1rem]">{roomName(id)}</span>
+      <span className="t-spec flex flex-wrap gap-x-2.5 gap-y-1 text-[0.75rem] text-ink-2 sm:gap-x-3" aria-hidden>
         <span className="inline-flex items-center gap-1">
           <Lightbulb size={14} weight={d.light.on ? "fill" : "regular"} className={d.light.on ? "text-accent-ink" : ""} />
           {d.light.on ? `${d.light.pct}%` : "off"}
@@ -173,7 +172,7 @@ export function TalkToHouse() {
           <div className="p-3 sm:p-5 lg:col-span-7 lg:border-e lg:border-rule">
             <ul
               aria-label="Floor plan of the demo home"
-              className="grid gap-[3px] border-[3px] border-ink bg-ink [grid-template-areas:'living_living'_'kitchen_bath'_'bed_kids'_'office_office'] sm:[grid-template-areas:'living_living_kitchen_bath'_'living_living_kitchen_office'_'bed_bed_kids_office'] sm:grid-cols-4 sm:grid-rows-[repeat(3,minmax(118px,auto))] grid-cols-2"
+              className="grid grid-cols-3 gap-[3px] border-[3px] border-ink bg-ink [grid-template-areas:'living_living_kitchen'_'bed_kids_bath'_'office_office_bath'] sm:[grid-template-areas:'living_living_kitchen_bath'_'living_living_kitchen_office'_'bed_bed_kids_office'] sm:grid-cols-4 sm:grid-rows-[repeat(3,minmax(118px,auto))]"
             >
               {ROOMS.map((r) => (
                 <Room key={r.id} id={r.id} d={dev[r.id]} touched={touched.ids.includes(r.id) ? touched.n : null} />
@@ -183,7 +182,7 @@ export function TalkToHouse() {
 
           {/* The conversation */}
           <div className="flex flex-col border-t border-rule lg:col-span-5 lg:border-t-0">
-            <div aria-live="polite" className="min-h-[11rem] flex-1 p-4 sm:p-5">
+            <div aria-live="polite" className="min-h-[5.5rem] flex-1 p-4 sm:min-h-[11rem] sm:p-5">
               <AnimatePresence mode="wait" initial={false}>
                 {turn ? (
                   <motion.div

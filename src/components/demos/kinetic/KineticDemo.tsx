@@ -66,26 +66,23 @@ export function KineticDemo() {
 
   return (
     <div className="border border-ink bg-paper">
-      <div className="flex flex-col gap-3 border-b border-ink p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
-        <div className="grid gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Ask a question">
+      <div className="border-b border-ink p-3 sm:p-4">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Ask a question">
           {ANSWERS.map((x, k) => (
             <button
               key={x.id}
               type="button"
               onClick={() => ask(k)}
               aria-pressed={k === i}
-              className={`flex flex-col items-start border px-3 py-2 text-start transition-colors duration-150 ${
+              aria-label={`${x.surface}: ${x.q}`}
+              className={`min-h-11 border px-2 py-2 text-center text-[0.92rem] leading-tight font-[540] transition-colors duration-150 sm:px-4 sm:text-start ${
                 k === i ? "border-ink bg-accent text-ink" : "border-rule-strong hover:border-ink"
               }`}
             >
-              <span className={`t-label ${k === i ? "text-ink" : "text-ink-3"}`}>{x.surface}</span>
-              <span className="mt-0.5 text-[0.95rem] leading-snug font-[540]">{x.q}</span>
+              {x.surface}
             </button>
           ))}
         </div>
-        <button type="button" onClick={again} className="btn btn-primary shrink-0 self-start sm:self-auto">
-          <ArrowsClockwise size={16} aria-hidden /> Direct it again
-        </button>
       </div>
 
       <div
@@ -102,13 +99,18 @@ export function KineticDemo() {
           </div>
           <Body a={a} delay={run === 0 ? 0 : leadMs(sig, a.lead) / 1000} still={run === 0} />
         </div>
+        <div className="absolute end-3 bottom-3 bg-paper">
+          <DemoBadge>Demo answers</DemoBadge>
+        </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink px-3 py-2.5 sm:px-4">
-        <DemoBadge>Demo answers</DemoBadge>
         <p className="t-label flex items-center gap-2 text-ink">
           <span aria-hidden className="size-2 bg-accent outline outline-1 outline-ink" />
           {sigName}
         </p>
+        <button type="button" onClick={again} className="btn btn-primary shrink-0">
+          <ArrowsClockwise size={16} aria-hidden /> Direct it again
+        </button>
       </div>
       <p className="sr-only" aria-live="polite">
         {`${a.surface} answers, as ${sigName}: ${plain(a)}`}

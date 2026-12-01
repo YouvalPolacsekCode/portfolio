@@ -29,9 +29,9 @@ export const DAY: Moment[] = [
     body: {
       kind: "brief",
       rows: [
-        { text: "The dentist moved to Thursday, 16:00. Your calendar already shows it.", src: "Calendar" },
-        { text: "Omar's quote for 40 sensor kits is waiting for your yes.", src: "Gmail" },
-        { text: "The water heater faulted at 06:12. Sam usually answers within the hour.", src: "Home" },
+        { text: "The dentist moved to Thursday, 16:00.", src: "Calendar" },
+        { text: "Omar's quote for 40 kits needs your yes.", src: "Gmail" },
+        { text: "The water heater faulted at 06:12.", src: "Home" },
       ],
     },
   },

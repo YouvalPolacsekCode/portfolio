@@ -105,7 +105,7 @@ export function DayDemo() {
         })}
       </div>
 
-      <div id="jd-panel" role="tabpanel" aria-labelledby={`jd-tab-${m.id}`} className="grid gap-8 p-5 md:min-h-[27rem] md:grid-cols-12 md:p-10">
+      <div id="jd-panel" role="tabpanel" aria-labelledby={`jd-tab-${m.id}`} className="grid gap-8 p-4 md:min-h-[27rem] md:grid-cols-12 md:p-10">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={m.id}
@@ -113,11 +113,11 @@ export function DayDemo() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="grid gap-8 md:col-span-12 md:grid-cols-12"
+            className="grid gap-4 md:col-span-12 md:grid-cols-12 md:gap-8"
           >
             <div className="md:col-span-4">
-              <p className="font-guest num text-[clamp(3rem,6vw,5rem)] leading-none font-[300] tracking-[-0.03em] text-accent">{m.time}</p>
-              <h3 className="font-guest mt-5 max-w-[14ch] text-[clamp(1.7rem,2.6vw,2.4rem)] leading-[1.1] font-[400]">{m.title}</h3>
+              <p className="font-guest num text-[2.25rem] leading-none font-[300] tracking-[-0.03em] text-accent md:text-[clamp(3rem,6vw,5rem)]">{m.time}</p>
+              <h3 className="font-guest mt-2 max-w-[20ch] text-[1.5rem] leading-[1.1] font-[400] md:mt-5 md:max-w-[14ch] md:text-[clamp(1.7rem,2.6vw,2.4rem)]">{m.title}</h3>
             </div>
             <div className="md:col-span-8">
               <div className="border border-rule-strong">

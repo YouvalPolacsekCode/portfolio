@@ -61,7 +61,7 @@ export function Bidi() {
 function Frame({ shot, label, tone, children }: { shot: number; label: string; tone: string; children: React.ReactNode }) {
   return (
     <figure>
-      <div className="relative aspect-[4/5] overflow-hidden bg-black">
+      <div className="relative aspect-square overflow-hidden bg-black sm:aspect-[4/5]">
         <span aria-hidden className="absolute inset-x-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 opacity-75" style={tile(shot, SHEET)} />
         <div className="absolute inset-x-[6%] bottom-[16%]">{children}</div>
       </div>

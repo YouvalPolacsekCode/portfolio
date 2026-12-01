@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const TAKE_ON = [
-  { t: "Freelance builds", b: "A product or tool built end to end, from the first decision to the running system." },
-  { t: "Partnerships", b: "An idea that needs someone to own the build and the operation with you." },
+  { t: "Freelance builds", b: "A product or tool, from the first decision to the running system." },
+  { t: "Partnerships", b: "An idea that needs someone to own the build with you." },
   { t: "Product roles", b: "Work where product judgement and technical depth are the same job." },
 ];
 
@@ -36,62 +36,59 @@ const GUESTS: [Slug, string][] = [
 export default function About() {
   return (
     <>
-      <Wrap className="grid gap-12 pt-14 pb-20 md:pt-20 lg:grid-cols-12">
+      <Wrap className="grid gap-8 pt-12 pb-12 md:pt-20 md:pb-20 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <p className="t-label text-ink-3">Youval Polacsek</p>
           <h1 className="t-display-xl mt-4 max-w-[10ch]">About.</h1>
-          <div className="prose-cat mt-10">
+          <div className="prose-cat mt-6 md:mt-10">
             <p>I design, architect, build and deploy complete products, on my own.</p>
-            <p>
-              By day I lead a Customer Solutions Engineering team at a global B2B marketing-technology SaaS company: enterprise
-              integrations, technical strategy, cross-functional execution.
-            </p>
-            <p>My background crosses disciplines: years in solutions engineering, product management and technical account management.</p>
-            <p>
-              The work sits between product vision and technical execution, from concept to a tested system in production. So far that
-              means autonomous AI systems, developer tooling, financial technology, creative engines and hardware automation.
-            </p>
+            <p>By day I lead a Customer Solutions Engineering team at a global B2B marketing-technology SaaS company.</p>
+            <p>Years across solutions engineering, product management and technical account management.</p>
           </div>
         </div>
-        <aside className="lg:col-span-4 lg:col-start-9 lg:pt-6" aria-label="Seal and whereabouts">
-          <Seal size={220} />
-          <dl className="mt-10 grid gap-4">
+        <aside className="flex items-start gap-5 lg:col-span-4 lg:col-start-9 lg:block lg:pt-6" aria-label="Seal and whereabouts">
+          <div className="hidden lg:block">
+            <Seal size={220} />
+          </div>
+          <div aria-hidden className="shrink-0 lg:hidden">
+            <Seal size={112} />
+          </div>
+          <dl className="grid min-w-0 gap-3 lg:mt-10 lg:gap-4">
             <div className="border-t border-rule pt-3">
               <dt className="t-label text-ink-3">Based in</dt>
               <dd className="mt-1">
-                {ME.location}. Works in English and Hebrew.
+                {ME.location}. English and Hebrew.
               </dd>
             </div>
             <div className="border-t border-rule pt-3">
               <dt className="t-label text-ink-3">Practice</dt>
               <dd className="mt-1">
-                Independent. <Link href="/work/" className="link">The works</Link>, <Link href="/lab/" className="link">the bench</Link>{" "}
-                and <Link href="/method/" className="link">the method</Link> are all mine.
+                Independent. Every <Link href="/work/" className="link">work</Link> here is mine.
               </dd>
             </div>
           </dl>
         </aside>
       </Wrap>
 
-      <section aria-labelledby="take-h" className="border-t border-rule bg-plate py-16 md:py-24">
-        <Wrap className="grid gap-10 lg:grid-cols-12">
+      <section aria-labelledby="take-h" className="border-t border-rule bg-plate py-10 md:py-24">
+        <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <h2 id="take-h" className="t-h2 max-w-[14ch]">
               What I take on.
             </h2>
           </div>
           <div className="lg:col-span-8">
-            <ul className="grid gap-6 md:grid-cols-3">
+            <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
               {TAKE_ON.map((x) => (
                 <li key={x.t}>
                   <div className="border-t border-ink pt-3">
                     <h3 className="text-[1.15rem] font-[560]">{x.t}</h3>
-                    <p className="mt-2 text-ink-2">{x.b}</p>
+                    <p className="mt-1 text-ink-2 md:mt-2">{x.b}</p>
                   </div>
                 </li>
               ))}
             </ul>
-            <div className="mt-10 flex flex-wrap items-center gap-5">
+            <div className="mt-6 flex flex-wrap items-center gap-5 md:mt-10">
               <Link href="/contact/" className="btn btn-primary no-underline">
                 {CTA.contact} <ArrowRight size={14} aria-hidden />
               </Link>
@@ -103,17 +100,15 @@ export default function About() {
         </Wrap>
       </section>
 
-      <section aria-labelledby="colophon-h" className="border-t border-rule py-16 md:py-24">
-        <Wrap className="grid gap-10 lg:grid-cols-12">
+      <section aria-labelledby="colophon-h" className="border-t border-rule py-10 md:py-24">
+        <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <h2 id="colophon-h" className="t-label text-ink">
               Colophon
             </h2>
-            <p className="mt-4 max-w-[34ch] text-ink-2">
-              The house is set in three faces. Each product brings one guest face of its own, used only inside its world.
-            </p>
+            <p className="mt-3 max-w-[34ch] text-ink-2 md:mt-4">Three house faces. Each product brings one guest face, used only inside its world.</p>
           </div>
-          <div className="grid gap-10 md:grid-cols-2 lg:col-span-8">
+          <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:col-span-8">
             <dl className="grid content-start gap-4">
               <div className="border-t border-rule pt-3">
                 <dt className="t-label text-ink-3">House</dt>
@@ -133,7 +128,7 @@ export default function About() {
                 <dd className="mt-2">Next.js, React, Tailwind CSS, Motion and Phosphor icons. Hosted on GitHub Pages.</dd>
               </div>
             </dl>
-            <div className="border-t border-rule pt-3">
+            <div className="hidden border-t border-rule pt-3 md:block">
               <p className="t-label text-ink-3">Guests</p>
               <ul className="mt-2 grid gap-1.5">
                 {GUESTS.map(([slug, face]) => (

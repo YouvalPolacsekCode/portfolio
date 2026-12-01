@@ -111,10 +111,10 @@ export function Scrubber({ aside }: { aside: ReactNode }) {
   return (
     <div className="grid gap-x-0 lg:grid-cols-12">
       {/* Bin: the lockup and claim, where an editor keeps the project. */}
-      <div className="flex flex-col justify-between gap-10 pb-10 lg:col-span-5 lg:border-e lg:border-rule lg:pe-10 lg:pb-8">{aside}</div>
+      <div className="flex flex-col justify-between gap-6 pb-6 md:gap-10 md:pb-10 lg:col-span-5 lg:border-e lg:border-rule lg:pe-10 lg:pb-8">{aside}</div>
 
-      {/* Program monitor */}
-      <div className="flex flex-col items-center border-t border-rule pt-6 lg:col-span-4 lg:border-t-0 lg:pt-0 lg:pb-6">
+      {/* Program monitor: wide screens only; phones see the reel in the demo below. */}
+      <div className="hidden flex-col items-center border-t md:flex border-rule pt-6 lg:col-span-4 lg:border-t-0 lg:pt-0 lg:pb-6">
         <div className="relative aspect-[9/16] h-[min(64vh,520px)] max-h-[560px] overflow-hidden bg-black outline outline-1 outline-rule-strong">
           <video
             ref={video}
@@ -150,7 +150,7 @@ export function Scrubber({ aside }: { aside: ReactNode }) {
       </div>
 
       {/* Inspector: what sits under the playhead */}
-      <div className="grid grid-cols-2 gap-5 border-t border-rule pt-6 pb-6 lg:col-span-3 lg:flex lg:flex-col lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
+      <div className="hidden grid-cols-2 gap-5 border-t border-rule pt-6 pb-6 md:grid lg:col-span-3 lg:flex lg:flex-col lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
         <div>
           <p className="t-label text-ink-3">Playhead</p>
           <p className="font-guest num mt-1 text-[clamp(2.2rem,3.4vw,3rem)] leading-none font-[800] text-ink">{timecode(t)}</p>
@@ -164,8 +164,6 @@ export function Scrubber({ aside }: { aside: ReactNode }) {
             </dd>
             <dt className="text-ink-3">Length</dt>
             <dd>{shot.len.toFixed(2)} s</dd>
-            <dt className="text-ink-3">Light</dt>
-            <dd>{shot.light} / 255</dd>
           </dl>
         </div>
         <div className="col-span-2 min-h-[4.5rem]">
@@ -183,10 +181,6 @@ export function Scrubber({ aside }: { aside: ReactNode }) {
             <p className="t-spec mt-2 text-ink-3">No caption here.</p>
           )}
         </div>
-        <p className="col-span-2 mt-auto flex items-start gap-2 text-[0.9rem] leading-snug text-ink-2">
-          <LockSimple size={15} weight="fill" aria-hidden className="mt-0.5 shrink-0 text-accent" />
-          Locked items were changed by hand. The AI&apos;s tools refuse them.
-        </p>
       </div>
 
       {/* Timeline */}
@@ -291,8 +285,7 @@ export function Scrubber({ aside }: { aside: ReactNode }) {
           </div>
         </div>
         <p className="t-spec mt-3 text-ink-3">
-          Drag the playhead. Keys: ← → one frame, PgUp PgDn one cut.
-          <span className="hidden md:inline"> Cuts and light from Reelix&apos;s own review of the export; the lock is an illustration.</span>
+          Drag the playhead. The lock is an illustration.
         </p>
       </div>
     </div>

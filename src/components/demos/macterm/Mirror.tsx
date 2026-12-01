@@ -13,7 +13,7 @@ type A =
   | { t: "back" | "enter" | "ctrlc" | "up" | "tab"; src: Src }
   | { t: "tick" };
 
-const ROWS = 13;
+const ROWS = 8;
 const COMMANDS = ["ls", "ls src", "git status", "git log --oneline", "npm test", "tick", "pwd", "whoami", "clear", "help", "claude"];
 const cap = (l: string[]) => l.slice(-200);
 
@@ -219,14 +219,14 @@ export function Mirror() {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 md:mb-5">
         <p className="t-label text-ink-2">
-          One tmux session · <span className="text-accent-ink">orbit-api</span> · size set by {sizeNote}
+          <span className="text-accent-ink">orbit-api</span> · size set by {sizeNote}
         </p>
-        <DemoBadge>Simulated shell, demo project. Nothing runs.</DemoBadge>
+        <DemoBadge>Simulated shell. Nothing runs.</DemoBadge>
       </div>
 
-      <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid items-end gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         {/* The Mac window: the Terminal.app mirror, another tmux client. */}
         <figure className="min-w-0">
           <div className="border border-ink bg-paper">
@@ -244,7 +244,7 @@ export function Mirror() {
               </div>
             </div>
           </div>
-          <figcaption className="t-label mt-3 text-ink-3">Mac · click and type</figcaption>
+          <figcaption className="t-label mt-3 hidden text-ink-3 md:block">Mac</figcaption>
         </figure>
 
         {/* The phone: the PWA, one node-pty running tmux attach. */}
@@ -298,16 +298,16 @@ export function Mirror() {
               </div>
             </div>
           </div>
-          <figcaption className="t-label mt-3 text-center text-ink-3">Phone · tap a key or type</figcaption>
+          <figcaption className="t-label mt-3 hidden text-center text-ink-3 md:block">Phone</figcaption>
         </figure>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6">
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-5 md:mt-8 md:pt-6">
         <button type="button" className="btn btn-primary" onClick={switchNet} disabled={net !== "up"}>
           {net === "up" ? "Switch the phone to cellular" : net === "down" ? "Phone offline…" : "Reattaching…"}
         </button>
         <p className="max-w-[52ch] text-ink-2">
-          Run <span className="font-guest text-ink">tick</span>, then switch networks: the Mac keeps counting, and the phone comes back to the same session.
+          Run <span className="font-guest text-ink">tick</span>, then switch. The phone rejoins the same session.
         </p>
       </div>
       <p className="sr-only" aria-live="polite">

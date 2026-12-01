@@ -78,11 +78,8 @@ export function Register({ items }: { items: Product[] }) {
                         </span>
                         <ArrowRight size={17} aria-hidden className="me-3 text-ink-3 transition-transform group-hover:translate-x-1 group-hover:text-ink" />
                       </div>
-                      {/* Touch: the plate travels with its row */}
-                      <div className="pb-5 lg:hidden">
-                        <Plate p={it} sizes="92vw" priority={i === 0} />
-                        <p className="mt-3 text-[0.98rem] leading-snug text-ink-2">{it.line}</p>
-                      </div>
+                      {/* Narrow screens: a one-line pitch instead of a picture */}
+                      <p className="-mt-2 pb-4 ps-[3.75rem] pe-3 text-[0.95rem] leading-snug text-ink-2 lg:hidden">{it.line}</p>
                     </Link>
                   </li>
                 ),

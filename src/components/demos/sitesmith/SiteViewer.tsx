@@ -106,9 +106,8 @@ export function SiteViewer() {
           <span className="font-guest text-[1.1rem] text-ink">
             {d.trade}, {d.town}.
           </span>{" "}
-          {d.idea}
+          {d.idea} <span className="t-spec text-ink-3">{CAPTION}</span>
         </p>
-        <p className="t-spec mt-2 text-ink-3">{CAPTION} Scroll inside the frame.</p>
       </div>
     </div>
   );

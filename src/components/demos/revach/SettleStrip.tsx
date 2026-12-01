@@ -33,29 +33,28 @@ export function SettleStrip() {
   const [n, setN] = useState(6);
   const o = useMemo(() => outcome(n), [n]);
   const id = useId();
-  const later = o.pays.filter((p) => !p.inWindow);
 
   return (
     <MotionConfig reducedMotion="user">
       <figure className="border border-rule-strong">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-rule px-4 py-2.5 md:px-6">
-          <span className="t-label text-ink-2">Fig. F-1.1 · Joint checking, the next 45 days</span>
+          <span className="t-label text-ink-2">Joint checking, next 45 days</span>
           <span className="t-label inline-flex items-center gap-2 text-ink-3">
             <span aria-hidden className="size-1.5" style={{ background: AMBER }} />
-            Fictional household · Revach&apos;s rules
+            Fictional household
           </span>
         </div>
 
         <div className="grid lg:grid-cols-12">
           {/* Readout */}
-          <div className="border-b border-rule p-5 md:p-6 lg:col-span-4 lg:border-e lg:border-b-0">
+          <div className="p-5 md:border-b md:border-rule md:p-6 lg:col-span-4 lg:border-e lg:border-b-0">
             <p className="t-label text-ink-3">Safe to spend · until {fmtDate(END)}</p>
             <p
               className={`font-guest mt-3 text-[clamp(3rem,5.4vw,4.8rem)] leading-none tracking-[-0.01em] transition-colors duration-[400ms] ${o.safe ? "text-accent" : "text-ink-3"}`}
             >
               <Roll text={ils(o.safe)} />
             </p>
-            <p aria-live="polite" className="mt-3 min-h-[4.2em] text-[0.98rem] leading-snug text-ink-2">
+            <p aria-live="polite" className="mt-3 min-h-[2.8em] md:min-h-[4.2em] text-[0.98rem] leading-snug text-ink-2">
               <span className="sr-only">Safe to spend {ils(o.safe)}. </span>
               {reason(o)}
             </p>
@@ -89,48 +88,29 @@ export function SettleStrip() {
                 ))}
               </div>
             </div>
-            <dl className="mt-5 grid gap-2 border-t border-rule pt-4 text-[0.92rem]">
-              <Row k="Counted as spending" v={`${ils(SOFA)}, once`} />
-              <Row k="Cash inside the window" v={ils(o.inWindow)} />
-              <Row k={`After ${fmtDate(END)}`} v={later.length ? `${later.length} × ${ils(later[0].amount)}` : "nothing"} />
-            </dl>
           </div>
 
           {/* The strip */}
-          <div className="min-w-0 p-4 md:p-6 lg:col-span-8">
+          <div className="hidden min-w-0 p-4 md:block md:p-6 lg:col-span-8">
             <Strip o={o} />
           </div>
         </div>
 
-        <div className="border-t border-rule px-5 py-3 md:px-6">
-          <p className="t-spec text-ink-3">
-            The sofa is charged to its own planned budget, so here only its cash moves. Payments beyond {fmtDate(END)} are outside the
-            forecast.
-          </p>
-        </div>
       </figure>
     </MotionConfig>
   );
 }
 
-function Row({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <dt className="text-ink-3">{k}</dt>
-      <dd className="font-guest text-[1.05rem] text-ink">{v}</dd>
-    </div>
-  );
-}
 
 const GUT = 64; // the gutter past the window, for later payments
 const STRIP_H = 14;
 
 function Strip({ o }: { o: Outcome }) {
   const [ref, w] = useWidth<HTMLDivElement>(300);
-  const H = w < 520 ? 300 : 350;
+  const H = w < 520 ? 230 : 350;
   const top = 26;
   const stripY = H - 62;
-  const chartB = stripY - 74; // the balance chart sits above the payment blocks
+  const chartB = stripY - (w < 520 ? 60 : 74); // the balance chart sits above the payment blocks
   const left = 2;
   const right = w - GUT;
   const cw = (right - left) / (HORIZON_DAYS + 1);
@@ -138,7 +118,7 @@ function Strip({ o }: { o: Outcome }) {
   const hi = 32000;
   const lo = 0;
   const y = (v: number) => top + (1 - (Math.max(lo, v) - lo) / (hi - lo)) * (chartB - top);
-  const blockH = (amt: number) => Math.max(3, (amt / SOFA) * 64);
+  const blockH = (amt: number) => Math.max(3, (amt / SOFA) * (w < 520 ? 48 : 64));
   const dayI = (d: string) => DAYS.indexOf(d);
   const short = o.room < 0;
   const lowX = x(o.lowI) + cw / 2;
@@ -338,7 +318,7 @@ function Strip({ o }: { o: Outcome }) {
           </g>
         )}
       </svg>
-      <ul className="t-spec mt-2 flex flex-wrap gap-x-5 gap-y-1 text-ink-3">
+      <ul aria-hidden className="t-spec mt-2 hidden flex-wrap gap-x-5 gap-y-1 text-ink-3 md:flex">
         <li className="inline-flex items-center gap-2">
           <span aria-hidden className="h-[2px] w-5 bg-ink" /> Balance with the sofa
         </li>

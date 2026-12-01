@@ -10,28 +10,28 @@ export const metadata: Metadata = {
 };
 
 const ENGAGEMENTS = [
-  { k: "Freelance build", v: "A product, an AI agent, an internal tool or a site, from brief to launch." },
+  { k: "Freelance build", v: "A product, AI agent, internal tool or site, brief to launch." },
   { k: "Partnership", v: "Co-building a product where I own design and engineering." },
   { k: "Product role", v: "A full-time role building products end to end." },
 ];
 
 export default function Contact() {
   return (
-    <Wrap className="grid gap-14 pt-14 pb-24 md:pt-20 lg:grid-cols-12">
+    <Wrap className="grid gap-8 pt-12 pb-14 md:pt-20 md:pb-24 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-5">
         <h1 className="t-display-xl">Start a project</h1>
-        <p className="t-lead mt-6 max-w-[40ch] text-ink-2">
-          Write a few lines about what you need. I reply to every message, usually within two working days.
+        <p className="t-lead mt-4 max-w-[40ch] text-ink-2 md:mt-6">
+          A few lines is enough. I reply to every message, usually within two working days.
         </p>
-        <dl className="mt-12 space-y-6">
+        <dl className="mt-8 space-y-4 md:mt-12 md:space-y-6">
           {ENGAGEMENTS.map((e) => (
-            <div key={e.k} className="border-t border-rule pt-4">
+            <div key={e.k} className="border-t border-rule pt-3 md:pt-4">
               <dt className="font-[560]">{e.k}</dt>
               <dd className="mt-1 text-ink-2">{e.v}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-12 text-ink-2">
+        <p className="mt-8 text-ink-2 md:mt-12">
           Prefer plain email?{" "}
           <a className="link" href={`mailto:${ME.email}`}>
             {ME.email}

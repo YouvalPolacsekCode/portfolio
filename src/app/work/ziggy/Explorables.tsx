@@ -47,9 +47,9 @@ function Lane({ name, sub, steps, on, end }: { name: string; sub: string; steps:
     <div className="grid gap-3 lg:grid-cols-[11rem_1fr] lg:items-center">
       <div>
         <p className="font-guest text-[1.1rem] font-medium">{name}</p>
-        <p className="t-spec text-ink-3">{sub}</p>
+        <p className="t-spec hidden text-ink-3 sm:block">{sub}</p>
       </div>
-      <ol className="grid gap-px border border-rule bg-rule sm:grid-cols-4">
+      <ol className="grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-4">
         {all.map((s, i) => {
           const last = i === all.length - 1;
           return (
@@ -61,7 +61,7 @@ function Lane({ name, sub, steps, on, end }: { name: string; sub: string; steps:
               style={{ transitionDelay: on ? `${i * 120}ms` : "0ms" }}
             >
               <p className="text-[0.95rem] leading-snug font-[540]">{s.t}</p>
-              <p className={`t-spec mt-1 text-[0.75rem] leading-snug ${last ? "opacity-85" : "text-ink-3"}`}>{s.d}</p>
+              <p className={`t-spec mt-1 hidden text-[0.75rem] leading-snug sm:block ${last ? "opacity-85" : "text-ink-3"}`}>{s.d}</p>
             </li>
           );
         })}
@@ -88,15 +88,15 @@ export function Releases() {
             ["fail", "The check fails"],
           ]}
         />
-        <p aria-live="polite" className="t-label text-ink-2">
+        <p aria-live="polite" className="t-label hidden text-ink-2 sm:block">
           {bad ? "Failed deploy: the hub puts itself back" : "Healthy deploy: the hub keeps it"}
         </p>
       </div>
-      <div className="mt-6 grid gap-6">
+      <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-6">
         <Lane name="Canary home" sub="follows main" steps={CANARY} on={true} end={end} />
         <Lane name="Production homes" sub="follow the newest release tag" steps={PROD} on={true} end={end} />
       </div>
-      <figcaption className="t-spec mt-5 text-ink-3">CI never touches a hub.</figcaption>
+      <figcaption className="t-spec mt-5 hidden text-ink-3 sm:block">CI never touches a hub.</figcaption>
     </figure>
   );
 }
@@ -123,14 +123,14 @@ export function PowerCut() {
 
   const state = mode === "before" ? "removed" : back ? "back" : "held";
   const status = {
-    removed: "All 23 devices read Removed from hub, each with a live delete button. It stayed that way for 19 hours, until a person noticed.",
-    held: "23 of 23 vanished in one snapshot: at least 3, and at least half. Ziggy distrusts it and keeps the old statuses for 15 minutes.",
-    back: "Zigbee2MQTT finishes registering and every device answers again. Nothing was lost, and nothing was offered for deletion.",
+    removed: "All 23 devices read Removed, with live delete buttons, for 19 hours.",
+    held: "23 of 23 vanished at once. Ziggy holds the old statuses for 15 minutes.",
+    back: "The radio finishes loading and every device answers again. Nothing was lost.",
   }[state];
 
   return (
     <figure className="border border-rule-strong bg-paper">
-      <div className="grid gap-px bg-rule sm:grid-cols-3" aria-hidden>
+      <div className="hidden gap-px bg-rule sm:grid sm:grid-cols-3" aria-hidden>
         {[
           ["00:00", "Power returns, the hub boots"],
           ["00:42", "Ziggy compares its devices with the home"],
@@ -143,7 +143,7 @@ export function PowerCut() {
         ))}
       </div>
 
-      <div className="border-t border-rule p-4 sm:p-6">
+      <div className="p-4 sm:border-t sm:border-rule sm:p-6">
         <Toggle
           label="Reconciliation rule"
           value={mode}
@@ -153,7 +153,7 @@ export function PowerCut() {
             ["veto", "With the veto"],
           ]}
         />
-        <ul aria-label={`${N} paired devices`} className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(2.6rem,1fr))] gap-1.5">
+        <ul aria-label={`${N} paired devices`} className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.1rem,1fr))] gap-1 sm:mt-6 sm:grid-cols-[repeat(auto-fill,minmax(2.6rem,1fr))] sm:gap-1.5">
           {Array.from({ length: N }, (_, i) => (
             <li
               key={i}
@@ -172,7 +172,7 @@ export function PowerCut() {
                   <path d="M1 1 L9 9 M9 1 L1 9" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
               )}
-              <span aria-hidden className="t-spec text-[0.75rem] leading-none text-ink-2">{String(i + 1).padStart(2, "0")}</span>
+              <span aria-hidden className="t-spec hidden text-[0.75rem] leading-none text-ink-2 sm:inline">{String(i + 1).padStart(2, "0")}</span>
             </li>
           ))}
         </ul>

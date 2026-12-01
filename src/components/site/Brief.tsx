@@ -32,7 +32,7 @@ export function Brief() {
   const field = "mt-2 block w-full border border-rule-strong bg-raised px-3.5 py-3 text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none";
 
   return (
-    <form onSubmit={submit} noValidate className="border border-rule bg-plate p-6 md:p-8" aria-describedby="brief-note">
+    <form onSubmit={submit} noValidate className="border border-rule bg-plate p-5 md:p-8" aria-describedby="brief-note">
       <fieldset>
         <legend className="font-[560]">What kind of work?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -50,13 +50,13 @@ export function Brief() {
         </div>
       </fieldset>
 
-      <div className="mt-7">
+      <div className="mt-6 md:mt-7">
         <label htmlFor="b-what" className="font-[560]">
           What are you trying to build?
         </label>
         <textarea
           id="b-what"
-          rows={5}
+          rows={4}
           value={what}
           onChange={(e) => setWhat(e.target.value)}
           aria-invalid={!!error}
@@ -89,7 +89,7 @@ export function Brief() {
         </div>
       </div>
 
-      <button type="submit" className="btn btn-primary mt-8 w-full justify-center sm:w-auto">
+      <button type="submit" className="btn btn-primary mt-6 w-full md:mt-8 justify-center sm:w-auto">
         Open in my email app
       </button>
       <p id="brief-note" className="mt-4 text-sm text-ink-2" role="status">
