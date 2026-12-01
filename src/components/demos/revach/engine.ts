@@ -69,12 +69,42 @@ export const ACCOUNTS: Record<"avi" | "joint", CheckingAccount> = {
     balance: 11240,
     floor: 2000,
     events: [
-      { date: "2026-12-01", amount: 19500, label: "Avi's salary", kind: "salary" },
-      { date: "2026-12-02", amount: -9800, label: "Top-up to the joint account", kind: "transfer" },
-      { date: "2026-12-10", amount: -1472, label: "Avi's card settles", kind: "card" },
-      { date: "2027-01-01", amount: 19500, label: "Avi's salary", kind: "salary" },
-      { date: "2027-01-02", amount: -9800, label: "Top-up to the joint account", kind: "transfer" },
-      { date: "2027-01-10", amount: -790, label: "Avi's card settles", kind: "card" },
+      {
+        date: "2026-12-01",
+        amount: 19500,
+        label: "Avi's salary",
+        kind: "salary",
+      },
+      {
+        date: "2026-12-02",
+        amount: -9800,
+        label: "Top-up to the joint account",
+        kind: "transfer",
+      },
+      {
+        date: "2026-12-10",
+        amount: -1472,
+        label: "Avi's card settles",
+        kind: "card",
+      },
+      {
+        date: "2027-01-01",
+        amount: 19500,
+        label: "Avi's salary",
+        kind: "salary",
+      },
+      {
+        date: "2027-01-02",
+        amount: -9800,
+        label: "Top-up to the joint account",
+        kind: "transfer",
+      },
+      {
+        date: "2027-01-10",
+        amount: -790,
+        label: "Avi's card settles",
+        kind: "card",
+      },
     ],
   },
   joint: {
@@ -84,18 +114,80 @@ export const ACCOUNTS: Record<"avi" | "joint", CheckingAccount> = {
     balance: 24380,
     floor: 10000,
     events: [
-      { date: "2026-12-02", amount: 9800, label: "Top-up from Avi", kind: "transfer" },
-      { date: "2026-12-03", amount: -7400, label: "Rent (check)", kind: "bill" },
-      { date: "2026-12-04", amount: -4700, label: "Kindergarten (check)", kind: "bill" },
-      { date: "2026-12-10", amount: -3258, label: "Shared card settles", kind: "card" },
-      { date: "2026-12-10", amount: 9800, label: "Top-up from Noa", unverified: true, kind: "transfer" },
-      { date: "2026-12-12", amount: -2000, label: "Savings transfer", kind: "transfer" },
-      { date: "2027-01-02", amount: 9800, label: "Top-up from Avi", kind: "transfer" },
-      { date: "2027-01-03", amount: -7400, label: "Rent (check)", kind: "bill" },
-      { date: "2027-01-04", amount: -4700, label: "Kindergarten (check)", kind: "bill" },
-      { date: "2027-01-10", amount: -2075, label: "Shared card settles", kind: "card" },
-      { date: "2027-01-10", amount: 9800, label: "Top-up from Noa", unverified: true, kind: "transfer" },
-      { date: "2027-01-12", amount: -2000, label: "Savings transfer", kind: "transfer" },
+      {
+        date: "2026-12-02",
+        amount: 9800,
+        label: "Top-up from Avi",
+        kind: "transfer",
+      },
+      {
+        date: "2026-12-03",
+        amount: -7400,
+        label: "Rent (check)",
+        kind: "bill",
+      },
+      {
+        date: "2026-12-04",
+        amount: -4700,
+        label: "Kindergarten (check)",
+        kind: "bill",
+      },
+      {
+        date: "2026-12-10",
+        amount: -3258,
+        label: "Shared card settles",
+        kind: "card",
+      },
+      {
+        date: "2026-12-10",
+        amount: 9800,
+        label: "Top-up from Noa",
+        unverified: true,
+        kind: "transfer",
+      },
+      {
+        date: "2026-12-12",
+        amount: -2000,
+        label: "Savings transfer",
+        kind: "transfer",
+      },
+      {
+        date: "2027-01-02",
+        amount: 9800,
+        label: "Top-up from Avi",
+        kind: "transfer",
+      },
+      {
+        date: "2027-01-03",
+        amount: -7400,
+        label: "Rent (check)",
+        kind: "bill",
+      },
+      {
+        date: "2027-01-04",
+        amount: -4700,
+        label: "Kindergarten (check)",
+        kind: "bill",
+      },
+      {
+        date: "2027-01-10",
+        amount: -2075,
+        label: "Shared card settles",
+        kind: "card",
+      },
+      {
+        date: "2027-01-10",
+        amount: 9800,
+        label: "Top-up from Noa",
+        unverified: true,
+        kind: "transfer",
+      },
+      {
+        date: "2027-01-12",
+        amount: -2000,
+        label: "Savings transfer",
+        kind: "transfer",
+      },
     ],
   },
 };
@@ -111,10 +203,28 @@ export interface Budget {
 
 /** Discretionary budgets in each scope (non-discretionary ones never enter the decision). */
 export const BUDGETS: Record<Payer, Budget[]> = {
-  mine: [{ name: "Avi · discretionary", he: "Avi · חופשי", amount: 1800, remaining: 1512 }],
+  mine: [
+    {
+      name: "Avi · discretionary",
+      he: "Avi · חופשי",
+      amount: 1800,
+      remaining: 1512,
+    },
+  ],
   shared: [
-    { name: "Shared flexible", he: "גמיש משותף", amount: 1600, remaining: 1455 },
-    { name: "Shared · outings", he: "בילויים משותף", amount: 800, remaining: 450, addedForDemo: true },
+    {
+      name: "Shared flexible",
+      he: "גמיש משותף",
+      amount: 1600,
+      remaining: 1455,
+    },
+    {
+      name: "Shared · outings",
+      he: "בילויים משותף",
+      amount: 800,
+      remaining: 450,
+      addedForDemo: true,
+    },
   ],
 };
 
@@ -189,7 +299,12 @@ export function purchaseEvents(amount: number, method: Method, installments: num
   parts.forEach((p, i) => {
     const d = i === 0 ? first : method === "card" ? addMonths(first, i, SETTLEMENT_DAY) : addMonths(first, i);
     if (d <= HORIZON_END)
-      out.push({ date: d, amount: -p, label: n > 1 ? `This purchase (${i + 1}/${n})` : "This purchase", kind: "sim" });
+      out.push({
+        date: d,
+        amount: -p,
+        label: n > 1 ? `This purchase (${i + 1}/${n})` : "This purchase",
+        kind: "sim",
+      });
   });
   return out;
 }

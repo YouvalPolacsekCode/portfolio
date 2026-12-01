@@ -89,9 +89,9 @@ export function ReelDemo() {
               type="button"
               aria-pressed={mode === id}
               onClick={() => setMode(id)}
-              className={`h-10 min-w-24 border-e border-rule-strong px-5 font-[540] last:border-e-0 transition-colors ${
+              className={`h-10 min-w-24 border-e border-rule-strong px-5 font-[540] last:border-e-0 ${
                 mode === id
-                  ? "bg-ink text-paper"
+                  ? "bg-accent text-black"
                   : "bg-paper text-ink hover:bg-raised"
               }`}
             >
@@ -102,7 +102,7 @@ export function ReelDemo() {
         <DemoBadge>Test project, Commons footage</DemoBadge>
       </div>
 
-      <div className="relative mt-5 aspect-[4/5] overflow-hidden bg-night sm:aspect-[16/9]">
+      <div className="relative mt-5 aspect-[4/5] overflow-hidden bg-black sm:aspect-[16/9]">
         {mode === "raw" ? <Raw /> : <Reel muted={muted} />}
         {mode === "reel" && (
           <button

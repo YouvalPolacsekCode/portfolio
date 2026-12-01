@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Shot } from "@/components/media/Media";
 import { DESIGNS, CAPTION } from "./designs";
 
@@ -11,6 +11,7 @@ import { DESIGNS, CAPTION } from "./designs";
  */
 export function SiteViewer() {
   const [i, setI] = useState(0);
+  const reduce = useReducedMotion();
   const d = DESIGNS[i];
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const scroller = useRef<HTMLDivElement>(null);
@@ -40,6 +41,8 @@ export function SiteViewer() {
           else if (e.key === "End") pick(DESIGNS.length - 1);
           else return;
           e.preventDefault();
+          // The case page also listens for arrows; this list owns them.
+          e.stopPropagation();
         }}
       >
         {DESIGNS.map((x, n) => {
@@ -56,7 +59,7 @@ export function SiteViewer() {
               aria-controls="ss-panel"
               tabIndex={on ? 0 : -1}
               onClick={() => setI(n)}
-              className={`h-10 shrink-0 border px-3.5 text-[0.92rem] font-[520] transition-colors ${
+              className={`h-10 shrink-0 border px-3.5 text-[0.92rem] font-[520] ${
                 on ? "border-ink bg-ink text-paper" : "border-rule-strong bg-paper text-ink hover:bg-raised"
               }`}
             >
@@ -81,20 +84,26 @@ export function SiteViewer() {
               className="relative aspect-[16/10] overflow-y-auto overscroll-contain bg-paper"
             >
               <AnimatePresence initial={false} mode="popLayout">
-                <motion.div key={d.slug} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
+                <motion.div
+                  key={d.slug}
+                  initial={reduce ? false : { x: "6%", opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  exit={reduce ? undefined : { x: "-6%", opacity: 0 }}
+                  transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
+                >
                   <Shot k={desk} alt={`${d.trade} in ${d.town}, desktop, full page`} sizes="(min-width:1024px) 60vw, 100vw" />
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
-          <div className="hidden border border-rule-strong bg-night p-[5px] md:block">
+          <div className="hidden border border-rule-strong bg-black p-[5px] md:block">
             <div className="relative aspect-[390/844] overflow-hidden">
               <Shot key={d.slug} k={`sitesmith/${d.slug}/mobile-fold`} alt={`${d.trade} in ${d.town}, phone`} sizes="200px" className="absolute inset-0 h-full object-top" />
             </div>
           </div>
         </div>
         <p aria-live="polite" className="mt-4 max-w-[70ch] text-ink-2">
-          <span className="font-[540] text-ink">
+          <span className="font-guest text-[1.1rem] text-ink">
             {d.trade}, {d.town}.
           </span>{" "}
           {d.idea}

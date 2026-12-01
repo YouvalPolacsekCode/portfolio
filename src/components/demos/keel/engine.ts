@@ -124,8 +124,14 @@ export function run(indexPct: number, fxPct: number): Result {
     changeIlsPct: (afterIls / beforeIls - 1) * 100,
     priceEffectIls: (afterUsd - beforeUsd) * USD_ILS,
     fxEffectIls: afterUsd * (rateAfter - USD_ILS),
-    before: concentration(rows0.map((r) => ({ symbol: r.symbol, v: r.before })), beforeUsd),
-    after: concentration(rows0.map((r) => ({ symbol: r.symbol, v: r.after })), afterUsd),
+    before: concentration(
+      rows0.map((r) => ({ symbol: r.symbol, v: r.before })),
+      beforeUsd,
+    ),
+    after: concentration(
+      rows0.map((r) => ({ symbol: r.symbol, v: r.after })),
+      afterUsd,
+    ),
   };
 }
 

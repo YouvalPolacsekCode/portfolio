@@ -1,260 +1,221 @@
 import type { Metadata } from "next";
-import { CaseRoot, CaseHeader, Chapter, DemoStage, Proof } from "@/components/case/Case";
-import { Phone, Screen } from "@/components/media/Media";
+import type { CSSProperties } from "react";
+import { World, Lockup, Claim, Skim, Claim2, Note, Decision, Evidence, Stage, PlateMorph } from "@/components/case/kit";
 import { Wrap, Caption } from "@/components/site/Bits";
-import { Reveal } from "@/components/site/Reveal";
+import { Phone, Screen } from "@/components/media/Media";
 import { Badged } from "@/components/demos/keel/Badged";
+import { SplitTerminal } from "@/components/demos/keel/SplitTerminal";
 import { StressTest } from "@/components/demos/keel/StressTest";
 import { bySlug } from "@/lib/work";
+import { Registry, Connector, Lanes } from "./figures";
 
 const p = bySlug("keel");
+/** The shared Phone draws its bezel in ink, which is near-white in this world; keep the hardware dark. */
+const BEZEL = { "--ink": "#050B0A" } as CSSProperties;
 export const metadata: Metadata = { title: p.name, description: p.line, alternates: { canonical: "./" } };
-
-const NEEDS = [
-  ["Accounting that holds up", "FIFO lots, three return methods, and the dollar's effect in shekels."],
-  ["Why did it move?", "Top movers by dollar impact, linked to the news behind them."],
-  ["News without the echo", "Five copies of one press release count once."],
-  ["An assistant that knows the book", "Answers from the actual positions."],
-];
-
-const TOOLS = [
-  "get_portfolio_overview",
-  "get_holdings",
-  "get_position",
-  "query_transactions",
-  "get_performance",
-  "get_risk_metrics",
-  "get_allocation",
-  "get_sync_status",
-  "get_watchlist",
-  "get_alerts",
-  "get_investment_profile",
-  "get_quotes",
-  "get_price_history",
-  "get_fundamentals",
-  "search_instruments",
-  "get_macro",
-  "get_calendar",
-  "get_news_and_events",
-  "get_research_history",
-  "run_scenario",
-  "explain_metric",
-  "generate_recommendation",
-];
-const GATED = ["add_to_watchlist", "update_watchlist_entry", "remove_from_watchlist", "create_alert_rule", "save_investment_thesis"];
-
-const SYNC = ["Wire contract", "Duplicate hash", "Rate floor", "Assess", "One transaction"];
-
-const GALLERY: { k: string; alt: string; cap: string }[] = [
-  { k: "keel/keel-v2-m-portfolio", alt: "Keel portfolio on a phone: synthetic total value, day change and a return chart against SPY", cap: "Portfolio" },
-  { k: "keel/keel-v2-m-moved", alt: "Keel holdings and what moved it today, on synthetic prices", cap: "What moved it" },
-  { k: "keel/keel-v2-m-intel", alt: "Keel intel: a daily briefing, watchlist news and macro, all synthetic", cap: "Daily briefing" },
-  { k: "keel/keel-v2-m-scenario-impact", alt: "Keel what-if: estimated impact of a Nasdaq drop on each synthetic position", cap: "What-if" },
-  { k: "keel/keel-v2-m-ticker-nvda-dark", alt: "Keel ticker page in the dark theme with a synthetic NVDA price", cap: "Ticker, dark" },
-  { k: "keel/keel-v2-m-portfolio-dark", alt: "Keel portfolio in the dark theme with synthetic data", cap: "Portfolio, dark" },
-];
 
 export default function Page() {
   return (
-    <CaseRoot p={p}>
-      <CaseHeader
-        p={p}
-        media={
-          <figure>
-            <Badged label="Synthetic prices on real ticker symbols" className="hidden sm:block">
-              <Screen k={p.cover} alt={p.coverAlt} priority sizes="(min-width:1024px) 56vw, 100vw" />
-            </Badged>
-            <Badged label="Synthetic prices" className="mx-auto max-w-[300px] sm:hidden">
-              <Phone k="keel/keel-v2-m-portfolio" alt="Keel portfolio on a phone with synthetic demo holdings" sizes="300px" />
-            </Badged>
-            <Caption>Demo mode: a scripted broker run through the same sync and accounting code as live.</Caption>
-          </figure>
-        }
-      />
-
-      {/* 1. Problem */}
-      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="need-h">
-        <Wrap>
-          <Reveal className="grid gap-6 lg:grid-cols-12">
-            <h2 id="need-h" className="t-h2 max-w-[20ch] lg:col-span-6">
-              A broker with no API, and chatbots that make numbers up.
-            </h2>
-            <p className="prose-cat lg:col-span-5 lg:col-start-8">
-              IBI, an Israeli broker, has no public API, so trackers can&apos;t read it. Generic AI chat has no idea what you
-              own.
-            </p>
-          </Reveal>
-          <ul className="mt-12 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-            {NEEDS.map(([t, d], i) => (
-              <Reveal as="li" key={t} delay={i * 0.04} className="bg-paper p-5 md:p-6">
-                <p className="t-h3">{t}</p>
-                <p className="mt-3 text-ink-2">{d}</p>
-              </Reveal>
-            ))}
-          </ul>
+    <World
+      p={p}
+      ledger={
+        <>
+          A personal project for my own brokerage account, behind a login. There is no public demo; every figure on this page is synthetic.
+          Not investment advice.
+        </>
+      }
+    >
+      {/* Hero: split terminal. Portfolio on the left, the assistant on the right. */}
+      <section aria-label="Keel">
+        <Wrap className="pt-10 pb-16 md:pt-12 md:pb-24">
+          <div className="grid items-end gap-x-10 gap-y-8 lg:grid-cols-12">
+            <Lockup p={p} size="lg" className="lg:col-span-5" />
+            <Claim p={p} className="lg:col-span-6 lg:col-start-7" />
+          </div>
+          <PlateMorph p={p} className="mt-10">
+            <SplitTerminal />
+          </PlateMorph>
         </Wrap>
       </section>
 
-      {/* 2. No trading */}
-      <Chapter
-        title="Read-only is a property of the code, not a promise."
-        aside={
-          <figure className="border border-rule-strong bg-paper p-5 md:p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="font-[540]">The assistant&apos;s 27 tools</p>
-              <p className="t-spec text-ink-3">22 read · 5 need approval · 0 trade</p>
-            </div>
-            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tools that run on their own">
-              {TOOLS.map((t) => (
-                <li key={t} className="border border-rule-strong px-2 py-1 font-mono text-[0.76rem] text-ink-2">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tools that need approval">
-              {GATED.map((t) => (
-                <li key={t} className="border border-accent bg-accent-wash px-2 py-1 font-mono text-[0.76rem] text-ink">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 border border-dashed border-ink-3 px-3 py-3">
-              <p className="font-mono text-[0.85rem] text-ink-3 line-through decoration-ink-3">place_order</p>
-              <p className="mt-1 text-[0.9rem] text-ink">Does not exist. A test fails the build if one ever does.</p>
-            </div>
-          </figure>
-        }
-      >
-        <p>
-          The assistant has <strong>27 tools</strong> and none can trade. A test rejects any tool named for orders, trades,
-          buys, sells or transfers.
-        </p>
-        <p>
-          Write tools only create an approval card that expires after 7 days. Instructions planted in news text cannot
-          trigger an action.
-        </p>
-      </Chapter>
+      <Skim p={p} />
 
-      {/* 3. Connector */}
-      <section className="border-t border-rule bg-plate py-16 md:py-24" aria-labelledby="conn-h">
-        <Wrap>
-          <Reveal className="grid gap-6 lg:grid-cols-12">
-            <h2 id="conn-h" className="t-h2 max-w-[20ch] lg:col-span-5">
-              The broker&apos;s password never leaves the house.
-            </h2>
-            <p className="prose-cat lg:col-span-6 lg:col-start-7">
-              A Python connector on a home machine reads the account with Playwright, keeps credentials in the OS keyring and
-              pushes signed snapshots out. The server never connects in.
+      {/* 1. No trading */}
+      <section aria-labelledby="ch1" className="py-16 md:py-24">
+        <Wrap className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-5">
+            <p className="t-label text-ink-3">01</p>
+            <Claim2 className="mt-3">
+              <span id="ch1">Read-only is a property of the code, not a promise in a prompt.</span>
+            </Claim2>
+            <p className="prose-cat mt-5">
+              The assistant has 27 tools and none can trade. The five that write touch only Keel&apos;s own watchlist, alerts and thesis,
+              and each one only creates a card for a person to approve.
             </p>
-          </Reveal>
-
-          <figure className="mt-12">
-            <div className="grid gap-px border border-rule-strong bg-rule-strong lg:grid-cols-[1fr_1.1fr_1.6fr]">
-              <div className="bg-paper p-5">
-                <p className="font-[540]">Home machine</p>
-                <p className="mt-3 text-[0.92rem] text-ink-2">Read-only Playwright, keyring, polls for &quot;sync now&quot;</p>
-              </div>
-              <div className="bg-paper p-5">
-                <p className="font-[540]">
-                  Signed push <span aria-hidden className="text-ink-3">→</span>
-                </p>
-                <p className="mt-3 font-mono text-[0.8rem] leading-relaxed break-all text-ink">HMAC-SHA256( ts.nonce.METHOD.path.sha256(body) )</p>
-              </div>
-              <div className="bg-paper p-5">
-                <p className="font-[540]">Keel server</p>
-                <ol className="mt-3 flex flex-wrap gap-1.5">
-                  {SYNC.map((t, i) => (
-                    <li key={t} className="border border-rule-strong bg-raised px-2 py-1 text-[0.85rem]">
-                      <span className="num font-mono text-ink-3">{i + 1}</span> {t}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-            <Caption>A failed or empty read never erases holdings.</Caption>
-          </figure>
+            <Note minutes={2}>
+              <Decision
+                decision="No trading tool can exist. AI writes become approval cards."
+                alternatives="A careful trading tool behind a confirmation. A design note for one exists; nothing of it is built."
+                why="How well the real model resists prompt injection is not measured, so the guarantee has to be structural: a tool that doesn't exist can't be talked into running."
+                tradeoff="Every change the AI proposes costs a tap, and proposals expire after seven days."
+                source="tests/integration/agent.test.ts · src/server/ai/actions.ts · docs/testing.md"
+              />
+              <p className="t-label mt-6 text-ink-3">Challenge solved</p>
+              <p className="mt-3">
+                For a scheduled sync through the broker&apos;s own AI connector, a check after the fact could not stop a tool call that had
+                already run. It became a pinned allowlist that blocks before execution, fails closed and tests itself before each run.
+              </p>
+            </Note>
+          </div>
+          <Registry className="min-w-0 lg:col-span-7" />
         </Wrap>
       </section>
 
-      <DemoStage title="Crash the market. Watch the portfolio." intro="Drag either slider. Every position, the total and the shekel split move together.">
-        <StressTest />
-      </DemoStage>
-
-      {/* 4. Provenance and accounting */}
-      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="prov-h">
+      {/* 2. Connector */}
+      <section aria-labelledby="ch2" className="border-t border-rule bg-plate py-16 md:py-24">
         <Wrap>
-          <Reveal className="grid gap-6 lg:grid-cols-12">
-            <h2 id="prov-h" className="t-h2 max-w-[18ch] lg:col-span-5">
-              Every number says where it came from.
-            </h2>
-            <p className="prose-cat lg:col-span-6 lg:col-start-7">
-              Each price shows its source and age, and each metric its formula. A metric without enough history comes back
-              empty, with a reason, instead of a guess.
+          <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="t-label text-ink-3">02</p>
+              <Claim2 className="mt-3">
+                <span id="ch2">The broker password never leaves the house.</span>
+              </Claim2>
+            </div>
+            <p className="prose-cat self-end lg:col-span-5 lg:col-start-8">
+              A small connector on a home machine reads the account with the owner&apos;s own session and pushes signed snapshots out.
+              The server never connects in.
             </p>
-          </Reveal>
-          <dl className="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Money as decimals", "decimal.js everywhere, stored as NUMERIC."],
-              ["Honest FIFO", "A sale with no matching purchase is marked uncovered."],
-              ["Three return methods", "Time-weighted, money-weighted and Modified Dietz."],
-              ["Look-through", "ETF overlap and concentration across funds."],
-            ].map(([k, v]) => (
-              <div key={k} className="bg-paper p-5">
-                <dt className="font-[540]">{k}</dt>
-                <dd className="mt-2 text-[0.95rem] leading-snug text-ink-2">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <figure className="mt-12">
-            <Badged label="Synthetic prices on real ticker symbols">
+          </div>
+          <Connector className="mt-12" />
+          <div className="max-w-[64ch]">
+            <Note minutes={3}>
+              <Decision
+                decision="Push from home, not scrape from the cloud."
+                alternatives="Run the browser automation in the cloud, next to the app."
+                why="That would put the broker password on rented machines and make every login come from a datacentre address. The wire contract also lets an official source replace the connector later without schema changes."
+                tradeoff="Data is only as fresh as the home machine. When it is off, the app shows the last snapshot and its age."
+                source="docs/architecture-decisions.md (ADR-2, ADR-3) · src/server/services/connector-auth.ts"
+              />
+              <p className="t-label mt-6 text-ink-3">Challenges solved</p>
+              <ul className="mt-3 grid gap-3">
+                <li>
+                  An unrelated project pruned the shared browser cache and every sync failed for five days. The connector now keeps its own
+                  browser in its own folder.
+                </li>
+                <li>
+                  The real site differed from the upstream code it started from: account data from another host, status as codes, extra
+                  columns, and a buying power that includes credit. Cells are now read by header, and cash is never taken from buying power.
+                </li>
+              </ul>
+            </Note>
+          </div>
+        </Wrap>
+      </section>
+
+      {/* 3. Provenance */}
+      <section aria-labelledby="ch3" className="border-t border-rule py-16 md:py-24">
+        <Wrap className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="t-label text-ink-3">03</p>
+            <Claim2 className="mt-3">
+              <span id="ch3">Every number says where it came from, or why it can&apos;t be computed.</span>
+            </Claim2>
+            <p className="prose-cat mt-5">
+              The maths is plain decimal code with no I/O. Each price shows its source and age. A sale with no recorded purchase is shown as
+              uncovered, and a metric without enough history comes back empty, with the reason.
+            </p>
+            <Note minutes={3}>
+              <Decision
+                decision="A pure decimal domain layer. FIFO reports uncovered sells instead of inventing lots."
+                alternatives="Match unknown sells against a made-up lot, so every position always shows a number."
+                why="The broker's feed doesn't include full history, so the ledger is often incomplete. Showing that is safer than a precise, wrong profit."
+                tradeoff="Some positions say incomplete history instead of a figure. Charts are rebuilt only when units on record equal units held."
+                source="src/domain/accounting/fifo.ts · tests/unit/fifo.test.ts · ADR-9"
+              />
+              <Decision
+                decision="Fixed rules decide what reaches the model, and fixed guardrails grade what comes back."
+                alternatives="Let the model rank the news and grade its own confidence."
+                why="Cost control, reproducibility, and a model can't inflate its own evidence. Citations not in the server's evidence pack are dropped; high confidence needs six facts from three sources."
+                tradeoff="Rules miss nuance. News alerts had to be tightened, and headline patterns first missed inflected words."
+                source="src/domain/research/importance.ts · src/domain/recommendation/guardrails.ts · src/server/ai/usage.ts"
+              />
+              <p className="t-label mt-6 text-ink-3">Challenges solved</p>
+              <p className="mt-3">
+                The first test pass caught historical snapshots priced at today&apos;s exchange rate, which hid the currency effect, and a
+                Sharpe ratio computed from a series with no variance. A security review caught guardrails that trusted the model&apos;s own
+                citation labels; the kind and source now come from the server.
+              </p>
+            </Note>
+          </div>
+          <figure className="min-w-0 lg:col-span-8">
+            <Badged label="Synthetic prices on real tickers">
               <Screen
                 k="keel/keel-v2-d-ticker-nvda"
                 alt="Keel ticker page on desktop: a synthetic NVDA chart, the position, and fundamentals with a source under each value"
-                sizes="(min-width:1440px) 1300px, 100vw"
+                sizes="(min-width:1024px) 60vw, 100vw"
               />
             </Badged>
-            <Caption>The ticker page: chart, position, thesis, and fundamentals with their sources.</Caption>
+            <Caption>The ticker page: chart, position and fundamentals, each with its source. Demo mode.</Caption>
           </figure>
         </Wrap>
       </section>
 
-      {/* 5. Light, dark, phone */}
-      <section className="border-t border-rule bg-night py-16 text-night-ink md:py-24" aria-labelledby="gal-h">
+      {/* 4. Demo and live */}
+      <section aria-labelledby="ch4" className="border-t border-rule py-16 md:py-24">
         <Wrap>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="gal-h" className="t-h2 max-w-[22ch]">
-              A terminal that fits in a pocket.
-            </h2>
-            <p className="max-w-[40ch] text-night-ink/70">Light and dark, desktop and phone. Push alerts never show amounts.</p>
+          <div className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="t-label text-ink-3">04</p>
+              <Claim2 className="mt-3">
+                <span id="ch4">The demo runs the real pipeline and can never mix with real money.</span>
+              </Claim2>
+              <p className="prose-cat mt-5">
+                Demo mode feeds a scripted broker through the same sync and accounting code, so the tests exercise what handles real data.
+                Every row is marked, and each mode refuses the other&apos;s data.
+              </p>
+              <Lanes className="mt-10" />
+              <Note minutes={1}>
+                <Decision
+                  decision="One pipeline, partitioned by mode."
+                  alternatives="A separate mock interface or a fixture-only demo."
+                  why="A mock would prove nothing about the real pipeline. This way the public screens and the browser tests run the code that handles money."
+                  tradeoff="Demo data has to satisfy the full wire contract, and every screen has to label synthetic data."
+                  source="src/domain/sync/reconcile.ts · src/server/services/accounts.ts · src/server/env.ts"
+                />
+              </Note>
+            </div>
+            <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:col-span-4 lg:col-start-9">
+              <Badged label="Synthetic">
+                <div style={BEZEL}>
+                  <Phone
+                    k="keel/keel-v2-m-portfolio-dark"
+                    alt="Keel portfolio on a phone, dark theme, synthetic demo data"
+                    sizes="(min-width:1024px) 15vw, 45vw"
+                  />
+                </div>
+              </Badged>
+              <Badged label="Synthetic" className="mt-12">
+                <div style={BEZEL}>
+                  <Phone
+                    k="keel/keel-v2-m-ticker-nvda-dark"
+                    alt="Keel ticker page on a phone, dark theme: a synthetic NVDA price, chart and position"
+                    sizes="(min-width:1024px) 15vw, 45vw"
+                  />
+                </div>
+              </Badged>
+            </div>
           </div>
-          <figure className="mt-12">
-            <Badged label="Synthetic prices">
-              <Screen
-                k="keel/keel-v2-d-portfolio-dark"
-                alt="Keel portfolio on desktop in the dark theme: holdings table, return chart and developments, all synthetic"
-                sizes="(min-width:1440px) 1300px, 100vw"
-              />
-            </Badged>
-          </figure>
         </Wrap>
-        <div className="scroll-x mt-12 lg:mx-auto lg:max-w-[1440px]">
-          <ul className="flex w-max gap-6 px-[clamp(20px,4vw,64px)] pb-4 md:gap-8 lg:grid lg:w-full lg:grid-cols-6 lg:gap-6">
-            {GALLERY.map((g) => (
-              <li key={g.k} className="w-[200px] shrink-0 md:w-[230px] lg:w-auto">
-                <Badged label="Synthetic">
-                  <Phone k={g.k} alt={g.alt} sizes="230px" />
-                </Badged>
-                <p className="t-spec mt-3 text-night-ink/70">{g.cap}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
-      <Proof
-        p={p}
-        note="A personal project, not client work and not investment advice. Adapts three MIT-licensed files from ibi-portfolio-mcp, with attribution. Unit tests: pnpm test on the current main, 385 passed in 25 files. Counted 2026-11-30."
-      />
-    </CaseRoot>
+      <Stage
+        title="Crash the market. Watch the book."
+        intro="Drag either slider. The book is shown in shekels, at today's 3.45 per dollar, so the currency moves it too. Nothing is sent to a broker."
+      >
+        <StressTest />
+      </Stage>
+
+      <Evidence p={p} />
+    </World>
   );
 }

@@ -1,0 +1,38 @@
+/* SiteSmith world: a workshop. Shutters roll up in stages, stamps thud in. */
+.ss-shutter {
+  background: repeating-linear-gradient(to bottom, #f3ead7 0 10px, #d9cdb3 10px 12px);
+  transform-origin: top;
+  animation: ss-up 560ms steps(7, end) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes ss-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+.ss-stamp {
+  animation: ss-thud 160ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes ss-thud {
+  0% {
+    opacity: 0;
+    transform: scale(1.06) rotate(var(--r, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r, 0deg));
+  }
+}
+.ss-slats {
+  background: repeating-linear-gradient(to bottom, #e9dfc8 0 14px, #c9bc9f 14px 16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-shutter {
+    display: none;
+  }
+  .ss-stamp {
+    animation: none;
+    transform: rotate(var(--r, 0deg));
+  }
+}

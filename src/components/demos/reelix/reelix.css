@@ -1,0 +1,39 @@
+/* Reelix world: cut, not ease. Things appear on a frame, never glide. */
+@keyframes rx-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rx-word {
+  display: inline-block;
+  animation: rx-pop 160ms steps(2, end) both;
+}
+@keyframes rx-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.rx-cut {
+  animation: rx-in 1ms steps(1, end) both;
+}
+.rx-safe {
+  --safe: #4bd6f5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-word,
+  .rx-cut {
+    animation: none;
+  }
+}

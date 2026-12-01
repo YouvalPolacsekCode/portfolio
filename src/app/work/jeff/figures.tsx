@@ -1,127 +1,122 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  Bell,
-  Browser,
-  CalendarBlank,
-  ChatCircle,
-  Envelope,
-  Eye,
-  GitPullRequest,
-  InstagramLogo,
-  MessengerLogo,
-  Microphone,
-  Receipt,
-  Target,
-  Toolbox,
-  WhatsappLogo,
-  Waveform,
-} from "@phosphor-icons/react/dist/ssr";
-import type { Icon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
+import { Shot } from "@/components/media/Media";
 
-const IN: [Icon, string][] = [
-  [Envelope, "Gmail"],
-  [WhatsappLogo, "WhatsApp"],
-  [MessengerLogo, "Messenger"],
-  [InstagramLogo, "Instagram"],
-  [Waveform, "Meeting transcripts"],
-  [CalendarBlank, "Calendar"],
-  [Receipt, "Money alerts"],
+/* Figures for the Jeff case. Facts from research/decisions-jeff.md. */
+
+const CHANNELS = ["Gmail", "WhatsApp", "Messenger", "Instagram", "Calendar", "Meeting transcripts", "Bank alerts", "Notion"];
+
+const TREE: { dir: string; files: string[]; locked?: boolean }[] = [
+  { dir: "people/", files: ["omar.md", "noa.md", "sam.md"] },
+  { dir: "projects/", files: ["studio-site.md"] },
+  { dir: "home/", files: ["water-heater.md"] },
+  { dir: "finance/", files: ["subscriptions.md"] },
+  { dir: "meetings/", files: ["design-review.md"] },
+  { dir: "decisions/", files: ["launch-day.md"] },
+  { dir: "jeff/", files: ["soul.md", "autonomy.md", "capture.md"], locked: true },
 ];
 
-const OUT: [Icon, string][] = [
-  [Bell, "Briefs at 08:00, 13:00, 18:00"],
-  [ChatCircle, "Triage cards and drafted replies"],
-  [Browser, "Browser errands"],
-  [GitPullRequest, "Code fixes as pull requests"],
-  [Microphone, "Voice and push"],
-];
-
-const NOTES = ["people/", "projects/", "home/", "finance/", "meetings/", "decisions/"];
-
-function Col({ title, rows }: { title: string; rows: [Icon, string][] }) {
+/** Every channel converges into one memory: a private git repo of markdown. */
+export function Memory() {
+  const n = CHANNELS.length;
   return (
-    <div>
-      <p className="t-spec text-ink-3">{title}</p>
-      <ul className="mt-3 grid gap-px border border-rule bg-rule">
-        {rows.map(([I, t]) => (
-          <li key={t} className="flex items-center gap-3 bg-paper px-4 py-2.5">
-            <I size={18} aria-hidden className="shrink-0 text-ink-2" />
-            {t}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Channels in, one memory, actions out. */
-export function Flow() {
-  const arrow = "flex items-center justify-center text-ink-3";
-  return (
-    <figure className="grid items-center gap-4 lg:grid-cols-[1fr_2.5rem_1.1fr_2.5rem_1fr]">
-      <Col title="Reads" rows={IN} />
-      <span className={arrow} aria-hidden>
-        <ArrowRight size={22} className="hidden lg:block" />
-        <ArrowDown size={22} className="lg:hidden" />
-      </span>
-      <div className="border border-accent bg-accent-wash p-6 md:p-8">
-        <p className="t-h3">The brain</p>
-        <p className="mt-2 text-ink-2">A private git repo of markdown notes. Every run pulls, works and commits.</p>
-        <ul className="mt-5 flex flex-wrap gap-1.5">
-          {NOTES.map((n) => (
-            <li key={n} className="t-spec border border-rule-strong bg-paper px-2 py-0.5 text-ink">
-              {n}
+    <figure>
+      <div className="grid items-stretch gap-6 md:grid-cols-[minmax(0,15rem)_minmax(4rem,1fr)_minmax(0,26rem)] md:gap-0">
+        <ul className="grid content-center" aria-label="Channels it reads">
+          {CHANNELS.map((c) => (
+            <li key={c} className="flex h-11 items-center justify-between gap-3 border-t border-rule first:border-t-0">
+              <span className="text-[1rem] text-ink">{c}</span>
+              <span aria-hidden className="size-1.5 bg-ink-3" />
             </li>
           ))}
         </ul>
+        <svg aria-hidden viewBox={`0 0 100 ${n * 44}`} preserveAspectRatio="none" className="hidden h-full w-full self-center md:block" style={{ height: n * 44 }}>
+          {CHANNELS.map((c, i) => (
+            <path
+              key={c}
+              d={`M0 ${22 + i * 44} C 55 ${22 + i * 44}, 45 ${(n * 44) / 2}, 100 ${(n * 44) / 2}`}
+              fill="none"
+              stroke="var(--rule-strong)"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        <div className="border border-rule-strong bg-plate">
+          <div className="flex items-center justify-between border-b border-rule px-4 py-2.5">
+            <span className="t-label text-ink-2">brain/</span>
+            <span className="t-label text-ink-3">private git repo</span>
+          </div>
+          <ul className="t-spec grid gap-1.5 px-4 py-4">
+            {TREE.map((d) => (
+              <li key={d.dir} className="grid grid-cols-[7rem_1fr] gap-2">
+                <span className={d.locked ? "text-accent" : "text-ink"}>{d.dir}</span>
+                <span className="text-ink-3">
+                  {d.files.join("  ")}
+                  {d.locked && <span className="text-accent"> · no tool can write</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="t-spec border-t border-rule px-4 py-2.5 text-ink-2">git pull → run → git commit</p>
+        </div>
       </div>
-      <span className={arrow} aria-hidden>
-        <ArrowRight size={22} className="hidden lg:block" />
-        <ArrowDown size={22} className="lg:hidden" />
-      </span>
-      <Col title="Does" rows={OUT} />
-      <figcaption className="sr-only">
-        Jeff reads mail, messages, meeting transcripts, the calendar and money alerts into one memory, then briefs, drafts, runs errands and
-        opens pull requests from it.
+      <figcaption className="t-spec mt-4 text-ink-3">
+        Fig. 1 · Channels in, one memory. File names are fictional; the folders are the real layout.
       </figcaption>
     </figure>
   );
 }
 
-const CAPS: [Icon, string, string][] = [
-  [Browser, "Browser errands", "A worker on a home box drives a real browser, screenshots every step and pauses for a code or a login."],
-  [GitPullRequest, "Code jobs", "\"Fix the CI\" in chat: the box runs Claude Code in a clone, pushes a branch, opens a PR and reports back."],
-  [Target, "Missions", "One goal that spans channels until it is done: wait for the shop, then arrange the return."],
-  [Eye, "Watches and lookups", "Trains, flights, shipments and restaurant tables, looked up live or watched until they change."],
-  [Toolbox, "48 skills", "Bundled know-how, from VAT and pensions to government forms, run in an isolated sandbox."],
-  [Microphone, "Voice", "Talk to it, hear it answer, in Hebrew or English."],
-];
-
-export function Capabilities() {
+/** A dark-bezel phone for the night field (the house Phone uses an ink bezel, which is bone here). */
+export function Device({ k, alt, className = "", sizes = "(min-width:1024px) 22vw, 60vw" }: { k: string; alt: string; className?: string; sizes?: string }) {
   return (
-    <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
-      {CAPS.map(([I, h, b]) => (
-        <li key={h} className="bg-paper p-6 md:p-8">
-          <I size={26} aria-hidden className="text-accent-ink" />
-          <p className="t-h3 mt-5">{h}</p>
-          <p className="mt-2 text-ink-2">{b}</p>
-        </li>
-      ))}
-    </ul>
+    <div className={`w-full max-w-[300px] border border-rule-strong bg-plate p-[6px] ${className}`}>
+      <div className="relative aspect-[390/844] overflow-hidden">
+        <Shot k={k} alt={alt} sizes={sizes} className="absolute inset-0 h-full object-top" />
+      </div>
+    </div>
   );
 }
 
-/** All 84 registered tools; the 9 that can reach a person in the accent. Counts from tools.tiers(). */
-export function ToolStrip() {
+function Node({ title, sub, children, accent }: { title: string; sub: string; children?: ReactNode; accent?: boolean }) {
   return (
-    <figure className="mt-10">
-      <div className="grid grid-cols-[repeat(21,minmax(0,1fr))] gap-[3px]" aria-hidden>
-        {Array.from({ length: 84 }, (_, i) => (
-          <span key={i} className={`aspect-square ${i >= 75 ? "bg-accent" : "border border-rule-strong"}`} />
-        ))}
+    <div className={`border bg-paper p-5 ${accent ? "border-accent" : "border-rule-strong"}`}>
+      <p className="font-guest text-[1.5rem] leading-tight text-ink">{title}</p>
+      <p className="t-label mt-1 text-ink-3">{sub}</p>
+      {children}
+    </div>
+  );
+}
+
+/** Fly holds the brain and the gate; the home box pulls jobs and never listens to the internet. */
+export function HomeBox() {
+  return (
+    <figure>
+      <div className="grid items-center gap-4 md:grid-cols-[1fr_9rem_1fr]">
+        <Node title="Jeff" sub="Always on, in the cloud">
+          <ul className="mt-4 grid gap-1.5 text-[0.95rem] text-ink-2">
+            <li>The brain and the gate</li>
+            <li>Queues a job when you ask for an errand</li>
+            <li>Posts the result back into the chat</li>
+          </ul>
+        </Node>
+        <div className="flex flex-col items-center gap-2 py-2 text-center" aria-hidden>
+          <span className="t-label text-ink-3">polls for jobs</span>
+          <span className="flex w-full items-center">
+            <span className="text-accent">◂</span>
+            <span className="h-px flex-1 bg-accent" />
+          </span>
+          <span className="t-label text-ink-3">over HTTP</span>
+        </div>
+        <Node title="The home box" sub="Tailnet only, no inbound port" accent>
+          <ul className="mt-4 grid gap-1.5 text-[0.95rem] text-ink-2">
+            <li>Browser worker: a real browser, paused for any SMS code</li>
+            <li>Logins filled from a sealed vault the model never sees</li>
+            <li>Code worker: Claude Code in a clone, opens a pull request</li>
+          </ul>
+        </Node>
       </div>
-      <figcaption className="t-spec mt-3 text-ink-3">84 tools. 75 run, 9 wait for Approve.</figcaption>
+      <figcaption className="t-spec mt-4 text-ink-3">Fig. 3 · The house asks the cloud for work.</figcaption>
     </figure>
   );
 }

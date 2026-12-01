@@ -1,31 +1,18 @@
 /**
- * "Talk to the house": a fictional home, a scripted intent matcher and the
- * room-occupancy engine, all pure functions.
+ * "Talk to the house": a fictional home and a scripted intent matcher, all
+ * pure functions.
  *
  * The home is the same synthetic "Demo Home" used for the app captures
  * (research/scripts/ziggy/mocks.cjs): six rooms, invented devices.
  *
- * The occupancy rules are a port of Ziggy's room occupancy engine
- * (services/room_presence_engine.py + services/occupancy/inference.py):
- *   - occupied / empty / unknown. Unknown is never collapsed into empty.
- *   - Becoming occupied is immediate on any positive edge.
- *   - Becoming empty needs a timer to expire with no positive evidence.
- *   - No sensors, or every sensor unavailable, reads unknown.
- *   - Door-aware rooms latch: motion after the door closed keeps the room
- *     occupied with no timer until the door opens again.
- * Real constants: clear delay 30 s, walk-out grace 120 s.
- *
  * The intent matcher is a demo stand-in. The real Ziggy hands the sentence
- * to a tool-calling model that sees the full device directory; this file
- * only recognises a fixed set of phrasings in English and Hebrew.
+ * to one tool-calling model that sees the full device directory every turn
+ * (core/agent/runner.py); this file only recognises a fixed set of phrasings
+ * in English and Hebrew.
  */
 
 export type Lang = "en" | "he";
 export type RoomId = "living" | "kitchen" | "bathroom" | "bedroom" | "kids" | "office";
-export type OccState = "occupied" | "empty" | "unknown";
-
-export const CLEAR_DELAY_S = 30;
-export const WALKOUT_GRACE_S = 120;
 
 export interface RoomDef {
   id: RoomId;
@@ -51,7 +38,6 @@ export const ROOMS: RoomDef[] = [
 export const room = (id: RoomId) => ROOMS.find((r) => r.id === id)!;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 export const roomName = (id: RoomId) => cap(room(id).en);
-
 /* ------------------------------------------------------------------ devices */
 
 export interface Devices {
@@ -70,192 +56,18 @@ export const INITIAL_DEVICES: HomeDevices = {
   kids: { light: { on: false, pct: 0 } },
   office: { light: { on: true, pct: 20 } },
 };
-
 /* ---------------------------------------------------------------- occupancy */
 
-export type Reason =
-  | "presence_active"
-  | "motion_active"
-  | "occupancy_hold"
-  | "door_transition"
-  | "latched_after_close"
-  | "walkout_grace_pending"
-  | "clear_delay_expired"
-  | "walkout_grace_expired"
-  | "no_sources"
-  | "all_sources_unavailable"
-  | "initializing"
-  | "no_evidence";
-
-export const REASON: Record<Reason, { en: string; he: string }> = {
-  presence_active: { en: "The presence sensor is detecting someone.", he: "חיישן הנוכחות מזהה מישהו." },
-  motion_active: { en: "Motion was detected just now.", he: "זוהתה תנועה הרגע." },
-  occupancy_hold: {
-    en: "Presence ended. The room stays occupied until the 30 s clear delay runs out.",
-    he: "הנוכחות הסתיימה. החדר נשאר תפוס עד שיעברו 30 שניות.",
-  },
-  door_transition: { en: "The door just moved.", he: "הדלת זזה הרגע." },
-  latched_after_close: {
-    en: "Something moved after the door closed, so someone is still inside. No timer runs while latched.",
-    he: "הייתה תנועה אחרי שהדלת נסגרה, אז מישהו עדיין בפנים. כל עוד זה כך, אין טיימר.",
-  },
-  walkout_grace_pending: {
-    en: "The door just closed. Waiting 2 minutes to see if anyone is still inside.",
-    he: "הדלת נסגרה הרגע. ממתינים 2 דקות לראות אם מישהו נשאר בפנים.",
-  },
-  clear_delay_expired: { en: "No occupancy evidence, and the clear delay expired.", he: "אין עדות לנוכחות, וזמן ההמתנה עבר." },
-  walkout_grace_expired: {
-    en: "The door closed and nothing moved inside for the 2-minute walk-out grace.",
-    he: "הדלת נסגרה ולא הייתה תנועה בפנים במשך 2 דקות.",
-  },
-  no_sources: { en: "This room has no sensor that can detect people.", he: "אין בחדר הזה חיישן שיודע לזהות נוכחות." },
-  all_sources_unavailable: {
-    en: "Every occupancy sensor in this room is unavailable. Its last reading proves nothing.",
-    he: "כל חיישני הנוכחות בחדר לא זמינים, והקריאה האחרונה שלהם לא מוכיחה כלום.",
-  },
-  initializing: { en: "Ziggy is still reading this room's sensors.", he: "זיגי עדיין קורא את החיישנים של החדר." },
-  no_evidence: { en: "The sensors are back and show nobody.", he: "החיישנים חזרו ולא מראים אף אחד." },
+/** What the demo home's sensors say at 19:40. The office has no sensor. */
+export type OccState = "occupied" | "empty" | "nosensor";
+export const INITIAL_OCC: Record<RoomId, { state: OccState; since: string }> = {
+  living: { state: "occupied", since: "19:18" },
+  kitchen: { state: "empty", since: "19:00" },
+  bathroom: { state: "empty", since: "18:45" },
+  bedroom: { state: "empty", since: "18:10" },
+  kids: { state: "empty", since: "19:00" },
+  office: { state: "nosensor", since: "" },
 };
-
-export interface Occ {
-  state: OccState;
-  reason: Reason;
-  since: number;
-  doorOpen: boolean;
-  presence: boolean;
-  latched: boolean;
-  offline: boolean;
-  lastMotion: number | null;
-  pending: { kind: "clear" | "walkout" | "init"; at: number } | null;
-}
-export type HomeOcc = Record<RoomId, Occ>;
-
-/** 19:40:00, the demo home's evening. */
-export const START_TIME = 19 * 3600 + 40 * 60;
-
-const occ = (state: OccState, reason: Reason, extra: Partial<Occ> = {}): Occ => ({
-  state,
-  reason,
-  since: START_TIME - 22 * 60,
-  doorOpen: false,
-  presence: false,
-  latched: false,
-  offline: false,
-  lastMotion: null,
-  pending: null,
-  ...extra,
-});
-
-export const INITIAL_OCC: HomeOcc = {
-  living: occ("occupied", "presence_active", { presence: true }),
-  kitchen: occ("empty", "clear_delay_expired", { since: START_TIME - 40 * 60 }),
-  bathroom: occ("empty", "walkout_grace_expired", { since: START_TIME - 55 * 60 }),
-  bedroom: occ("empty", "clear_delay_expired", { since: START_TIME - 90 * 60 }),
-  kids: occ("empty", "clear_delay_expired", { since: START_TIME - 40 * 60 }),
-  office: occ("unknown", "no_sources"),
-};
-
-export type SensorEvent = "motion" | "presence_on" | "presence_off" | "door_open" | "door_close" | "unplug" | "replug";
-
-const hasSources = (r: RoomDef) => !!(r.sensors.mmwave || r.sensors.motion || r.sensors.door);
-
-function set(o: Occ, state: OccState, reason: Reason, now: number, patch: Partial<Occ> = {}): Occ {
-  return { ...o, ...patch, state, reason, since: o.state === state ? o.since : now };
-}
-
-/** Apply one sensor event to one room. Pure. */
-export function onSensor(r: RoomDef, o: Occ, ev: SensorEvent, now: number): Occ {
-  if (!hasSources(r)) return set(o, "unknown", "no_sources", now);
-  if (ev === "unplug") return set(o, "unknown", "all_sources_unavailable", now, { offline: true, pending: null, latched: false });
-  if (ev === "replug") {
-    // A restart is not an event: re-read, and only decide after a clear delay.
-    if (o.presence) return set(o, "occupied", "presence_active", now, { offline: false, pending: null });
-    return set(o, "unknown", "initializing", now, { offline: false, pending: { kind: "init", at: now + CLEAR_DELAY_S } });
-  }
-  if (o.offline) return o;
-
-  const doorAware = !!r.sensors.door;
-  switch (ev) {
-    case "presence_on":
-      return set(o, "occupied", "presence_active", now, { presence: true, pending: null });
-    case "presence_off":
-      return set(o, "occupied", "occupancy_hold", now, {
-        presence: false,
-        pending: { kind: "clear", at: now + CLEAR_DELAY_S },
-      });
-    case "motion":
-      if (doorAware && !o.doorOpen) {
-        // Motion with the door shut: someone is inside. Latch, no timer.
-        return set(o, "occupied", "latched_after_close", now, { latched: true, lastMotion: now, pending: null });
-      }
-      return set(o, "occupied", "motion_active", now, { lastMotion: now, pending: { kind: "clear", at: now + CLEAR_DELAY_S } });
-    case "door_open":
-      return set(o, "occupied", "door_transition", now, {
-        doorOpen: true,
-        latched: false,
-        pending: { kind: "clear", at: now + CLEAR_DELAY_S },
-      });
-    case "door_close":
-      return set(o, "occupied", "walkout_grace_pending", now, {
-        doorOpen: false,
-        latched: false,
-        pending: { kind: "walkout", at: now + WALKOUT_GRACE_S },
-      });
-  }
-}
-
-/** Advance one room's timers to `now`. Pure. */
-export function onTick(o: Occ, now: number): Occ {
-  const p = o.pending;
-  if (!p || p.at > now) return o;
-  if (p.kind === "init") {
-    return o.presence
-      ? { ...o, state: "occupied", reason: "presence_active", since: p.at, pending: null }
-      : { ...o, state: "empty", reason: "no_evidence", since: p.at, pending: null };
-  }
-  if (o.presence || o.latched) return { ...o, pending: null };
-  const reason: Reason = p.kind === "walkout" ? "walkout_grace_expired" : "clear_delay_expired";
-  return { ...o, state: "empty", reason, since: p.at, pending: null };
-}
-
-/** What a plain OR of the sensors would say: the logic the engine replaced. */
-export function plainOr(r: RoomDef, o: Occ, now: number): OccState {
-  if (!hasSources(r)) return "empty";
-  if (o.offline) return "empty";
-  const motionRecent = o.lastMotion !== null && now - o.lastMotion < CLEAR_DELAY_S;
-  return o.doorOpen || o.presence || motionRecent ? "occupied" : "empty";
-}
-
-export function sources(r: RoomDef, o: Occ, now: number): { name: string; status: string; tone: "active" | "quiet" | "off" }[] {
-  const out: { name: string; status: string; tone: "active" | "quiet" | "off" }[] = [];
-  const off = o.offline;
-  if (r.sensors.mmwave)
-    out.push({
-      name: "mmWave presence",
-      status: off ? "unavailable" : o.presence ? "detecting someone" : "quiet",
-      tone: off ? "off" : o.presence ? "active" : "quiet",
-    });
-  if (r.sensors.motion) {
-    const recent = o.lastMotion !== null && now - o.lastMotion < CLEAR_DELAY_S;
-    out.push({
-      name: "Motion (PIR)",
-      status: off ? "unavailable" : recent ? "motion now" : o.lastMotion !== null ? `quiet since ${clock(o.lastMotion)}` : "quiet",
-      tone: off ? "off" : recent ? "active" : "quiet",
-    });
-  }
-  if (r.sensors.door)
-    out.push({ name: "Door contact", status: off ? "unavailable" : o.doorOpen ? "open" : "closed", tone: off ? "off" : o.doorOpen ? "active" : "quiet" });
-  return out;
-}
-
-export const clock = (t: number, secs = true) => {
-  const h = Math.floor(t / 3600) % 24;
-  const m = Math.floor(t / 60) % 60;
-  const s = Math.floor(t) % 60;
-  const p = (n: number) => String(n).padStart(2, "0");
-  return secs ? `${p(h)}:${p(m)}:${p(s)}` : `${p(h)}:${p(m)}`;
-};
-
 /* ---------------------------------------------------------- intent matching */
 
 export type Device = "light" | "ac" | "tv" | "boiler" | "all";
@@ -266,29 +78,10 @@ export interface Action {
   value?: number;
 }
 
-export interface BundleItem {
-  id: string;
-  label: string;
-  detail: string;
-  included: boolean;
-  timeout?: number;
-}
-export interface Bundle {
-  kind: "precool" | "smart";
-  room: RoomId;
-  lang: Lang;
-  name: string;
-  rationale: string;
-  items: BundleItem[];
-  voice?: string;
-  lint?: string;
-}
-
 export type Intent =
   | { kind: "do"; lang: Lang; actions: Action[]; notes: string[] }
   | { kind: "ask"; lang: Lang; topic: "occupancy" | "temp"; rooms: RoomId[] }
-  | { kind: "bundle"; lang: Lang; bundle: Bundle }
-  | { kind: "clarify"; lang: Lang }
+  | { kind: "automation"; lang: Lang }
   | { kind: "miss"; lang: Lang };
 
 const ROOM_RX: [RoomId, RegExp][] = [
@@ -332,8 +125,6 @@ const RX = {
   tempQ: /temp|how warm|how hot|how cold|degrees|כמה מעלות|טמפרטורה|חם ב|קר ב/i,
   automation:
     /automation|automate|routine|every (day|night|evening|morning)|each (day|night)|whenever|when (it|the|a|nobody|no one)|once (it|the)|before bed|bedtime|pre-?cool|אוטומציה|כל ערב|כל יום|כל לילה|(^|\s)כש|לפני השינה|קירור מראש/i,
-  empties: /empty|empties|leave|leaves|nobody|no one|ריק|מתרוקן|אין אף אחד|יוצאים|יוצא/i,
-  precool: /pre-?cool|before bed|bedtime|לפני השינה|קירור מראש|cool/i,
 };
 
 export const isHebrew = (t: string) => /[֐-׿]/.test(t);
@@ -351,10 +142,7 @@ export function parse(text: string): Intent {
   if (!t) return { kind: "miss", lang };
 
   if (RX.automation.test(t)) {
-    const rooms = roomsIn(t);
-    if (RX.empties.test(t)) return { kind: "bundle", lang, bundle: smartBundle(rooms[0] ?? "bathroom", lang) };
-    if (RX.precool.test(t) || rooms.includes("bedroom")) return { kind: "bundle", lang, bundle: precoolBundle(lang) };
-    return { kind: "clarify", lang };
+    return { kind: "automation", lang };
   }
 
   if (RX.question.test(t)) {
@@ -532,28 +320,21 @@ export function doneReply(actions: Action[], notes: string[], lang: Lang, d: Hom
   }
   return [body, ...notes].filter(Boolean).join(" ");
 }
-
-export function occReply(rooms: RoomId[], o: HomeOcc, lang: Lang): string {
+export function occReply(rooms: RoomId[], o: typeof INITIAL_OCC, lang: Lang): string {
   const list = rooms.length ? rooms : ROOMS.map((r) => r.id);
-  if (list.length > 1) {
+  const one = (id: RoomId) => {
+    const r = room(id);
+    const x = o[id];
     if (lang === "he") {
-      const w = { occupied: "יש מישהו", empty: "ריק", unknown: "לא ידוע" };
-      return list.map((id) => `${room(id).he}: ${w[o[id].state]}`).join(". ") + ". מצב לא ידוע אף פעם לא נספר כריק.";
+      if (x.state === "occupied") return `יש מישהו ב${r.heDef}, מאז ${x.since}.`;
+      if (x.state === "empty") return `אין אף אחד ב${r.heDef}, מאז ${x.since}.`;
+      return `אין ב${r.heDef} חיישן נוכחות, אז אני לא יודע.`;
     }
-    return list.map((id) => `${roomName(id)}: ${o[id].state}`).join(". ") + ". Unknown is never counted as empty.";
-  }
-  const id = list[0];
-  const r = room(id);
-  const x = o[id];
-  const why = REASON[x.reason][lang] + (x.state === "unknown" ? "" : lang === "he" ? ` מאז ${clock(x.since, false)}.` : ` Since ${clock(x.since, false)}.`);
-  if (lang === "he") {
-    if (x.state === "occupied") return `כן, יש מישהו ב${r.heDef}. ${why}`;
-    if (x.state === "empty") return `אין אף אחד ב${r.heDef}. ${why}`;
-    return `אין לי דרך לדעת, ולכן ${r.heDef} לא נחשב ריק. ${why}`;
-  }
-  if (x.state === "occupied") return `Yes, someone is in the ${r.en}. ${why}`;
-  if (x.state === "empty") return `The ${r.en} is empty. ${why}`;
-  return `I can't tell, so I won't call the ${r.en} empty. ${why}`;
+    if (x.state === "occupied") return `Someone is in the ${r.en}, since ${x.since}.`;
+    if (x.state === "empty") return `The ${r.en} is empty, since ${x.since}.`;
+    return `The ${r.en} has no presence sensor, so I can't tell.`;
+  };
+  return list.map(one).join(" ");
 }
 
 export function tempReply(rooms: RoomId[], d: HomeDevices, lang: Lang): string {
@@ -571,82 +352,10 @@ export function tempReply(rooms: RoomId[], d: HomeDevices, lang: Lang): string {
 }
 
 export const MISS = {
-  en: "I didn't catch a room or a device there. This demo only knows a fixed set of phrasings (the real Ziggy hands the sentence to a tool-calling model). Try one of the suggestions.",
-  he: "לא זיהיתי חדר או מכשיר. ההדגמה מכירה רק משפטים מסוימים (זיגי האמיתי מעביר את המשפט למודל שפה עם כלים). נסו אחת ההצעות.",
+  en: "I didn't catch a room or a device there. This demo only knows a fixed set of phrasings; the real Ziggy hands the sentence to a model. Try a suggestion.",
+  he: "לא זיהיתי חדר או מכשיר. ההדגמה מכירה רק משפטים מסוימים; זיגי האמיתי מעביר את המשפט למודל. נסו אחת ההצעות.",
 };
-export const CLARIFY = {
-  en: "Happy to build that. Tell me when it should run, for example \"turn off the bathroom light when it's empty\" or \"pre-cool the bedroom before bed\".",
-  he: "אשמח לבנות. מתי זה צריך לפעול? למשל \"תכבה את האור במקלחת כשהיא ריקה\" או \"קירור מראש לחדר השינה לפני השינה\".",
+export const AUTOMATION = {
+  en: "That one is an automation. In Ziggy it comes back as a preview you can edit, and nothing is written until you accept it.",
+  he: "זו אוטומציה. בזיגי היא חוזרת כתצוגה מקדימה שאפשר לערוך, ושום דבר לא נכתב עד שמאשרים.",
 };
-
-/* -------------------------------------------------------------- bundles */
-
-export function precoolBundle(lang: Lang): Bundle {
-  const he = lang === "he";
-  return {
-    kind: "precool",
-    room: "bedroom",
-    lang,
-    name: he ? "קירור מראש לחדר השינה" : "Pre-cool the bedroom",
-    rationale: he
-      ? "חדר השינה מגיע ל-25° ברוב הערבים. הפעלת המזגן ב-22:00 תקרר אותו עד השינה, והוא יכבה אם החלון נפתח."
-      : "The bedroom reaches 25° most evenings. Starting the AC at 22:00 means it is cool by bedtime, and it switches off if the window opens.",
-    items: [
-      { id: "cool", label: he ? "קירור חדר השינה ב-22:00" : "Cool the bedroom at 22:00", detail: he ? "כל יום ב-22:00, קירור ל-23°" : "Every day at 22:00, cool to 23°", included: true },
-      {
-        id: "window",
-        label: he ? "המזגן כבה כשהחלון נפתח" : "AC off when the window opens",
-        detail: he ? "כשהחלון נשאר פתוח דקה" : "When the window stays open for 1 min",
-        included: true,
-      },
-    ],
-    voice: he ? "\"תכין את חדר השינה\"" : "\"get the bedroom ready\"",
-  };
-}
-
-export function smartBundle(id: RoomId, lang: Lang): Bundle {
-  const r = room(id);
-  const he = lang === "he";
-  const sensor = r.sensors.door ? (he ? "חיישן דלת וחיישן תנועה" : "a door sensor and a motion sensor") : r.sensors.mmwave ? (he ? "חיישן נוכחות mmWave" : "an mmWave presence sensor") : he ? "חיישן תנועה" : "a motion sensor";
-  const items: BundleItem[] = [
-    {
-      id: "lights",
-      label: he ? `כיבוי אורות כשאין אף אחד ב${r.heDef}` : `Lights off when the ${r.en} is empty`,
-      detail: he ? "מצב לא ידוע אף פעם לא נחשב ריק" : "Unknown never counts as empty",
-      included: true,
-      timeout: 1,
-    },
-  ];
-  if (r.ac) items.push({ id: "ac", label: he ? "גם המזגן כבה" : "AC off too", detail: he ? "באותו רגע" : "At the same moment", included: true });
-  return {
-    kind: "smart",
-    room: id,
-    lang,
-    name: he ? `חדר חכם: ${r.he}` : `Smart room: ${r.en}`,
-    rationale: hasSources(r)
-      ? he
-        ? `ב${r.heDef} יש ${sensor}, אז זיגי יודע מתי החדר מתרוקן. האורות כבים אחרי זמן ההמתנה. חיישן שלא זמין אף פעם לא נחשב חדר ריק.`
-        : `The ${r.en} has ${sensor}, so Ziggy knows when it empties. Lights go off after the timeout, and a sensor that drops out never counts as an empty room.`
-      : he
-        ? `ב${r.heDef} אין חיישן נוכחות.`
-        : `The ${r.en} has no occupancy sensor.`,
-    items,
-    lint: hasSources(r)
-      ? undefined
-      : he
-        ? `המצב ב${r.heDef} תמיד לא ידוע, אז האוטומציה הזאת לעולם לא תפעל. צריך קודם חיישן נוכחות.`
-        : `The ${r.en}'s occupancy is always unknown, so this would never fire. It needs a presence sensor first.`,
-  };
-}
-
-export interface Automation {
-  id: string;
-  kind: Bundle["kind"];
-  room: RoomId;
-  name: string;
-  timeout: number;
-  acToo: boolean;
-  /** Sim time it was accepted. A trigger needs a transition after this. */
-  created: number;
-  firedSince: number | null;
-}

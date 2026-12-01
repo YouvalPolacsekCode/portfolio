@@ -3,12 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ACCOUNTS, HORIZON_DAYS, fmtDate, ils, type Decision } from "./engine";
+import { AMBER, RED } from "./tokens";
 
 const H = 244;
 const PAD = { t: 26, r: 14, b: 40, l: 14 };
 const TICKS = [0, 11, 33, 45];
 const ease = [0.2, 0, 0, 1] as const;
-const halo = { paintOrder: "stroke", stroke: "var(--paper)", strokeWidth: 4, strokeLinejoin: "round" } as const;
+const halo = {
+  paintOrder: "stroke",
+  stroke: "var(--paper)",
+  strokeWidth: 4,
+  strokeLinejoin: "round",
+} as const;
 
 /** Step path with a fixed command count, so motion can interpolate between states. */
 function stepPath(vals: number[], x: (i: number) => number, y: (v: number) => number) {
@@ -44,7 +50,7 @@ export function CashLine({ d }: { d: Decision }) {
   const gap = y(acc.floor) - y(d.hr.minBalance);
   const lowAbove = gap > 0 && gap < 30;
   const unverified = ACCOUNTS[acc.id].events.filter((e) => e.unverified);
-  const t = { duration: 0.45, ease };
+  const t = { duration: 0.4, ease };
 
   const summary = `${acc.name}, next 45 days. Lowest point ${ils(d.hr.minBalance)} on ${fmtDate(d.hr.minDate)}, ${
     breached ? `${ils(-d.hr.headroom)} below` : `${ils(d.hr.headroom)} above`
@@ -61,7 +67,7 @@ export function CashLine({ d }: { d: Decision }) {
             initial={false}
             animate={{ y1: y(acc.floor), y2: y(acc.floor) }}
             transition={t}
-            stroke={breached ? "var(--accent)" : "var(--ink-2)"}
+            stroke={breached ? RED : "var(--ink-2)"}
             strokeWidth={1}
             strokeDasharray="4 4"
           />
@@ -72,7 +78,7 @@ export function CashLine({ d }: { d: Decision }) {
             transition={t}
             textAnchor="middle"
             style={halo}
-            className="fill-ink-2 font-mono text-[10px]"
+            className="fill-ink-2 font-mono text-[12px]"
           >
             Safety buffer {ils(acc.floor)}
           </motion.text>
@@ -92,8 +98,8 @@ export function CashLine({ d }: { d: Decision }) {
             animate={{ d: stepPath(after, x, y) }}
             transition={t}
             fill="none"
-            stroke="var(--accent)"
-            strokeWidth={2}
+            stroke="var(--ink)"
+            strokeWidth={1.75}
             strokeLinejoin="miter"
           />
 
@@ -114,8 +120,14 @@ export function CashLine({ d }: { d: Decision }) {
             if (i < 0) return null;
             return (
               <motion.g key={`${h.date}-${k}`} initial={false} animate={{ x: x(i), y: y(after[i]) }} transition={t}>
-                <rect x={-4.5} y={-4.5} width={9} height={9} fill="var(--accent)" />
-                <text y={-10} style={halo} textAnchor={i > HORIZON_DAYS - 6 ? "end" : "middle"} className="fill-ink font-mono text-[10px]">
+                <rect x={-4.5} y={-4.5} width={9} height={9} fill={AMBER} />
+                <text
+                  y={-10}
+                  style={halo}
+                  fill={AMBER}
+                  textAnchor={i > HORIZON_DAYS - 6 ? "end" : "middle"}
+                  className="font-mono text-[12px]"
+                >
                   {ils(h.amount)}
                 </text>
               </motion.g>
@@ -130,7 +142,7 @@ export function CashLine({ d }: { d: Decision }) {
                 y={lowAbove ? -9 : 16}
                 style={halo}
                 textAnchor={minI > HORIZON_DAYS - 8 ? "end" : minI < 6 ? "start" : "middle"}
-                className="fill-ink font-mono text-[10px]"
+                className="fill-ink font-mono text-[12px]"
               >
                 low {ils(d.hr.minBalance)}
               </text>
@@ -145,7 +157,7 @@ export function CashLine({ d }: { d: Decision }) {
               x={x(i)}
               y={H - 8}
               textAnchor={i === 0 ? "start" : i === HORIZON_DAYS ? "end" : "middle"}
-              className="fill-ink-3 font-mono text-[10px]"
+              className="fill-ink-3 font-mono text-[12px]"
             >
               {fmtDate(d.base[i].date)}
             </text>
@@ -154,13 +166,13 @@ export function CashLine({ d }: { d: Decision }) {
       </div>
       <figcaption className="t-spec mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-ink-3">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-[2px] w-5 bg-accent" /> With the purchase
+          <span aria-hidden className="h-[2px] w-5 bg-ink" /> With the purchase
         </span>
         <span className="inline-flex items-center gap-2">
           <span aria-hidden className="w-5 border-t border-dashed border-ink-3" /> Without
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="size-2 bg-accent" /> Cash leaves the bank
+          <span aria-hidden className="size-2" style={{ background: AMBER }} /> Cash leaves the bank
         </span>
         {unverified.length > 0 && (
           <span className="inline-flex items-center gap-2">

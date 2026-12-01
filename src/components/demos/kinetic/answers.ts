@@ -1,7 +1,9 @@
 // Three questions, one per surface. Fictional answers in Kinetic's own
 // mark syntax: the *starred* phrase is the one the hand circles.
 
-export type Sig = "flap" | "ransom" | "comic" | "type";
+import type { SigKey } from "./signatures";
+
+export type Sig = SigKey;
 
 export interface Answer {
   id: string;
@@ -42,11 +44,18 @@ export const ANSWERS: Answer[] = [
   },
 ];
 
+/** the order "Direct it again" walks through */
 export const SIGS: { key: Sig; name: string }[] = [
   { key: "comic", name: "Comic panel" },
   { key: "flap", name: "Split-flap" },
   { key: "ransom", name: "Magazine letters" },
-  { key: "type", name: "Typewriter" },
+  { key: "typewriter", name: "Typewriter" },
+  { key: "odometer", name: "Odometer" },
+  { key: "arc", name: "Arc" },
+  { key: "shatter", name: "Shatter" },
+  { key: "ticker", name: "Ticker" },
+  { key: "swing", name: "Swing" },
+  { key: "echo", name: "Echo" },
 ];
 
 /** small seeded random, so server and client draw the same scatter */

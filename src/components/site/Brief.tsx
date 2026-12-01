@@ -64,7 +64,7 @@ export function Brief() {
           className={field}
         />
         {error ? (
-          <p id="b-what-err" className="mt-2 text-sm text-signal-ink">
+          <p id="b-what-err" className="mt-2 text-sm text-error">
             {error}
           </p>
         ) : (
@@ -79,13 +79,13 @@ export function Brief() {
           <label htmlFor="b-when" className="font-[560]">
             Timing
           </label>
-          <input id="b-when" value={when} onChange={(e) => setWhen(e.target.value)} className={field} autoComplete="off" placeholder="For example, a prototype by March" />
+          <input id="b-when" value={when} onChange={(e) => setWhen(e.target.value)} className={field} autoComplete="off" placeholder="By March" />
         </div>
         <div>
           <label htmlFor="b-name" className="font-[560]">
             Your name
           </label>
-          <input id="b-name" value={name} onChange={(e) => setName(e.target.value)} className={field} autoComplete="name" placeholder="So I know who I am writing to" />
+          <input id="b-name" value={name} onChange={(e) => setName(e.target.value)} className={field} autoComplete="name" placeholder="Your name" />
         </div>
       </div>
 

@@ -71,7 +71,7 @@ export function Phone({
 }) {
   return (
     <figure className={`relative mx-auto w-full max-w-[320px] ${className}`}>
-      <div className="rounded-none border border-rule-strong bg-ink p-[6px]">
+      <div className="rounded-none border border-rule-strong bg-[#111] p-[6px]">
         <div className="relative aspect-[390/844] overflow-hidden bg-plate">
           {video ? (
             <Loop src={video} poster={poster} label={alt} className="absolute inset-0 h-full w-full object-cover object-top" />

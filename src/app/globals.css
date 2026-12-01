@@ -24,10 +24,13 @@
   --ink-2: #57554f;
   --ink-3: #605d56;
 
-  /* Signal orange: fills and large marks only. --signal-ink for text. */
-  --signal: #ff4d00;
-  --signal-ink: #b83300;
-  --on-signal: #121212;
+  /* The house is achromatic: its "signal" is ink. Colour belongs to the
+     products (see PRODUCT WORLDS below). --signal follows --accent, so inside a
+     product it becomes the product colour. */
+  --signal: var(--accent);
+  --signal-ink: var(--accent-ink);
+  --on-signal: var(--paper);
+  --error: #b3261e;
 
   --live: #0e8a4a;
 
@@ -45,8 +48,8 @@
   --keel: #008c80;
   --reelix: #e0306f;
 
-  --accent: var(--signal);
-  --accent-ink: var(--signal-ink);
+  --accent: #121212;
+  --accent-ink: #121212;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,9 +63,9 @@
     --ink-2: #a9a69e;
     --ink-3: #9a978e;
 
-    --signal: #ff5a14;
-    --signal-ink: #ff7a3d;
-    --on-signal: #0f0f0e;
+    --accent: #ecebe6;
+    --accent-ink: #ecebe6;
+    --error: #ff8a80;
 
     --live: #3ddc84;
 
@@ -93,6 +96,7 @@
   --color-signal-ink: var(--signal-ink);
   --color-on-signal: var(--on-signal);
   --color-live: var(--live);
+  --color-error: var(--error);
   --color-night: var(--night);
   --color-night-ink: var(--night-ink);
   --color-accent: var(--accent);
@@ -102,14 +106,17 @@
   --font-sans: var(--font-switzer), var(--font-hebrew), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
   --font-he: var(--font-hebrew), var(--font-switzer), sans-serif;
+  --font-guest: var(--guest-face), var(--font-switzer), sans-serif;
 
   --ease-out-quart: cubic-bezier(0.2, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 /* Hebrew reads smaller at the same size and must never be negatively tracked. */
-:lang(he) {
+:lang(he):not(.font-guest):not(.font-guest *) {
   font-family: var(--font-he);
+}
+:lang(he) {
   letter-spacing: 0 !important;
   font-size-adjust: 0.52;
 }
@@ -173,7 +180,7 @@ body {
   }
   .t-label {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1.3;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -258,9 +265,8 @@ body {
     color: var(--paper);
   }
   .btn-primary:hover {
-    background: var(--signal);
-    border-color: var(--signal);
-    color: var(--on-signal);
+    background: var(--paper);
+    color: var(--ink);
   }
   .btn-ghost {
     background: transparent;
@@ -287,5 +293,225 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   PRODUCT WORLDS (Works Register)
+   [data-product] re-points the house tokens, so every utility inside a case
+   page speaks the product colours. Fields are fixed per product, independent
+   of the OS theme: a product is its own world. Generated from
+   research/ART-DIRECTION.md, contrast checked (AA) on paper and plate.
+   ========================================================================= */
+/* Custom properties resolve where declared, so the signal must be re-pointed
+   inside each world, or badges, selection and focus keep the house ink. */
+[data-product] {
+  --signal: var(--accent);
+  --signal-ink: var(--accent-ink);
+  --on-signal: var(--paper);
+}
+[data-product="ziggy"] {
+  color-scheme: light;
+  --paper: #F5F2ED;
+  --plate: #ECE7DF;
+  --raised: #ECE7DF;
+  --rule: #DCD5CA;
+  --rule-strong: #C4BBAD;
+  --ink: #111111;
+  --ink-2: #4F4A44;
+  --ink-3: #6A645C;
+  --accent: #FF552A;
+  --accent-ink: #B53510;
+  --night: #141413;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="define"] {
+  color-scheme: light;
+  --paper: #EFE6DA;
+  --plate: #E5D9C8;
+  --raised: #E5D9C8;
+  --rule: #D7C8B4;
+  --rule-strong: #BFAE97;
+  --ink: #2A231C;
+  --ink-2: #5A4D40;
+  --ink-3: #67594A;
+  --accent: #A8784A;
+  --accent-ink: #7A5229;
+  --night: #141413;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="jeff"] {
+  color-scheme: dark;
+  --paper: #0A0A0C;
+  --plate: #141417;
+  --raised: #141417;
+  --rule: #26262A;
+  --rule-strong: #3A3A40;
+  --ink: #F0EDE8;
+  --ink-2: #B9B4AB;
+  --ink-3: #9A958C;
+  --accent: #D9B877;
+  --accent-ink: #D9B877;
+  --night: #141417;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="eon"] {
+  color-scheme: light;
+  --paper: #F7F7F5;
+  --plate: #EDEDEA;
+  --raised: #EDEDEA;
+  --rule: #DCDCD8;
+  --rule-strong: #C2C2BD;
+  --ink: #2A2A28;
+  --ink-2: #555552;
+  --ink-3: #686864;
+  --accent: #3A3A38;
+  --accent-ink: #3A3A38;
+  --night: #141413;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="kinetic"] {
+  color-scheme: light;
+  --paper: #F1EDE4;
+  --plate: #E6E0D3;
+  --raised: #E6E0D3;
+  --rule: #D6CFC0;
+  --rule-strong: #BDB4A2;
+  --ink: #141414;
+  --ink-2: #4A463F;
+  --ink-3: #615C53;
+  --accent: #F5D90A;
+  --accent-ink: #141414;
+  --night: #141413;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="reelix"] {
+  color-scheme: dark;
+  --paper: #121214;
+  --plate: #1B1B1F;
+  --raised: #1B1B1F;
+  --rule: #2A2A30;
+  --rule-strong: #3E3E46;
+  --ink: #F2F2F2;
+  --ink-2: #B4B4BA;
+  --ink-3: #95959C;
+  --accent: #FF2E74;
+  --accent-ink: #FF5C93;
+  --night: #1B1B1F;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="sitesmith"] {
+  color-scheme: dark;
+  --paper: #0D4D3A;
+  --plate: #0A4031;
+  --raised: #0A4031;
+  --rule: #24624F;
+  --rule-strong: #357A64;
+  --ink: #F3EAD7;
+  --ink-2: #CFE0D2;
+  --ink-3: #B3CDBB;
+  --accent: #E5484D;
+  --accent-ink: #FFB4A8;
+  --night: #0A4031;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="revach"] {
+  color-scheme: dark;
+  --paper: #0E1A33;
+  --plate: #13213F;
+  --raised: #13213F;
+  --rule: #22304F;
+  --rule-strong: #33456A;
+  --ink: #EAF0FA;
+  --ink-2: #B5C0D6;
+  --ink-3: #93A0BA;
+  --accent: #74E1BC;
+  --accent-ink: #74E1BC;
+  --night: #13213F;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="keel"] {
+  color-scheme: dark;
+  --paper: #0B1614;
+  --plate: #11201D;
+  --raised: #11201D;
+  --rule: #1E302C;
+  --rule-strong: #2E4741;
+  --ink: #E6E4DC;
+  --ink-2: #AEB5AE;
+  --ink-3: #8E978F;
+  --accent: #2CD3C3;
+  --accent-ink: #2CD3C3;
+  --night: #11201D;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-product="macterm"] {
+  color-scheme: light;
+  --paper: #FDF6E3;
+  --plate: #F2EAD2;
+  --raised: #F2EAD2;
+  --rule: #E2D9BE;
+  --rule-strong: #CBC0A0;
+  --ink: #073642;
+  --ink-2: #3F5A61;
+  --ink-3: #56676B;
+  --accent: #859900;
+  --accent-ink: #5E6C00;
+  --night: #141413;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ============================================================================
+   VIEW TRANSITIONS
+   Only the object you clicked moves: the plate morphs into the case hero and
+   the name flies to its place. Everything else crossfades quickly.
+   ========================================================================= */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: vt-via-blur;
+}
+@keyframes vt-via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+/* The plate is a still of the case hero, so old and new are the same
+   picture at two sizes: scale them as covers, never as stretched strips. */
+::view-transition-group(.plate) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(.plate),
+::view-transition-new(.plate) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+::view-transition-old(.plate) {
+  animation-duration: 160ms;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

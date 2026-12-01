@@ -1,9 +1,11 @@
-# Youval Polacsek: product studio site
+# Youval Polacsek: Works
 
-The portfolio, rebuilt as a product catalogue ("Field Catalogue"): seven
-self-initiated products, each with a case study and a live demo that runs on
-fictional data in the browser. Next.js 16 App Router, Tailwind v4, Motion,
-static export to GitHub Pages at `/portfolio`.
+An independent technology studio site, organised as a **Works Register**: ten
+self-initiated products, each in its own visual world inside one quiet house
+frame, plus The Bench (lab), Method and About. Next.js 16.4 App Router, React
+19.3 (`<ViewTransition>`), Tailwind v4, Motion, static export to GitHub Pages
+at `/portfolio`. Art direction: `research/ART-DIRECTION.md` (git-ignored
+research folder; the summary below is the contract).
 
 ## Run
 
@@ -24,23 +26,25 @@ node scripts/shoot.mjs <dir> / /work/jeff/   # full-page QA screenshots (BASE, S
 ## Structure
 
 ```
-src/app/page.tsx              home: hero, the Rack (catalogue index), demos, capabilities, Ziggy, method
-src/app/work/<slug>/page.tsx  one bespoke case study per product
-src/app/studio, contact       about the studio; project brief (composes an email, nothing stored)
-src/components/case/Case.tsx  CaseRoot, CaseHeader, Chapter, DemoStage, Proof (shared case-study parts)
-src/components/demos/<slug>/  each product's interactive demo (client components)
-src/components/media/         Shot (responsive still), Screen (desktop frame), Phone (phone frame), Loop (video)
-src/components/site/Bits.tsx  Wrap, Band, Status, SpecGrid, Figures, Caption, DemoBadge
-src/lib/work.ts               the catalogue: every product's copy, figures, accent, cover
-src/lib/media.json            generated: intrinsic sizes for every media key
+src/app/page.tsx              home: the 30-second layer, the Register, Method, the Bench strip
+src/app/work/<slug>/          one bespoke case study per product (H-1 ziggy, H-2 define, A-1 jeff,
+                              A-2 eon, M-1 kinetic, M-2 reelix, M-3 sitesmith, F-1 revach, F-2 keel, T-1 macterm)
+src/app/lab, method, studio   The Bench, how I build with AI, About
+src/components/case/kit.tsx   World (product world wrapper), Lockup, Claim, PlateMorph, Skim, Note,
+                              Decision, Evidence, Stage; interactive.tsx: keyboard nav, spec drawer
+src/components/brand/Marks.tsx  Hallmark, Code (class codes), Glyph (3x3 product marks)
+src/components/home/Register.tsx  the works index with in-place plates
+src/components/demos/<slug>/  each product's interactive demo
+src/lib/work.ts               the register: codes, claims, skim layer, evidence with sources
+src/lib/fonts.ts              one guest display face per product
+src/lib/lab.ts                lab entries with git provenance
+src/app/globals.css           house tokens + [data-product] worlds + view transitions
 ```
-
-Media keys are paths under `public/media` without the width suffix, for
-example `<Shot k="jeff/web-desktop-today" />`. Videos: `<Loop src="jeff/kinetic-desktop-replay" />`
-(expects `.webm`, `.mp4` and a generated `-poster.webp`).
 
 ## Rules the site holds itself to
 
+- **No vanity metrics.** No lines of code or commit counts; evidence is a
+  statement with its source file.
 - **Honesty first.** Every product is self-initiated; nothing is presented as
   client work. Every figure comes from the product's repository (see the
   research briefs). Synthetic data carries a visible `DemoBadge`. AI-generated
@@ -48,12 +52,9 @@ example `<Shot k="jeff/web-desktop-today" />`. Videos: `<Loop src="jeff/kinetic-
   pre-paired: never imply a custom enclosure or PCB.
 - **No em dashes or en dashes** in visible text. Use a comma, colon, period or
   parentheses. Ranges use a hyphen.
-- **One accent per page.** Shared pages use `--signal`. A case study sets
-  `--accent` once in `CaseRoot`; use `bg-accent`, `text-accent-ink`,
-  `bg-accent-wash` inside it and no other colours.
-- **Night plates** (`bg-night text-night-ink`) stay dark in both themes. Use
-  them for at most one deliberate dark plate per page, never `bg-ink`
-  (which inverts in dark mode).
+- **The house is achromatic; colour means a product.** `[data-product]`
+  re-points every token (paper, plate, ink, rule, accent) to that product's
+  world, so utilities just work inside `World`. Text pairs are AA-checked.
 - **Radius 0, no shadows.** Structure comes from 1px `border-rule` lines.
 - **Type:** `t-display-xl`, `t-display`, `t-h2`, `t-h3`, `t-lead`, `t-label`
   (mono caps, use sparingly: at most one small label per three sections),

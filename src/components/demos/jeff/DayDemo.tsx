@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowCounterClockwise,
   ArrowRight,
@@ -28,8 +28,9 @@ const ICON = {
   money: Receipt,
 } as const;
 
-const list = { show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } };
-const item = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.3 } } };
+// Butler motion: nothing slides. Lines fade in at reading pace, and only when asked.
+const list = { show: { transition: { staggerChildren: 0.18, delayChildren: 0.1 } } };
+const item = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.4, ease: [0.2, 0.8, 0.2, 1] as const } } };
 
 export function DayDemo() {
   const [at, setAt] = useState(0);
@@ -52,6 +53,8 @@ export function DayDemo() {
     else if (k === "End") go(DAY.length - 1, true);
     else return;
     e.preventDefault();
+    // keep the case page's arrow-key navigation from also firing
+    e.stopPropagation();
   };
 
   const approve = () => setApproved((s) => new Set(s).add(m.id));
@@ -66,7 +69,7 @@ export function DayDemo() {
   return (
     <div className="border border-rule bg-paper">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-3 md:px-6">
-        <p className="font-[560]">Tuesday, 1 December</p>
+        <p className="font-guest text-[1.2rem]">Tuesday, 1 December</p>
         <DemoBadge>Demo day, fictional people</DemoBadge>
       </div>
 
@@ -92,8 +95,8 @@ export function DayDemo() {
             >
               <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${sel ? "bg-accent" : "bg-transparent"}`} />
               <span className="flex items-center gap-1.5">
-                <Icon size={18} weight={sel ? "fill" : "regular"} aria-hidden className={sel ? "text-accent-ink" : ""} />
-                {approved.has(d.id) && <Check size={12} weight="bold" aria-label="approved" className="text-accent-ink" />}
+                <Icon size={18} weight={sel ? "fill" : "regular"} aria-hidden className={sel ? "text-accent" : ""} />
+                {approved.has(d.id) && <Check size={12} weight="bold" aria-label="approved" className="text-accent" />}
               </span>
               <span className="num text-[0.8rem] md:text-[0.95rem]">{d.time}</span>
               <span className="hidden text-[0.85rem] md:block">{d.label}</span>
@@ -102,19 +105,19 @@ export function DayDemo() {
         })}
       </div>
 
-      <div id="jd-panel" role="tabpanel" aria-labelledby={`jd-tab-${m.id}`} className="grid gap-8 p-5 md:min-h-[33rem] md:grid-cols-12 md:p-10">
+      <div id="jd-panel" role="tabpanel" aria-labelledby={`jd-tab-${m.id}`} className="grid gap-8 p-5 md:min-h-[27rem] md:grid-cols-12 md:p-10">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={m.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             className="grid gap-8 md:col-span-12 md:grid-cols-12"
           >
             <div className="md:col-span-4">
-              <p className="num text-[clamp(2.6rem,5vw,4rem)] leading-none font-[520] tracking-[-0.04em]">{m.time}</p>
-              <h3 className="t-h2 mt-5 max-w-[14ch]">{m.title}</h3>
+              <p className="font-guest num text-[clamp(3rem,6vw,5rem)] leading-none font-[300] tracking-[-0.03em] text-accent">{m.time}</p>
+              <h3 className="font-guest mt-5 max-w-[14ch] text-[clamp(1.7rem,2.6vw,2.4rem)] leading-[1.1] font-[400]">{m.title}</h3>
             </div>
             <div className="md:col-span-8">
               <div className="border border-rule-strong">
@@ -124,32 +127,28 @@ export function DayDemo() {
                     return <Icon size={15} aria-hidden />;
                   })()}
                   {m.label}
-                  {m.approve && !done && <span className="ms-auto t-spec text-accent-ink">Waiting for you</span>}
+                  {m.approve && !done && <span className="ms-auto t-spec text-accent">Waiting for you</span>}
                 </div>
                 <motion.div variants={list} initial="hidden" animate="show" className="p-4 md:p-6">
                   <MomentBody b={m.body} />
                 </motion.div>
                 {m.approve && (
                   <div className="border-t border-rule px-4 py-3 md:px-6">
-                    <AnimatePresence mode="wait" initial={false}>
-                      {done ? (
-                        <motion.p
-                          key="done"
-                          initial={{ opacity: 0, scale: 0.96 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          className="flex min-h-11 items-center gap-2 font-[560] text-accent-ink"
-                        >
-                          <CheckCircle size={22} weight="fill" aria-hidden />
-                          {m.approve.done}
-                        </motion.p>
-                      ) : (
-                        <motion.div key="ask" exit={{ opacity: 0 }}>
-                          <button type="button" onClick={approve} className="btn btn-primary min-h-11">
-                            Approve: {m.approve.verb}
-                          </button>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {done ? (
+                      <p className="flex min-h-11 items-center gap-2 font-[560] text-accent">
+                        <CheckCircle size={22} weight="fill" aria-hidden />
+                        {m.approve.done}
+                        <span className="t-label ms-2 text-ink-3">Demo: nothing was sent</span>
+                      </p>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={approve}
+                        className="btn min-h-11 border-accent bg-accent text-paper duration-[120ms] hover:bg-paper hover:text-accent active:scale-[0.97]"
+                      >
+                        Approve: {m.approve.verb}
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
@@ -208,11 +207,25 @@ function Ask({ children }: { children: ReactNode }) {
   );
 }
 
-function Draft({ children }: { children: ReactNode }) {
+function Draft({ children }: { children: string }) {
+  const reduce = useReducedMotion();
+  const words = children.split(/(?<=\s)/);
   return (
     <motion.div variants={item} className="mt-4 border-s-[3px] border-accent bg-accent-wash px-4 py-3">
-      <p className="t-spec text-accent-ink">Drafted by Jeff</p>
-      <p className="mt-1 text-[1.05rem]">{children}</p>
+      <p className="t-label text-accent">Drafted by Jeff</p>
+      <p className="font-guest mt-1.5 text-[1.2rem] leading-snug">
+        {words.map((w, i) => (
+          <motion.span
+            key={i}
+            style={{ whiteSpace: "pre-wrap" }}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2, delay: 0.35 + i * 0.08 }}
+          >
+            {w}
+          </motion.span>
+        ))}
+      </p>
     </motion.div>
   );
 }
@@ -260,7 +273,7 @@ function MomentBody({ b }: { b: Body }) {
               >
                 <Thumb i={i} />
                 <span className="min-w-0 flex-1 text-[0.95rem]">{s.text}</span>
-                {s.pause && <Pause size={16} weight="fill" aria-label="paused" className="shrink-0 text-accent-ink" />}
+                {s.pause && <Pause size={16} weight="fill" aria-label="paused" className="shrink-0 text-accent" />}
               </motion.li>
             ))}
           </ol>
@@ -273,13 +286,13 @@ function MomentBody({ b }: { b: Body }) {
           <ol className="grid gap-1.5">
             {b.steps.map((s) => (
               <motion.li key={s} variants={item} className="t-spec flex items-center gap-2 text-ink-2">
-                <Check size={13} weight="bold" aria-hidden className="shrink-0 text-accent-ink" />
+                <Check size={13} weight="bold" aria-hidden className="shrink-0 text-accent" />
                 {s}
               </motion.li>
             ))}
           </ol>
           <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border border-rule-strong px-4 py-3">
-            <GitPullRequest size={20} aria-hidden className="text-accent-ink" />
+            <GitPullRequest size={20} aria-hidden className="text-accent" />
             <span className="font-[560]">
               #{b.pr.n} {b.pr.title}
             </span>

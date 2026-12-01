@@ -4,5 +4,5 @@ import { Moved } from "@/components/site/Moved";
 export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <Moved to="/studio/" label="the studio" />;
+  return <Moved to="/about/" label="About" />;
 }

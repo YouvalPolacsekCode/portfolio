@@ -1,211 +1,255 @@
 import type { Metadata } from "next";
-import { CaseRoot, CaseHeader, Chapter, DemoStage, Proof } from "@/components/case/Case";
-import { Screen, Phone, Shot } from "@/components/media/Media";
+import { World, Lockup, Claim, Claim2, Skim, Evidence, PlateMorph, Note, Decision, Stage } from "@/components/case/kit";
+import { Screen, Phone } from "@/components/media/Media";
 import { Wrap, Caption } from "@/components/site/Bits";
-import { Reveal } from "@/components/site/Reveal";
+import { Street } from "@/components/demos/sitesmith/Street";
 import { SiteViewer } from "@/components/demos/sitesmith/SiteViewer";
 import { Gates } from "@/components/demos/sitesmith/Gates";
 import { CAPTION } from "@/components/demos/sitesmith/designs";
+import { CLAIMS } from "@/components/demos/sitesmith/factual";
 import { bySlug } from "@/lib/work";
 
 const p = bySlug("sitesmith");
 export const metadata: Metadata = { title: p.name, description: p.line, alternates: { canonical: "./" } };
 
-const PIPELINE: { step: string; person?: boolean }[] = [
-  { step: "Find" },
-  { step: "Score" },
-  { step: "Brief" },
-  { step: "Call", person: true },
-  { step: "Build" },
-  { step: "Gates" },
-  { step: "Send", person: true },
+const LAYERS: { k: string; d: string; person?: boolean }[] = [
+  { k: "Copy deck", d: "The words are written and checked before any HTML exists." },
+  { k: "Code rules", d: "Banned phrases, number rules and a Hebrew spell check. No spell checker means fail." },
+  { k: "Editor", d: "A model edits as little as it can. Code locks numbers and functional text." },
+  { k: "Two checkers", d: "Two models read every line. The stricter one wins." },
+  { k: "A person", d: "Reads the exact live version and signs off before it can be sent.", person: true },
+  { k: "Corpus", d: "Every bad line that ever went live is now a test that must fail." },
 ];
 
-const RULES: { rule: string; how: string }[] = [
-  { rule: "No invented facts", how: "A number, price or promise reaches a page only if a verified claim backs it." },
-  { rule: "Hebrew is edited, not rewritten", how: "An editor model changes as little as it can. Two checkers follow; the stricter wins." },
-  { rule: "Compiling is not QA", how: "Every page is rendered at five widths with axe and Lighthouse, and a person looks." },
-  { rule: "Images never pose as the work", how: "Generated imagery is labelled as illustration on the page." },
+const SCORES: { label: string; v: number; dashed?: boolean }[] = [
+  { label: "Round 1", v: 4 },
+  { label: "Round 2", v: 6 },
+  { label: "Round 3", v: 7.5 },
+  { label: "Unattended", v: 4, dashed: true },
 ];
 
 export default function Page() {
   return (
-    <CaseRoot p={p}>
-      <CaseHeader
-        p={p}
-        media={
-          <figure>
-            <div className="relative pe-[16%] pb-[6%]">
-              <Screen
-                k="sitesmith/sign-tyres/desktop-fold"
-                alt="SiteSmith sample design for a fictional tyre shop: an enamel street sign on a street at night"
-                priority
-                sizes="(min-width:1024px) 50vw, 90vw"
-              />
-              <div className="absolute end-0 bottom-0 w-[27%]">
-                <div className="border border-rule-strong bg-night p-[4px]">
-                  <div className="relative aspect-[390/844] overflow-hidden">
-                    <Shot k="sitesmith/sign-tyres/mobile-fold" alt="The same design on a phone" sizes="180px" priority className="absolute inset-0 h-full object-top" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <Caption>{CAPTION}</Caption>
-          </figure>
-        }
-      />
-
-      <Chapter
-        title="A site worth showing has to exist before the sale."
-        aside={
-          <figure className="max-w-[320px] lg:ms-auto">
-            <Phone k="sitesmith/widgets-pilates/mobile-fold" alt="A SiteSmith sample design on a phone: a pilates studio as a home screen of widgets" sizes="(min-width:1024px) 22vw, 70vw" />
-            <Caption>A demo the owner sees before paying anything. Fictional business.</Caption>
-          </figure>
-        }
-      >
-        <p>
-          Israeli trades run on a phone number and an Instagram page. A template won&apos;t sell to them, and a hand-made
-          site costs too much to build on spec.
-        </p>
-        <p>
-          SiteSmith finds them, briefs a person to call, and after a yes builds a bespoke demo in{" "}
-          <strong>30 to 80 minutes</strong>. A product I&apos;m taking to market, not client work.
-        </p>
-      </Chapter>
-
-      {/* Featured: the building */}
-      <section className="border-t border-rule bg-plate py-16 md:py-24" aria-labelledby="building-h">
+    <World p={p} ledger={<>Live at sitesmith-ai.com and being prepared for commercial use. No demo has led to a sale yet.</>}>
+      {/* Hero: the shopfront street */}
+      <section className="pt-10 md:pt-14">
+        <Wrap className="grid items-end gap-8 lg:grid-cols-12">
+          <Lockup p={p} className="lg:col-span-6" />
+          <Claim p={p} className="lg:col-span-6 lg:pb-2" />
+        </Wrap>
+        <PlateMorph p={p} className="mt-12">
+          <Street />
+        </PlateMorph>
         <Wrap>
-          <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 id="building-h" className="t-display max-w-[14ch] lg:col-span-7">
-              A salon that is a building.
-            </h2>
-            <p className="max-w-[44ch] text-ink-2 lg:col-span-5">
-              Every floor is a section and the lift is the menu. Scroll down and you arrive at the salon&apos;s front door.
-            </p>
-          </Reveal>
-          <div className="mt-10 grid grid-cols-[minmax(0,1fr)_minmax(0,28%)] items-start gap-4 md:gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-9">
-              <Screen
-                video="sitesmith/building-salon/scroll"
-                alt="Sample design for a fictional hair salon in Kfar Saba, scrolling from the roof down to the street"
-                ratio="16/10"
-              />
-            </div>
-            <div className="lg:col-span-3">
-              <Phone k="sitesmith/building-salon/mobile-fold" alt="The same design on a phone, with the lift as the menu" className="max-w-[300px]" sizes="(min-width:1024px) 22vw, 28vw" />
-            </div>
-          </div>
-          <Caption>{CAPTION}</Caption>
+          <p className="t-spec -mt-7 max-w-[56ch] pb-10 text-ink-3 md:-mt-8">
+            {CAPTION} The stamps are the gates every real demo must pass before a person may send it.
+          </p>
         </Wrap>
       </section>
 
-      {/* The rest of the range */}
-      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="designs-h">
+      <Skim p={p} />
+
+      {/* 1. The lead: the tyre shop */}
+      <section className="py-16 md:py-24" aria-labelledby="c1">
         <Wrap>
-          <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 id="designs-h" className="t-h2 max-w-[18ch] lg:col-span-7">
-              Fourteen styles, and one-offs beyond them.
-            </h2>
-            <p className="max-w-[44ch] text-ink-2 lg:col-span-5">
-              SiteSmith&apos;s reference designs, the bar every real demo is built to. Pick one.
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <Claim2 className="lg:col-span-6">
+              <span id="c1">A site worth showing has to exist before the sale.</span>
+            </Claim2>
+            <p className="prose-cat lg:col-span-5 lg:col-start-8">
+              Israeli trades run on a phone number and an Instagram page. A template won&apos;t persuade them, and a hand-made
+              site costs too much to build on spec. SiteSmith makes the bespoke demo cheap: 30 to 80 minutes, measured.
             </p>
-          </Reveal>
+          </div>
+          <figure className="mt-12 grid grid-cols-[minmax(0,1fr)_minmax(0,26%)] items-end gap-4 md:gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-9">
+              <Screen video="sitesmith/sign-tyres/scroll" alt="Sample design for a fictional tyre shop in Holon: an enamel street sign, a street that turns to night, a neon sign set by the opening hours" ratio="16/10" />
+            </div>
+            <div className="lg:col-span-3">
+              <Phone k="sitesmith/sign-tyres/mobile-fold" alt="The same tyre shop design on a phone" className="max-w-[280px]" sizes="(min-width:1024px) 20vw, 26vw" />
+            </div>
+            <Caption className="col-span-2 lg:col-span-12">
+              Ezra Tyres, Holon. The street turns to night and the neon sign follows the opening hours. {CAPTION}
+            </Caption>
+          </figure>
+          <figure className="mt-16 grid grid-cols-[minmax(0,26%)_minmax(0,1fr)] items-end gap-4 md:gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <Phone k="sitesmith/building-salon/mobile-fold" alt="Sample design for a fictional hair salon on a phone, with the lift as the menu" className="max-w-[260px]" sizes="(min-width:1024px) 20vw, 26vw" />
+            </div>
+            <div className="lg:col-span-9">
+              <Screen video="sitesmith/building-salon/scroll" alt="Sample design for a fictional hair salon in Kfar Saba, scrolling from the roof down to the street" ratio="16/10" />
+            </div>
+            <Caption className="col-span-2 lg:col-span-12">
+              Noy Salon, Kfar Saba, as a whole building: every floor is a section and the lift is the menu. {CAPTION}
+            </Caption>
+          </figure>
+        </Wrap>
+      </section>
+
+      {/* The range: the site viewer */}
+      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="range-h" id="range">
+        <Wrap>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <Claim2 className="lg:col-span-7">
+              <span id="range-h">Fourteen styles, and one-offs beyond them.</span>
+            </Claim2>
+            <p className="max-w-[44ch] text-ink-2 lg:col-span-5">
+              The reference designs every real demo is built to. Pick a trade and scroll the whole page.
+            </p>
+          </div>
           <div className="mt-10">
             <SiteViewer />
           </div>
         </Wrap>
       </section>
 
-      {/* Pipeline */}
-      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="pipe-h">
-        <Wrap>
-          <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 id="pipe-h" className="t-h2 max-w-[20ch] lg:col-span-7">
-              Machines find and draft. People call and send.
-            </h2>
-            <p className="max-w-[44ch] text-ink-2 lg:col-span-5">
-              Only a person can move a lead forward. SiteSmith sends nothing on its own.
+      {/* 3. Facts */}
+      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="c3">
+        <Wrap className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Claim2>
+              <span id="c3">No fact reaches a page unless a source backs it.</span>
+            </Claim2>
+            <p className="prose-cat mt-6">
+              Every number, price and promise is a claim with a source. Pages point at claims by id, and a gate blocks
+              anything unbacked. A sparse business gets a sparse page, not an invented one.
             </p>
-          </Reveal>
-          <ol className="mt-10 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-4 lg:grid-cols-7">
-            {PIPELINE.map((s, n) => (
-              <li key={s.step} className={`relative p-4 md:p-5 ${s.person ? "bg-accent-wash" : "bg-paper"}`}>
-                <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${s.person ? "bg-accent" : "bg-transparent"}`} />
-                <p className="t-spec text-ink-3">{String(n + 1).padStart(2, "0")}</p>
-                <p className="t-h3 mt-2">{s.step}</p>
-                <p className="mt-1 text-[0.85rem] font-[520] text-ink-2">{s.person ? "A person" : "SiteSmith"}</p>
+            <Note minutes={2}>
+              <Decision
+                decision="Facts reach a page only as verified claims, enforced by code."
+                alternatives="Let the model write copy from research notes and proofread it afterwards."
+                why="A demo shown to a real owner cannot contain invented facts. A fact from the business's own site counts as verified only when the model's quoted evidence is found in the fetched page."
+                tradeoff="Missing facts are recorded as gaps and their sections are left out."
+                source="ADR-0007 · packages/qa/src/factual.ts · tests/unit/factual.test.ts"
+              />
+              <Decision
+                decision="The model writes each site's code, but only through deterministic gates."
+                alternatives="Keep templates that compose fixed scenes (about 19 in V2)."
+                why="An audit found every V2 site was a skin of the same template. Composition can't be chosen from a list; facts and safety can be protected directly: words only from the approved deck, media only through marked slots, the phone link equal to the verified phone, no external URLs."
+                tradeoff="Builds are not deterministic, so every version is immutable and its source is stored with it. Two repairs, then the run stops."
+                source="ADR-0015, ADR-0026 · packages/creative-v3/src/build/gates.ts"
+              />
+            </Note>
+          </div>
+          <figure className="lg:col-span-6 lg:col-start-7">
+            <div className="border border-rule-strong">
+              <p className="t-label border-b border-rule-strong bg-plate px-4 py-2.5 text-ink-2">Verified claims · fictional tyre shop</p>
+              <dl>
+                {CLAIMS.map((c) => (
+                  <div key={c.id} className="grid grid-cols-[2.4rem_6rem_1fr] items-baseline gap-3 border-b border-rule px-4 py-3 last:border-b-0">
+                    <dt className="t-spec text-ink-3">{c.id}</dt>
+                    <dd className="t-label text-ink-3">{c.label}</dd>
+                    <dd className="min-w-0">
+                      <span lang="he" dir="rtl" className="block text-[1.02rem] text-ink">
+                        {c.text}
+                      </span>
+                      <span className="t-spec text-ink-3">{c.source}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <Caption>The only facts the page may use. Anything else is stopped; try it in the demo below.</Caption>
+          </figure>
+        </Wrap>
+      </section>
+
+      {/* 4. Hebrew */}
+      <section className="border-t border-rule bg-plate py-16 md:py-24" aria-labelledby="c4">
+        <Wrap>
+          <Claim2 className="max-w-[28ch]">
+            <span id="c4">Hebrew passes six layers, and a person reads it last.</span>
+          </Claim2>
+          <p className="prose-cat mt-6">
+            The words are separated from the design and checked before any page exists, and the server enforces the last step.
+          </p>
+          <ol className="mt-10 grid border-s border-t border-rule-strong sm:grid-cols-2 lg:grid-cols-6">
+            {LAYERS.map((l, n) => (
+              <li key={l.k} className={`border-e border-b border-rule-strong p-4 md:p-5 ${l.person ? "bg-ink text-paper" : ""}`}>
+                <p className={`t-spec ${l.person ? "" : "text-ink-3"}`}>{String(n + 1).padStart(2, "0")}</p>
+                <p className="font-guest mt-3 text-[1.25rem] leading-none">{l.k}</p>
+                <p className={`mt-2 text-[0.92rem] leading-snug ${l.person ? "" : "text-ink-2"}`}>{l.d}</p>
               </li>
             ))}
-            <li aria-hidden className="bg-paper lg:hidden" />
           </ol>
+          <div className="max-w-[64ch]">
+            <Note minutes={2}>
+              <Decision
+                decision="A Hebrew gate with no override flag: deck first, code rules, an editor, two checkers, a person's sign-off."
+                alternatives="Write copy inside the design pass and proofread the finished page."
+                why="A review found Hebrew errors in all 18 live hand-made demos: design talk leaking into copy, slogans, mixed forms of address, unbacked claims about hours."
+                tradeoff="Slower demos, and early on the gate stopped on small findings for half an hour. It now retries up to three times, then stops visibly with a fix box on the Desk."
+                source="ADR-0038 · packages/core/src/hebrew-gate.ts, hebrew-signoff.ts · scripts/t1/copy.ts"
+              />
+              <p>
+                Rewriting pages that were already live made them worse: the editor deleted functional text and changed a
+                rating. Code now locks numbers and functional text, and old demos go through verify, then publish.
+              </p>
+            </Note>
+          </div>
         </Wrap>
       </section>
 
-      {/* Rules */}
-      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="rules-h">
+      {/* 5. Judging */}
+      <section className="border-t border-rule py-16 md:py-24" aria-labelledby="c5">
         <Wrap className="grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <h2 id="rules-h" className="t-h2 max-w-[16ch]">
-              Taste, enforced in code.
-            </h2>
-            <p className="mt-6 max-w-[36ch] text-ink-2">Each rule is a gate in the pipeline, not a line in a prompt.</p>
-          </Reveal>
-          <dl className="border-t border-rule lg:col-span-8">
-            {RULES.map((r) => (
-              <div key={r.rule} className="grid gap-1 border-b border-rule py-5 md:grid-cols-[15rem_1fr] md:gap-6">
-                <dt className="font-[560] text-ink">{r.rule}</dt>
-                <dd className="text-ink-2">{r.how}</dd>
+          <figure className="lg:col-span-6">
+            <div className="border border-rule-strong p-5 md:p-8">
+              <p className="t-label text-ink-3">First-look score, out of 10</p>
+              <div className="relative mt-8 flex h-56 items-end gap-4 border-b border-rule-strong md:gap-8" role="img" aria-label="First-look scores over three supervised rounds: 4, 6, then 7.5, below the pass mark of 8. Unattended runs scored 4.">
+                <div aria-hidden className="absolute inset-x-0 border-t border-dashed border-ink-3" style={{ bottom: "80%" }}>
+                  <span className="t-label absolute -top-5 end-0 text-[0.75rem] text-ink-3">Pass 8</span>
+                </div>
+                {SCORES.map((s) => (
+                  <div key={s.label} className="flex flex-1 flex-col items-center justify-end gap-2 self-stretch">
+                    <span className={`font-guest num text-[1.7rem] leading-none ${s.dashed ? "text-ink-3" : "text-ink"}`}>{s.v}</span>
+                    <div className={`w-full ${s.dashed ? "border-2 border-dashed border-rule-strong" : "bg-ink"}`} style={{ height: `${s.v * 10}%` }} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </dl>
+              <div className="mt-2 grid grid-cols-4 gap-4 text-center md:gap-8">
+                {SCORES.map((s) => (
+                  <span key={s.label} className="t-spec text-[0.75rem] text-ink-3">
+                    {s.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <Caption>A practice lawyer fixture, recorded as rounds exhausted. From the status doc.</Caption>
+          </figure>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <Claim2>
+              <span id="c5">Design is judged against pages the founder scored blind.</span>
+            </Claim2>
+            <p className="prose-cat mt-6">
+              The critic doesn&apos;t invent a score; it ranks a page against fourteen anchors. Unattended runs scored 4, so
+              they were switched off, and demos are now built by a supervised Claude Code session.
+            </p>
+            <Note minutes={2}>
+              <Decision
+                decision="Judge the first look against blind-scored anchors, in at most three rounds."
+                alternatives="A free 1 to 10 model score, which drifts to 6 or 7. Regenerating every stage each round, which made each round a new page with new defects."
+                why="Pass is the median of three judges at 8 or more, a majority calling it a wow, and no defect seen by two judges. Rounds 2 and 3 freeze the concept and only patch."
+                tradeoff="Library moments trade some originality for reliability, and three judge calls per round."
+                source="ADR-0017 · packages/creative-v3/src/critics/firstlook.ts · library/anchors.json"
+              />
+              <Decision
+                decision="Demos are made by supervised headless Claude Code sessions, not the API pipeline."
+                alternatives="The automatic API path, then the API builder with render and gate tools."
+                why="Two automatic runs scored 4; with tools it passed its gates and still scored 4. A supervised session whose helpers could render and inspect their own page reached 7.5."
+                tradeoff="The Mac must be awake and signed in. One blocked demo was restarted about 250 times in a night, so short sessions now count as strikes, three strikes skip the project, and a session silent for 10 minutes is killed."
+                source="ADR-0023, ADR-0026 · scripts/supervisor/run.sh"
+              />
+            </Note>
+          </div>
         </Wrap>
       </section>
 
-      <Chapter
-        title="Measured failures stay in the docs."
-        aside={
-          <figure className="border border-rule bg-paper p-5 md:p-8">
-            <p className="font-[540]">First-look score over three rounds</p>
-            <div className="mt-6 flex h-56 items-end gap-4 border-b border-rule md:gap-8" role="img" aria-label="First-look score rose from 4 to 6 to 7.5 out of 10 over three rounds; unattended runs scored 4">
-              {[4, 6, 7.5].map((v, n) => (
-                <div key={v} className="flex flex-1 flex-col items-center justify-end gap-2 self-stretch">
-                  <span className="num text-[1.6rem] font-[520] leading-none">{v}</span>
-                  <div className={`w-full ${n === 2 ? "bg-accent" : "bg-rule-strong"}`} style={{ height: `${(v / 10) * 100}%` }} />
-                </div>
-              ))}
-              <div className="flex flex-1 flex-col items-center justify-end gap-2 self-stretch">
-                <span className="num text-[1.6rem] font-[520] leading-none text-ink-3">4</span>
-                <div className="w-full border border-dashed border-rule-strong" style={{ height: "40%" }} />
-              </div>
-            </div>
-            <div className="mt-2 grid grid-cols-4 gap-4 text-center md:gap-8">
-              {["Round 1", "Round 2", "Round 3", "Auto runs"].map((l) => (
-                <span key={l} className="t-spec text-ink-3">
-                  {l}
-                </span>
-              ))}
-            </div>
-            <Caption>Out of 10, from the status doc.</Caption>
-          </figure>
-        }
-      >
-        <p>
-          Unattended runs scored 4 out of 10, so they were switched off. Demos are now built by a supervised Claude Code
-          session from a written brief, a pattern and a style.
-        </p>
-        <p>The critic has no praise channel: it can only report problems.</p>
-      </Chapter>
-
-      <DemoStage title="Run the factual gate." intro={<>Six lines a copy model wrote for a tyre shop. The gate is the product&apos;s own rules.</>}>
+      <Stage title="Run the factual gate." intro={<>Six lines a copy model drafted for a fictional tyre shop. The rules are the product&apos;s own, ported to the browser.</>}>
         <Gates />
-      </DemoStage>
+      </Stage>
 
-      <Proof
-        p={p}
-        note="Commits, decision records and the style count come from the repository. The five widths are the rendered-QA viewports."
-      />
-    </CaseRoot>
+      <Evidence p={p} />
+    </World>
   );
 }

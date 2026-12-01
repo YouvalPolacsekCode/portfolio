@@ -32,20 +32,20 @@ const plexHebrew = IBM_Plex_Sans_Hebrew({
 });
 
 const DESCRIPTION =
-  "Youval Polacsek is an independent product studio. Smart-home hardware, AI agents, finance software and creative tools, designed, engineered and shipped end to end.";
+  "Youval Polacsek Works, the independent product studio of Youval Polacsek: home hardware, AI agents, finance software, creative tools and developer tooling, designed and built end to end.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "Youval Polacsek, independent product studio",
-    template: "%s · Youval Polacsek",
+    default: "Youval Polacsek Works",
+    template: "%s · Youval Polacsek Works",
   },
   description: DESCRIPTION,
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    siteName: "Youval Polacsek",
-    title: "Youval Polacsek, independent product studio",
+    siteName: "Youval Polacsek Works",
+    title: "Youval Polacsek Works",
     description: DESCRIPTION,
     images: [{ url: "og.png", width: 1200, height: 630 }],
   },
