@@ -88,20 +88,20 @@ export function Specimen() {
             key={x.key}
             type="button"
             aria-pressed={k === sel}
-            aria-label={`${x.title}. Set it on the big stage.`}
             onClick={() => choose(k)}
             onPointerEnter={() => replay(k)}
             onFocus={(e) => e.currentTarget.matches(":focus-visible") && replay(k)}
             className="group relative flex flex-col bg-paper text-start"
           >
-            <span className="pointer-events-none relative block aspect-[4/3] w-full">
+            <span aria-hidden className="pointer-events-none relative block aspect-[4/3] w-full">
               <Board s={x} run={runs[k]} />
               {k === sel && <span aria-hidden className="absolute inset-0 outline-[3px] -outline-offset-[3px] outline-accent outline" />}
             </span>
             <span className="flex items-baseline gap-2 border-t border-rule px-2 py-1.5">
-              <span className="t-label num text-ink-3">{String(k + 1).padStart(2, "0")}</span>
+              <span aria-hidden className="t-label num text-ink-3">{String(k + 1).padStart(2, "0")}</span>
               <span className="truncate text-[0.82rem] font-[560] text-ink group-hover:underline">{x.title}</span>
-              <span className="t-label ms-auto hidden text-ink-3 xl:inline">{x.pal.name}</span>
+              <span className="sr-only">. Set it on the big stage.</span>
+              <span aria-hidden className="t-label ms-auto hidden text-ink-3 xl:inline">{x.pal.name}</span>
             </span>
           </button>
         ))}
