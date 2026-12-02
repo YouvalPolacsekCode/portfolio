@@ -83,7 +83,14 @@ export function Nav() {
           </div>
 
           <div className="flex items-center gap-1 md:hidden">
-            <Link href="/contact/" className="t-label px-2 py-2 font-[600] text-ink underline decoration-rule-strong underline-offset-4">
+            <Link
+              href="/services/"
+              aria-current={active("/services/") ? "page" : undefined}
+              className="px-2 py-2 text-[0.92rem] text-ink-2 aria-[current=page]:text-ink"
+            >
+              Services
+            </Link>
+            <Link href="/contact/" className="btn btn-primary ms-1 !h-9 !px-3 text-[0.88rem]">
               Contact
             </Link>
             <button
@@ -102,6 +109,15 @@ export function Nav() {
 
       {menu && (
         <div id="mobile-menu" className="fixed inset-x-0 top-14 bottom-0 z-40 overflow-y-auto bg-paper text-ink md:hidden">
+          <div className="grid grid-cols-2 gap-px border-t border-rule bg-rule">
+            <Link href="/services/" className="bg-paper px-5 py-4 text-xl font-[540]">
+              Services
+            </Link>
+            <Link href="/contact/" className="bg-ink px-5 py-4 text-xl font-[540] text-paper">
+              Start a project
+            </Link>
+          </div>
+          <p className="t-label border-t border-rule px-5 pt-5 pb-2 text-ink-3">Works</p>
           <ul className="border-t border-rule">
             {WORK.map((p) => (
               <li key={p.slug} className="border-b border-rule">
@@ -111,7 +127,7 @@ export function Nav() {
                 </Link>
               </li>
             ))}
-            {LINKS.slice(1).map((l) => (
+            {LINKS.filter((l) => l.href !== "/work/" && l.href !== "/services/").map((l) => (
               <li key={l.href} className="border-b border-rule">
                 <Link href={l.href} className="block px-5 py-4 text-xl font-[540]">
                   {l.label}
@@ -121,7 +137,7 @@ export function Nav() {
           </ul>
           <div className="p-5">
             <Link href="/contact/" className="btn btn-primary w-full justify-center">
-              Contact
+              Start a project
             </Link>
           </div>
         </div>

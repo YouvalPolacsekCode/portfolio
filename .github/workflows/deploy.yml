@@ -39,7 +39,13 @@ jobs:
       # The build is the gate. Lint and type errors fail the deploy instead of
       # shipping a broken page.
       - run: npx eslint src --max-warnings=0
+      # Contact settings come from repository variables (Settings > Variables),
+      # all public by design; empty means the built-in fallback.
       - run: npm run build
+        env:
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+          NEXT_PUBLIC_LINKEDIN_URL: ${{ vars.LINKEDIN_URL }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

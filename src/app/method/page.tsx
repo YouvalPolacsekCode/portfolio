@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
 };
 
-const MINE = ["Product decisions", "Architecture", "Orchestration", "Review", "Validation", "Operations"];
+const MINE = ["Product decisions", "Architecture", "Agent orchestration", "Review", "Evaluation", "Production delivery"];
 
 type Practice = { claim: string; art: ReactNode };
 
@@ -73,7 +73,7 @@ export default function Method() {
         </div>
         <div className="lg:col-span-5 lg:pt-14">
           <p className="t-lead text-ink-2">
-            Claude Code writes most of the code. I design the system around it: what gets built, who checks it, and what refuses to ship.
+            AI coding agents write much of the code. I engineer the system around them: specs, orchestration, review, evaluation, and what refuses to ship. Models are swappable parts, chosen by test.
           </p>
           <div className="mt-6 border-t border-ink pt-3">
             <p className="t-label text-ink">My part</p>

@@ -3,22 +3,16 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Wrap } from "@/components/site/Bits";
 import { Portrait } from "@/components/site/Portrait";
+import { CURRENT, DISCIPLINES, HISTORY, STRENGTHS, TITLE } from "@/lib/career";
 import { GUEST } from "@/lib/fonts";
 import { CTA, ME } from "@/lib/site";
 import { bySlug, type Slug } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Youval Polacsek bridges product vision and technical execution: solutions engineering, product management, technical account management and engineering team leadership.",
+  description: "Youval Polacsek: technology leader with experience across solutions engineering, product management, technical account management and engineering leadership, and an independent product builder.",
   alternates: { canonical: "./" },
 };
-
-const DISCIPLINES = [
-  { t: "Solutions engineering", b: "Fitting a product into a customer's real systems, and proving it works there." },
-  { t: "Product management", b: "Deciding what to build, for whom, and what to leave out." },
-  { t: "Technical account management", b: "Keeping complex enterprise customers running, and turning their needs into roadmap." },
-  { t: "Engineering team leadership", b: "Leading a Customer Solutions Engineering team through enterprise integrations and technical strategy." },
-];
 
 // One layer of the job, and the work on this site that shows it.
 const BRIDGE: { k: string; b: string; slug: Slug }[] = [
@@ -48,46 +42,57 @@ export default function About() {
       <Wrap className="grid gap-8 pt-12 pb-12 md:pt-20 md:pb-20 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <Portrait className="mb-6 w-28 sm:w-36 lg:hidden" sizes="144px" priority />
-          <p className="t-label text-ink-3">About</p>
+          <p className="t-label text-ink-3">About · {TITLE}</p>
           <h1 className="t-display-xl mt-4 max-w-[12ch]">{ME.name}.</h1>
-          <p className="t-lead mt-6 max-w-[40ch] text-ink md:mt-8">
-            I bridge product vision and technical execution: I take ambitious ideas from concept to tested, production-ready systems.
+          <p className="t-lead mt-6 max-w-[44ch] text-ink md:mt-8">
+            A technology leader with years across solutions engineering, product management and technical account management, now leading a Customer
+            Solutions Engineering team.
           </p>
           <div className="prose-cat mt-6 md:mt-8">
             <p>
-              My career has run through the places where products meet the people who use them: solutions engineering, product management and technical
-              account management.
+              My work sits where complex products meet the enterprises that depend on them. I lead a Customer Solutions Engineering team at a global B2B
+              marketing technology SaaS company, driving enterprise-scale integrations, technical strategy and cross-functional execution.
             </p>
             <p>
-              Today I lead a Customer Solutions Engineering team at a global B2B marketing technology SaaS company, driving complex enterprise integrations,
-              technical strategy and cross-functional execution.
+              Each discipline before it added a different part of the job: how a product fits real customer systems, what is worth building, and how to
+              keep complex accounts running when a business depends on them.
             </p>
             <p>
-              Outside that role I design, architect, build and deploy complete products on my own: AI agents, developer tools, financial software, creative
-              engines and home hardware. <Link href="/work/">Ten of them</Link> are on this site.
+              Alongside that career I design, architect, build and deploy complete products independently: autonomous AI systems, developer tooling,
+              financial technology, creative engines and home automation hardware. It is where I take ideas past the proposal, to functional, tested,
+              production-ready systems. <Link href="/work/">Ten of them</Link> are on this site.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/services/" className="btn btn-primary no-underline">
               {CTA.services} <ArrowRight size={14} aria-hidden />
             </Link>
-            <Link href="/method/" className="link">
-              How I build with AI
+            <Link href="/contact/" className="link">
+              {CTA.contact}
             </Link>
           </div>
         </div>
-        <aside className="grid content-start gap-5 lg:col-span-4 lg:col-start-9 lg:pt-4" aria-label="Photo and links">
-          <Portrait className="hidden lg:block" sizes="360px" />
+        <aside className="grid content-start gap-5 lg:col-span-4 lg:col-start-9 lg:pt-4" aria-label="Photo, role and links">
+          <Portrait className="hidden lg:block" sizes="360px" priority />
           <dl className="grid min-w-0 content-start gap-3">
+            <div className="border-t border-ink pt-3">
+              <dt className="t-label text-ink-3">Now</dt>
+              <dd className="mt-1 font-[540] text-ink">{CURRENT.role}</dd>
+              <dd className="text-ink-2">{CURRENT.org}</dd>
+            </div>
+            <div className="border-t border-rule pt-3">
+              <dt className="t-label text-ink-3">Also</dt>
+              <dd className="mt-1 text-ink">Independent product builder, ten products built</dd>
+            </div>
             <div className="border-t border-rule pt-3">
               <dt className="t-label text-ink-3">Based in</dt>
               <dd className="mt-1">{ME.location}. English and Hebrew.</dd>
             </div>
             <div className="border-t border-rule pt-3">
-              <dt className="t-label text-ink-3">Elsewhere</dt>
-              <dd className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+              <dt className="t-label text-ink-3">Profiles</dt>
+              <dd className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
                 {ME.linkedin && (
-                  <a href={ME.linkedin} className="link inline-flex items-center gap-1" rel="me">
+                  <a href={ME.linkedin} className="btn btn-ghost !h-10 no-underline" rel="me">
                     LinkedIn <ArrowUpRight size={13} aria-hidden />
                   </a>
                 )}
@@ -105,17 +110,44 @@ export default function About() {
 
       <section aria-labelledby="career-h" className="border-t border-rule py-10 md:py-20">
         <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-          <h2 id="career-h" className="t-h2 max-w-[14ch] lg:col-span-4">
-            Four disciplines, one job.
-          </h2>
-          <ul className="grid gap-px bg-rule sm:grid-cols-2 lg:col-span-8">
-            {DISCIPLINES.map((x) => (
-              <li key={x.t} className="bg-paper py-4 sm:p-5">
-                <h3 className="text-[1.1rem] font-[560]">{x.t}</h3>
-                <p className="mt-1 text-ink-2">{x.b}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="lg:col-span-4">
+            <h2 id="career-h" className="t-h2 max-w-[14ch]">
+              Experience.
+            </h2>
+            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Strengths">
+              {STRENGTHS.map((x) => (
+                <li key={x} className="t-label border border-rule-strong px-2 py-1 text-ink">
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-8">
+            {HISTORY.length > 0 && (
+              <ol className="mb-8 border-t border-ink">
+                {HISTORY.map((h) => (
+                  <li key={h.years + h.role} className="grid gap-1 border-b border-rule py-3 sm:grid-cols-[9rem_1fr]">
+                    <span className="num t-label pt-1 text-ink-3">{h.years}</span>
+                    <span>
+                      <span className="font-[560] text-ink">{h.role}</span>
+                      {h.org && <span className="text-ink-2">, {h.org}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <ul className="grid gap-px bg-rule sm:grid-cols-2">
+              {DISCIPLINES.map((x) => (
+                <li key={x.t} className="bg-paper py-4 sm:p-5">
+                  <h3 className="flex items-baseline gap-2 text-[1.1rem] font-[560]">
+                    {x.t}
+                    {x.now && <span className="t-label text-ink-3">Now</span>}
+                  </h3>
+                  <p className="mt-1 text-ink-2">{x.b}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Wrap>
       </section>
 
@@ -123,7 +155,7 @@ export default function About() {
         <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <h2 id="bridge-h" className="t-h2 max-w-[16ch]">
-              From the idea to the running system.
+              How the career shows in the products.
             </h2>
             <p className="mt-3 max-w-[36ch] text-ink-2">Each layer, and a work on this site that shows it.</p>
           </div>

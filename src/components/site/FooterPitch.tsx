@@ -11,7 +11,7 @@ export function FooterPitch() {
     return (
       <div className="md:col-span-6">
         <p className="t-h3">{ME.name}</p>
-        <p className="mt-2 max-w-[40ch] text-ink-2">Product and solutions engineer. I design and build complete products, from first idea to running system.</p>
+        <p className="mt-2 max-w-[40ch] text-ink-2">Technology leader and independent product builder. One partner from idea to production.</p>
       </div>
     );
   return (

@@ -32,7 +32,7 @@ const plexHebrew = IBM_Plex_Sans_Hebrew({
 });
 
 const DESCRIPTION =
-  "Youval Polacsek designs and builds complete products: AI agents, web and mobile apps, API integrations and connected hardware, from first idea to running system. Available for freelance builds and partnerships.";
+  "Youval Polacsek: technology leader across solutions engineering, product management and engineering leadership, and independent builder of AI agents, apps, integrations and connected hardware. Available for client projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
@@ -65,7 +65,7 @@ const personLd = {
   "@type": "Person",
   name: ME.name,
   url: SITE_URL,
-  jobTitle: "Product and solutions engineer",
+  jobTitle: "Customer Solutions Engineering team lead; independent product builder",
   sameAs: [ME.github, ME.linkedin].filter(Boolean),
   image: `${SITE_URL}/media/about/portrait-800.webp`,
   knowsAbout: ["Product development", "AI agents", "Web and mobile apps", "API integrations", "Solutions engineering", "Product management", "Smart home hardware", "Hebrew RTL software"],

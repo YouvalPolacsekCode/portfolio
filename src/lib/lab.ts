@@ -151,11 +151,11 @@ export const LAB: LabEntry[] = [
     name: "Contact sheets",
     question: "How does a model watch a clip without paying for every frame?",
     runsOn: "Reelix, a desktop video editor",
-    madeWith: "ffmpeg, local metrics, Claude",
+    madeWith: "ffmpeg, local metrics, a vision model",
     status: "graduated",
     to: "reelix",
     notes:
-      "Claude can't watch video, but it can read one image. Reelix samples 6 to 16 frames per clip, by length, prefers the middle of each shot when shots are few, burns the time into each tile and sends one grid. With it go the transcript and per-second sharpness, light and motion, measured locally. Claude then stores its own description of the clip, so later turns never pay to look again.",
+      "The model can't watch video, but it can read one image. Reelix samples 6 to 16 frames per clip, by length, prefers the middle of each shot when shots are few, burns the time into each tile and sends one grid. With it go the transcript and per-second sharpness, light and motion, measured locally. Claude then stores its own description of the clip, so later turns never pay to look again.",
     stage: "sheet",
     still: "reelix/cafe-reel-shots",
     alt: "A contact sheet built from a demo café reel",

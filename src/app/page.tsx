@@ -7,6 +7,7 @@ import { Portrait } from "@/components/site/Portrait";
 import { WORK } from "@/lib/work";
 import { SERVICES } from "@/lib/services";
 import { CTA, ME } from "@/lib/site";
+import { CURRENT, DISCIPLINES, TITLE } from "@/lib/career";
 
 const LEAD = ["jeff", "ziggy", "macterm"] as const;
 const lead = LEAD.map((s) => WORK.find((p) => p.slug === s)!);
@@ -15,48 +16,79 @@ const rest = WORK.filter((p) => !(LEAD as readonly string[]).includes(p.slug));
 export default function Home() {
   return (
     <>
-      {/* Ten seconds: who, what, why hire, and the two ways forward */}
+      {/* Ten seconds: who he is, what he offers, the two ways forward */}
       <Wrap className="grid gap-10 pt-10 pb-12 md:pt-16 md:pb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-8">
-          <div className="flex items-center gap-3">
-            <Portrait className="size-11 shrink-0 rounded-full" sizes="88px" priority />
+          <div className="flex items-center gap-3 lg:hidden">
+            <Portrait className="size-14 shrink-0 rounded-full" sizes="112px" priority />
             <p className="leading-tight">
               <span className="block font-[560]">{ME.name}</span>
-              <span className="text-[0.92rem] text-ink-2">Product and solutions engineer, {ME.location}</span>
+              <span className="text-[0.92rem] text-ink-2">{TITLE}</span>
             </p>
           </div>
-          <h1 className="mt-7 max-w-[19ch] text-balance pb-1 text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02] font-[520] tracking-[-0.04em] md:mt-9">
-            I design and build complete products, <em className="font-[440] italic">from first idea to running system</em>.
+          <p className="t-label hidden text-ink-3 lg:block">
+            {ME.name} · {TITLE}
+          </p>
+          <h1 className="mt-7 max-w-[20ch] text-balance pb-1 text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02] font-[520] tracking-[-0.04em] md:mt-9 lg:mt-6">
+            Enterprise experience. Independent products. <em className="font-[440] italic">One partner from idea to production.</em>
           </h1>
-          <p className="mt-5 max-w-[54ch] text-[1.08rem] leading-snug text-ink-2 md:mt-7">
-            AI agents, web and mobile apps, integrations and connected hardware: designed, built and shipped by one person. By day I lead a Customer
-            Solutions Engineering team. I take on a few independent projects at a time.
+          <p className="mt-5 max-w-[56ch] text-[1.08rem] leading-snug text-ink-2 md:mt-7">
+            I lead a Customer Solutions Engineering team, with years across solutions engineering, product management and technical account management. I
+            also design and ship complete products on my own: AI agents, apps, integrations and connected hardware. I take on a few client projects at a
+            time.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/contact/" className="btn btn-primary">
               {CTA.contact} <ArrowRight size={14} aria-hidden />
             </Link>
-            <a href="#selected" className="link font-[540]">
-              {CTA.work}
-            </a>
+            <Link href="/services/" className="link font-[540]">
+              {CTA.services}
+            </Link>
           </div>
         </div>
-        <nav aria-labelledby="hire-h" className="hidden lg:col-span-4 lg:block">
-          <h2 id="hire-h" className="t-label text-ink-3">
-            Hire me for
-          </h2>
-          <ul className="mt-3 border-t border-rule">
-            {SERVICES.map((s) => (
-              <li key={s.id} className="border-b border-rule">
-                <Link href={`/services/#${s.id}`} className="group flex items-center justify-between gap-4 py-2.5 text-[0.98rem] text-ink hover:text-ink">
-                  {s.name}
-                  <ArrowRight size={13} aria-hidden className="shrink-0 text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
-                </Link>
+        <figure className="hidden lg:col-span-4 lg:block">
+          <Portrait className="w-full" sizes="(min-width:1024px) 400px, 1px" />
+          <figcaption className="mt-3 grid gap-0.5 border-t border-ink pt-3 text-[0.95rem]">
+            <span className="t-label text-ink-3">Now</span>
+            <span className="font-[540] text-ink">{CURRENT.role}</span>
+            <span className="flex flex-wrap gap-x-5 text-ink-2">
+              <Link href="/about/" className="link">
+                Career and background
+              </Link>
+              {ME.linkedin && (
+                <a href={ME.linkedin} className="link" rel="me">
+                  LinkedIn
+                </a>
+              )}
+            </span>
+          </figcaption>
+        </figure>
+      </Wrap>
+
+      {/* Professional identity, before the products */}
+      <section aria-labelledby="exp-h" className="border-t border-rule bg-plate py-8 md:py-12">
+        <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-3">
+            <h2 id="exp-h" className="t-h3 max-w-[18ch]">
+              Experience across the whole product lifecycle.
+            </h2>
+            <Link href="/about/" className="link mt-3 inline-flex items-center gap-2 text-[0.95rem]">
+              About me <ArrowRight size={13} aria-hidden />
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-px bg-rule lg:col-span-9 lg:grid-cols-4">
+            {DISCIPLINES.map((d) => (
+              <li key={d.t} className="bg-plate p-3 sm:p-4 lg:first:ps-0">
+                <p className="flex flex-wrap items-baseline gap-x-2 font-[560] text-ink">
+                  {d.t}
+                  {d.now && <span className="t-label text-ink-3">Now</span>}
+                </p>
+                <p className="mt-1 hidden text-[0.92rem] leading-snug text-ink-2 sm:block">{d.b}</p>
               </li>
             ))}
           </ul>
-        </nav>
-      </Wrap>
+        </Wrap>
+      </section>
 
       {/* The three lead works */}
       <section id="selected" aria-labelledby="selected-h" className="scroll-mt-14 border-t border-ink">
@@ -94,9 +126,14 @@ export default function Home() {
               What I build for clients.
             </h2>
             <p className="mt-3 max-w-[38ch] text-ink-2">Every service has a working product on this site behind it.</p>
-            <Link href="/services/" className="link mt-5 inline-flex items-center gap-2 font-[540]">
-              Services and process <ArrowRight size={14} aria-hidden />
-            </Link>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/contact/" className="btn btn-primary">
+                {CTA.contact} <ArrowRight size={14} aria-hidden />
+              </Link>
+              <Link href="/services/" className="link font-[540]">
+                Services and process
+              </Link>
+            </div>
           </div>
           <ol className="grid gap-px bg-rule sm:grid-cols-2 lg:col-span-8">
             {SERVICES.map((s, i) => (
@@ -112,32 +149,6 @@ export default function Home() {
         </Wrap>
       </section>
 
-      {/* The person */}
-      <section aria-labelledby="me-h" className="border-t border-rule py-12 md:py-20">
-        <Wrap className="grid items-center gap-6 sm:grid-cols-[8rem_1fr] md:grid-cols-[11rem_1fr] md:gap-10 lg:grid-cols-12">
-          <Portrait className="w-24 sm:w-32 md:w-44 lg:col-span-2 lg:w-full" sizes="(min-width:1024px) 200px, 176px" />
-          <div className="lg:col-span-8 lg:col-start-3">
-            <h2 id="me-h" className="t-h2 max-w-[24ch]">
-              Product vision and technical execution, in one person.
-            </h2>
-            <p className="mt-3 max-w-[56ch] text-ink-2">
-              Years in solutions engineering, product management and technical account management, and now engineering team leadership. On my own, I take
-              products from concept to tested, production-ready systems.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-              <Link href="/about/" className="link font-[540]">
-                About me
-              </Link>
-              <Link href="/method/" className="link">
-                How I build with AI
-              </Link>
-              <Link href="/lab/" className="link">
-                The Bench, my experiments
-              </Link>
-            </div>
-          </div>
-        </Wrap>
-      </section>
     </>
   );
 }

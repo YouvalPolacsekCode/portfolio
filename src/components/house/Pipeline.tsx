@@ -100,7 +100,7 @@ const STAGES: Stage[] = [
     n: "07",
     name: "Operate",
     me: "Set the limits: one session at a time, a watchdog, a strike rule.",
-    agents: "Headless Claude Code sessions do the long work inside those limits.",
+    agents: "Headless coding-agent sessions do the long work inside those limits.",
     path: "SiteSmith scripts/supervisor/run.sh",
     excerpt: [
       "# strike for its project. A project with 3 strikes in a row is skipped until someone",

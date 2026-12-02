@@ -39,8 +39,8 @@ export const SERVICES: Service[] = [
     id: "ai",
     name: "AI agents and automation",
     short: "AI agents and automation",
-    line: "Assistants and workflows that take real actions, with approvals, audit trails and spending limits built in.",
-    deliverables: ["Tool-using agents on Claude", "Approval gates for anything outward", "Grounding so answers cite real data", "Cost caps and evaluation sets"],
+    line: "Agents and workflows that take real actions, on whichever model tests best, with orchestration, evaluation, approvals and cost limits built in.",
+    deliverables: ["Tool-using agents, model chosen by evaluation", "Approval gates for anything outward", "Grounding so answers cite real data", "Evaluation sets, cost caps and monitoring"],
     proof: ["jeff", "reelix", "eon"],
   },
   {

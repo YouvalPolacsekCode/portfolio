@@ -156,7 +156,7 @@ export default function Page() {
         note={
           <Note title="Pipeline and shipping">
             <p>
-              Blur, exposure, silence and beats are measured locally before the model sees anything. Claude reads contact sheets, not video, through 34
+              Blur, exposure, silence and beats are measured locally before the model sees anything. The model reads contact sheets, not video, through 34
               editing tools; the finished file is then inspected like a stranger&apos;s.
             </p>
             <dl className="t-spec">

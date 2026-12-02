@@ -173,8 +173,8 @@ export default function Page() {
                 source="ARCHITECTURE.md, Two engines"
               />
               <p>
-                Paid runs used disposable beings only, each with a protocol committed first. Haiku lives stayed active, Sonnet lives became contented sleepers,
-                Opus did real inquiry at about 50 times the cost. No life wrote a program in 1,565 moments.
+                Paid runs used disposable beings only, each with a protocol committed first. Small-model lives stayed active, mid-tier lives became contented sleepers,
+                and the largest model did real inquiry at about 50 times the cost. No life wrote a program in 1,565 moments.
               </p>
               <p>
                 The world is deterministic: weather replays one recorded year, and a test proves it ends the same whether the being thinks or not. The observer

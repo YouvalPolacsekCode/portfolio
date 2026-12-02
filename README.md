@@ -74,6 +74,10 @@ src/app/globals.css           house tokens + [data-product] worlds + view transi
 - `NEXT_PUBLIC_CONTACT_EMAIL`: set at build time to switch to a branded address. Until then the site uses the current Gmail address everywhere (links, form, footer).
 - `NEXT_PUBLIC_LINKEDIN_URL`: the full profile URL. LinkedIn links on About, Contact, the footer and the structured data appear only when it is set.
 
+- `NEXT_PUBLIC_WEB3FORMS_KEY`: the Web3Forms access key (free, public by design: it can only deliver to the owner's inbox). With it, the contact form posts directly; without it, the form falls back to opening the visitor's email app. Test with `node scripts/formtest.mjs` (see the header).
+
+The deploy workflow reads all three from repository variables: `WEB3FORMS_KEY`, `LINKEDIN_URL`, `CONTACT_EMAIL` (`gh variable set NAME --body VALUE`).
+
 ## Services
 
 `src/lib/services.ts` holds the five services, engagement models and process. Each service lists the works that prove it; each work lists its services (`services` in `src/lib/work.ts`), which drive the "Need something like this?" band on case pages.
