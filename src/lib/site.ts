@@ -8,8 +8,15 @@ export const SITE_URL = "https://youvalpolacsekcode.github.io/portfolio";
 export const ME = {
   name: "Youval Polacsek",
   short: "Youval",
-  email: "silentyouval@gmail.com",
+  /**
+   * Contact address. To switch to a branded address (for example
+   * hello@your-domain), set NEXT_PUBLIC_CONTACT_EMAIL at build time; the
+   * current address keeps working until then.
+   */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "silentyouval@gmail.com",
   github: "https://github.com/YouvalPolacsekCode",
+  /** Shown only when set: NEXT_PUBLIC_LINKEDIN_URL (the full profile URL). */
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
   location: "Israel",
 };
 
@@ -17,6 +24,7 @@ export const ME = {
 export const CTA = {
   contact: "Start a project",
   work: "See the work",
+  services: "What I build for clients",
 };
 
 export const mailto = (subject = "A project") =>

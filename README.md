@@ -68,3 +68,12 @@ src/app/globals.css           house tokens + [data-product] worlds + view transi
   its single-column form.
 - **Accessibility:** real buttons and labels, visible focus, keyboard paths for
   every demo, `aria-live` for demo results, contrast AA in both themes.
+
+## Contact settings
+
+- `NEXT_PUBLIC_CONTACT_EMAIL`: set at build time to switch to a branded address. Until then the site uses the current Gmail address everywhere (links, form, footer).
+- `NEXT_PUBLIC_LINKEDIN_URL`: the full profile URL. LinkedIn links on About, Contact, the footer and the structured data appear only when it is set.
+
+## Services
+
+`src/lib/services.ts` holds the five services, engagement models and process. Each service lists the works that prove it; each work lists its services (`services` in `src/lib/work.ts`), which drive the "Need something like this?" band on case pages.

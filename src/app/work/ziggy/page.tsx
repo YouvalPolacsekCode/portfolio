@@ -32,7 +32,7 @@ export default function Page() {
   return (
     <World
       p={p}
-      ledger={<>Live at ziggy-home.com in real homes. Pre-revenue: subscription published, billed to no one.</>}
+      ledger={<>Live at ziggy-home.com in real homes. Pre-revenue.</>}
     >
       {/* Hero: the kit on the bench */}
       <section aria-label="The kit" className="py-4 md:py-10">

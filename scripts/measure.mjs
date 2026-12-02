@@ -1,7 +1,7 @@
 // Phone height and visible words (closed notes excluded) per page.
 import { chromium } from "playwright";
 const BASE = process.env.BASE ?? "http://localhost:4601/portfolio";
-const paths = process.argv.slice(2).length ? process.argv.slice(2) : ["/", "/work/", "/lab/", "/method/", "/about/", "/contact/", ...["ziggy","define","jeff","eon","kinetic","reelix","sitesmith","revach","keel","macterm"].map((s) => `/work/${s}/`)];
+const paths = process.argv.slice(2).length ? process.argv.slice(2) : ["/", "/work/", "/services/", "/lab/", "/method/", "/about/", "/contact/", ...["ziggy","define","jeff","eon","kinetic","reelix","sitesmith","revach","keel","macterm"].map((s) => `/work/${s}/`)];
 const b = await chromium.launch({ channel: "chrome" });
 const p = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
 for (const u of paths) {

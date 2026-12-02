@@ -30,7 +30,7 @@ function Chapter({ id, title, children, note, tone = "" }: { id: string; title: 
 
 export default function Page() {
   return (
-    <World p={p} ledger={<>Not born. Its own budget: $0 spent. Test beings: $25.21. Every gate closed.</>}>
+    <World p={p} ledger={<>Not started yet. Its own budget: $0 spent. Test runs: $25.21. All paid calls switched off.</>}>
       {/* HERO: the empty world, framed with what is true today. */}
       <header>
         <Wrap className="pt-8 md:pt-20">
@@ -42,9 +42,9 @@ export default function Page() {
             <dl className="t-spec hidden grid-cols-3 md:grid gap-3 border-y border-ink py-2 lg:col-span-4 lg:col-start-9 lg:block lg:border-b-0 lg:py-0" aria-label="Status today">
               {(
                 [
-                  ["The being", "not born"],
+                  ["The being", "not started"],
                   ["Test runs", "$25.21, test beings"],
-                  ["Gates", "all closed"],
+                  ["Paid calls", "switched off"],
                 ] as const
               ).map(([k, v]) => (
                 <div key={k} className="lg:flex lg:justify-between lg:gap-4 lg:border-b lg:border-rule lg:py-2">
@@ -80,13 +80,13 @@ export default function Page() {
         <Skim p={p} />
       </div>
 
-      <Stage title="One scripted day.">
+      <Stage title="Watch a scripted test day.">
         <ObserverReplay />
       </Stage>
 
       <Chapter
         id="ch-why"
-        title="It starts with nothing."
+        title="It starts with no goals at all."
         note={
           <Note title="Why start empty">
             <p>
@@ -116,7 +116,7 @@ export default function Page() {
       <Chapter
         id="ch-budget"
         tone="bg-plate"
-        title="The budget is a lock."
+        title="Spending stops before the limit, not after."
         note={
           <Note title="How limits hold">
             <RegistryStrip />
@@ -161,7 +161,7 @@ export default function Page() {
         </div>
         <Wrap className="grid gap-3 py-7 md:py-20 lg:grid-cols-12">
           <Claim2 id="ch-world" className="lg:col-span-6">
-            The world runs without it.
+            The world keeps running on its own.
           </Claim2>
           <div className="lg:col-span-5 lg:col-start-8">
             <Note title="Engines and test runs">

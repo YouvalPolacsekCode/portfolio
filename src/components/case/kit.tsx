@@ -6,6 +6,7 @@ import { Code, Glyph } from "@/components/brand/Marks";
 import { Plate } from "@/components/media/Plate";
 import { GUEST } from "@/lib/fonts";
 import { CTA } from "@/lib/site";
+import { serviceById } from "@/lib/services";
 import { WORK, nextOf, prevOf, type Product } from "@/lib/work";
 import { ActiveIntoView, CaseKeys, SpecDrawer, SpecsButton } from "./interactive";
 
@@ -96,8 +97,12 @@ export function Claim({ p, className = "", action = "Try it" }: { p: Product; cl
             {p.link.label} <ArrowUpRight size={13} aria-hidden />
           </a>
         )}
-        <span className="t-label text-ink-3">30 s · {p.read} min</span>
+        <span className="t-label text-ink-3">{p.read} min read</span>
       </div>
+      <p className="mt-6 max-w-[42ch] border-t border-rule pt-3 text-[0.95rem] text-ink-2">
+        <span className="t-label me-2 text-ink-3">Shows</span>
+        {p.shows}
+      </p>
     </div>
   );
 }
@@ -113,11 +118,11 @@ export function PlateMorph({ p, children, className = "" }: { p: Product; childr
   );
 }
 
-/** The 30-second layer: Problem, the move, proof. */
+/** The 30-second layer: the problem, how it works, proof. */
 export function Skim({ p }: { p: Product }) {
   const cells: [string, string][] = [
-    ["Problem", p.skim.problem],
-    ["The move", p.skim.move],
+    ["The problem", p.skim.problem],
+    ["How it works", p.skim.move],
     ["Proof", p.skim.proof],
   ];
   return (
@@ -241,6 +246,33 @@ function Ledger({ p, children }: { p: Product; children?: ReactNode }) {
           <p className="text-[0.95rem] text-ink-2">{children}</p>
         </Wrap>
       )}
+      <div className="border-t border-rule bg-plate">
+        <Wrap className="grid gap-5 py-8 md:grid-cols-12 md:items-center md:py-12">
+          <div className="md:col-span-7">
+            <p className="t-h3 text-ink">Need something like {p.name}?</p>
+            <p className="mt-2 text-ink-2">
+              I build this kind of work for clients:{" "}
+              {p.services.map((id, i) => (
+                <span key={id}>
+                  {i ? (i === p.services.length - 1 ? " and " : ", ") : ""}
+                  <Link href={`/services/#${id}`} className="link">
+                    {serviceById(id).short}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:col-span-5 md:justify-end">
+            <Link href="/contact/" className="btn btn-primary">
+              {CTA.contact}
+            </Link>
+            <Link href={`/work/${prev.slug}/`} className="inline-flex items-center gap-2 text-ink-2 hover:text-ink">
+              <ArrowLeft size={14} aria-hidden /> {prev.name}
+            </Link>
+          </div>
+        </Wrap>
+      </div>
       <div data-product={n.slug} className={`${GUEST[n.slug]} border-t border-rule`}>
         <Link href={`/work/${n.slug}/`} className="group block">
           <Wrap className="grid items-center gap-8 py-8 md:grid-cols-12 md:py-20">
@@ -260,14 +292,6 @@ function Ledger({ p, children }: { p: Product; children?: ReactNode }) {
           </Wrap>
         </Link>
       </div>
-      <Wrap className="flex flex-wrap items-center justify-between gap-4 border-t border-rule py-6">
-        <Link href={`/work/${prev.slug}/`} className="inline-flex items-center gap-2 text-ink-2 hover:text-ink">
-          <ArrowLeft size={14} aria-hidden /> {prev.name}
-        </Link>
-        <Link href="/contact/" className="btn btn-primary">
-          {CTA.contact}
-        </Link>
-      </Wrap>
     </footer>
   );
 }

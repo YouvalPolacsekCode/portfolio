@@ -39,7 +39,7 @@ export default function Page() {
 
       <Skim p={p} />
 
-      <Stage title="Run the engine.">
+      <Stage title="Try the kit engine.">
         <Playground />
         <Note>
           <Decision
@@ -66,7 +66,7 @@ export default function Page() {
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <Claim2>
-              <span id="ch-image">One image became every piece, wall and tour.</span>
+              <span id="ch-image">One AI render became every room, wall and tour.</span>
             </Claim2>
           </div>
           <p className="prose-cat hidden lg:col-span-5 lg:col-start-8 lg:block lg:pt-2">

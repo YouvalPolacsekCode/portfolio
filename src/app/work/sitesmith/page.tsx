@@ -20,7 +20,7 @@ const LAYERS: { k: string; person?: boolean }[] = [
 
 export default function Page() {
   return (
-    <World p={p} ledger={<>Live at sitesmith-ai.com. No demo has led to a sale yet.</>}>
+    <World p={p} ledger={<>Live at sitesmith-ai.com. Pre-revenue.</>}>
       {/* Hero: the shopfront street */}
       <section className="pt-10 md:pt-14">
         <Wrap className="grid items-end gap-8 lg:grid-cols-12">
@@ -37,7 +37,7 @@ export default function Page() {
 
       <Skim p={p} />
 
-      <Stage title="Pick a trade." intro={<>Scroll its whole page. A real demo takes 30 to 80 minutes.</>}>
+      <Stage title="Pick a business. See its site." intro={<>Scroll its whole page. A real demo takes 30 to 80 minutes.</>}>
         <SiteViewer />
       </Stage>
 
@@ -46,7 +46,7 @@ export default function Page() {
         <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Claim2>
-              <span id="c2">No source, no fact.</span>
+              <span id="c2">Every fact on a site has a source.</span>
             </Claim2>
             <p className="prose-cat mt-6">Pages point at verified claims by id. A sparse business gets a sparse page, never an invented one.</p>
             <Note minutes={2}>

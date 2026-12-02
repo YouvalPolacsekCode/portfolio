@@ -79,7 +79,7 @@ export default function Page() {
 
       <Skim p={p} />
 
-      <Stage title="Type on either.">
+      <Stage title="Type on either screen.">
         <Mirror />
         <div className="max-w-[64ch]">
           <Note title="Daemon, tmux, keyboard" minutes={3}>

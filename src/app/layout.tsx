@@ -32,12 +32,12 @@ const plexHebrew = IBM_Plex_Sans_Hebrew({
 });
 
 const DESCRIPTION =
-  "Youval Polacsek Works, the independent product studio of Youval Polacsek: home hardware, AI agents, finance software, creative tools and developer tooling, designed and built end to end.";
+  "Youval Polacsek designs and builds complete products: AI agents, web and mobile apps, API integrations and connected hardware, from first idea to running system. Available for freelance builds and partnerships.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: "Youval Polacsek Works",
+    default: "Youval Polacsek · Product builder for AI agents, apps and integrations",
     template: "%s · Youval Polacsek Works",
   },
   description: DESCRIPTION,
@@ -65,9 +65,10 @@ const personLd = {
   "@type": "Person",
   name: ME.name,
   url: SITE_URL,
-  jobTitle: "Independent product engineer",
-  sameAs: [ME.github],
-  knowsAbout: ["Product design", "AI agents", "Full-stack engineering", "Smart home hardware", "Hebrew RTL software"],
+  jobTitle: "Product and solutions engineer",
+  sameAs: [ME.github, ME.linkedin].filter(Boolean),
+  image: `${SITE_URL}/media/about/portrait-800.webp`,
+  knowsAbout: ["Product development", "AI agents", "Web and mobile apps", "API integrations", "Solutions engineering", "Product management", "Smart home hardware", "Hebrew RTL software"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

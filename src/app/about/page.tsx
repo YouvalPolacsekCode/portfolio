@@ -2,21 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Wrap } from "@/components/site/Bits";
-import { Seal } from "@/components/house/Seal";
+import { Portrait } from "@/components/site/Portrait";
 import { GUEST } from "@/lib/fonts";
 import { CTA, ME } from "@/lib/site";
 import { bySlug, type Slug } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Youval Polacsek designs, architects, builds and deploys complete products, and by day leads a Customer Solutions Engineering team.",
+  description: "Youval Polacsek bridges product vision and technical execution: solutions engineering, product management, technical account management and engineering team leadership.",
   alternates: { canonical: "./" },
 };
 
-const TAKE_ON = [
-  { t: "Freelance builds", b: "A product or tool, from the first decision to the running system." },
-  { t: "Partnerships", b: "An idea that needs someone to own the build with you." },
-  { t: "Product roles", b: "Work where product judgement and technical depth are the same job." },
+const DISCIPLINES = [
+  { t: "Solutions engineering", b: "Fitting a product into a customer's real systems, and proving it works there." },
+  { t: "Product management", b: "Deciding what to build, for whom, and what to leave out." },
+  { t: "Technical account management", b: "Keeping complex enterprise customers running, and turning their needs into roadmap." },
+  { t: "Engineering team leadership", b: "Leading a Customer Solutions Engineering team through enterprise integrations and technical strategy." },
+];
+
+// One layer of the job, and the work on this site that shows it.
+const BRIDGE: { k: string; b: string; slug: Slug }[] = [
+  { k: "Product vision", b: "A business model where the customer sees the finished website before paying.", slug: "sitesmith" },
+  { k: "Design", b: "Answers performed as typography, a different style for every reply.", slug: "kinetic" },
+  { k: "Architecture", b: "A budget that locks before an AI call can overspend, tested under concurrency.", slug: "eon" },
+  { k: "Execution", b: "Hardware in homes, updated through a test home first, with automatic rollback.", slug: "ziggy" },
 ];
 
 // The guest display faces, one per product (src/lib/fonts.ts).
@@ -38,69 +47,107 @@ export default function About() {
     <>
       <Wrap className="grid gap-8 pt-12 pb-12 md:pt-20 md:pb-20 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
-          <p className="t-label text-ink-3">Youval Polacsek</p>
-          <h1 className="t-display-xl mt-4 max-w-[10ch]">About.</h1>
-          <div className="prose-cat mt-6 md:mt-10">
-            <p>I design, architect, build and deploy complete products, on my own.</p>
-            <p>By day I lead a Customer Solutions Engineering team at a global B2B marketing-technology SaaS company.</p>
-            <p>Years across solutions engineering, product management and technical account management.</p>
+          <Portrait className="mb-6 w-28 sm:w-36 lg:hidden" sizes="144px" priority />
+          <p className="t-label text-ink-3">About</p>
+          <h1 className="t-display-xl mt-4 max-w-[12ch]">{ME.name}.</h1>
+          <p className="t-lead mt-6 max-w-[40ch] text-ink md:mt-8">
+            I bridge product vision and technical execution: I take ambitious ideas from concept to tested, production-ready systems.
+          </p>
+          <div className="prose-cat mt-6 md:mt-8">
+            <p>
+              My career has run through the places where products meet the people who use them: solutions engineering, product management and technical
+              account management.
+            </p>
+            <p>
+              Today I lead a Customer Solutions Engineering team at a global B2B marketing technology SaaS company, driving complex enterprise integrations,
+              technical strategy and cross-functional execution.
+            </p>
+            <p>
+              Outside that role I design, architect, build and deploy complete products on my own: AI agents, developer tools, financial software, creative
+              engines and home hardware. <Link href="/work/">Ten of them</Link> are on this site.
+            </p>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/services/" className="btn btn-primary no-underline">
+              {CTA.services} <ArrowRight size={14} aria-hidden />
+            </Link>
+            <Link href="/method/" className="link">
+              How I build with AI
+            </Link>
           </div>
         </div>
-        <aside className="flex items-start gap-5 lg:col-span-4 lg:col-start-9 lg:block lg:pt-6" aria-label="Seal and whereabouts">
-          <div className="hidden lg:block">
-            <Seal size={220} />
-          </div>
-          <div aria-hidden className="shrink-0 lg:hidden">
-            <Seal size={112} />
-          </div>
-          <dl className="grid min-w-0 gap-3 lg:mt-10 lg:gap-4">
+        <aside className="grid content-start gap-5 lg:col-span-4 lg:col-start-9 lg:pt-4" aria-label="Photo and links">
+          <Portrait className="hidden lg:block" sizes="360px" />
+          <dl className="grid min-w-0 content-start gap-3">
             <div className="border-t border-rule pt-3">
               <dt className="t-label text-ink-3">Based in</dt>
-              <dd className="mt-1">
-                {ME.location}. English and Hebrew.
-              </dd>
+              <dd className="mt-1">{ME.location}. English and Hebrew.</dd>
             </div>
             <div className="border-t border-rule pt-3">
-              <dt className="t-label text-ink-3">Practice</dt>
-              <dd className="mt-1">
-                Independent. Every <Link href="/work/" className="link">work</Link> here is mine.
+              <dt className="t-label text-ink-3">Elsewhere</dt>
+              <dd className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                {ME.linkedin && (
+                  <a href={ME.linkedin} className="link inline-flex items-center gap-1" rel="me">
+                    LinkedIn <ArrowUpRight size={13} aria-hidden />
+                  </a>
+                )}
+                <a href={ME.github} className="link inline-flex items-center gap-1" rel="me">
+                  GitHub <ArrowUpRight size={13} aria-hidden />
+                </a>
+                <a href={`mailto:${ME.email}`} className="link">
+                  Email
+                </a>
               </dd>
             </div>
           </dl>
         </aside>
       </Wrap>
 
-      <section aria-labelledby="take-h" className="border-t border-rule bg-plate py-10 md:py-24">
+      <section aria-labelledby="career-h" className="border-t border-rule py-10 md:py-20">
         <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
-            <h2 id="take-h" className="t-h2 max-w-[14ch]">
-              What I take on.
-            </h2>
-          </div>
-          <div className="lg:col-span-8">
-            <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
-              {TAKE_ON.map((x) => (
-                <li key={x.t}>
-                  <div className="border-t border-ink pt-3">
-                    <h3 className="text-[1.15rem] font-[560]">{x.t}</h3>
-                    <p className="mt-1 text-ink-2 md:mt-2">{x.b}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap items-center gap-5 md:mt-10">
-              <Link href="/contact/" className="btn btn-primary no-underline">
-                {CTA.contact} <ArrowRight size={14} aria-hidden />
-              </Link>
-              <a href={ME.github} className="link inline-flex items-center gap-1.5">
-                GitHub <ArrowUpRight size={14} aria-hidden />
-              </a>
-            </div>
-          </div>
+          <h2 id="career-h" className="t-h2 max-w-[14ch] lg:col-span-4">
+            Four disciplines, one job.
+          </h2>
+          <ul className="grid gap-px bg-rule sm:grid-cols-2 lg:col-span-8">
+            {DISCIPLINES.map((x) => (
+              <li key={x.t} className="bg-paper py-4 sm:p-5">
+                <h3 className="text-[1.1rem] font-[560]">{x.t}</h3>
+                <p className="mt-1 text-ink-2">{x.b}</p>
+              </li>
+            ))}
+          </ul>
         </Wrap>
       </section>
 
-      <section aria-labelledby="colophon-h" className="border-t border-rule py-10 md:py-24">
+      <section aria-labelledby="bridge-h" className="border-t border-rule bg-plate py-10 md:py-20">
+        <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <h2 id="bridge-h" className="t-h2 max-w-[16ch]">
+              From the idea to the running system.
+            </h2>
+            <p className="mt-3 max-w-[36ch] text-ink-2">Each layer, and a work on this site that shows it.</p>
+          </div>
+          <ol className="lg:col-span-8">
+            {BRIDGE.map((x) => {
+              const w = bySlug(x.slug);
+              return (
+                <li key={x.k} className="border-t border-rule">
+                  <Link href={`/work/${x.slug}/`} className="group grid gap-1 py-4 sm:grid-cols-[11rem_1fr_auto] sm:items-baseline sm:gap-6">
+                    <span className="font-[560] text-ink">{x.k}</span>
+                    <span className="text-ink-2">{x.b}</span>
+                    <span className="inline-flex items-center gap-2 text-[0.95rem] font-[540] text-ink">
+                      {w.name} <ArrowRight size={13} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </Wrap>
+      </section>
+
+
+      <section aria-labelledby="colophon-h" className="hidden border-t border-rule py-10 md:block md:py-24">
         <Wrap className="grid gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <h2 id="colophon-h" className="t-label text-ink">

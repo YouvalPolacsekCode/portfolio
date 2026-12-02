@@ -19,7 +19,7 @@ type Practice = { claim: string; art: ReactNode };
 // Five practices the pipeline above does not already show. Each excerpt is quoted from the file named, trimmed.
 const PRACTICES: Practice[] = [
   {
-    claim: "Green means tested the way a user meets it.",
+    claim: "Tests run the way a real user meets the product.",
     art: (
       <Artefact kind="Test rig, header comment" path="jeff-web/playwright.config.ts">
         {'// `devices["Pixel 7"]`, not a narrow window. [...] '}
@@ -28,7 +28,7 @@ const PRACTICES: Practice[] = [
     ),
   },
   {
-    claim: "A model swap is an experiment with the bar set first.",
+    claim: "Changing the AI model is an experiment, with the pass mark set first.",
     art: (
       <Artefact kind="Eval report, verdict" path="jeff/reports/2026-10-29-haiku-ab/REPORT.md">
         {"5.5 is better overall (79% vs 58% pass, sign test p<0.01) [...]\nbut 16 cases regress persistently (re-run 3x each).\n"}
@@ -37,7 +37,7 @@ const PRACTICES: Practice[] = [
     ),
   },
   {
-    claim: "Audits say what is verified, then become tests.",
+    claim: "Audits separate what is verified from guesses, then become tests.",
     art: (
       <Artefact kind="Audit, method" path="jeff/reports/2026-11-21-deep-audit.md">
         <Mark>Labels. V = verified in data or code. H = hypothesis.</Mark>
@@ -121,10 +121,15 @@ export default function Method() {
 
       <section aria-label="Next" className="border-t border-rule bg-plate py-8 md:py-16">
         <Wrap className="flex flex-wrap items-center justify-between gap-5">
-          <p className="t-h3 max-w-[24ch] text-[1.35rem] md:text-[1.75rem]">See it applied, product by product.</p>
-          <Link href="/work/" className="btn btn-primary no-underline">
-            See the work <ArrowRight size={14} aria-hidden />
-          </Link>
+          <p className="t-h3 max-w-[24ch] text-[1.35rem] md:text-[1.75rem]">The same method, applied to your product.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/contact/" className="btn btn-primary no-underline">
+              Start a project <ArrowRight size={14} aria-hidden />
+            </Link>
+            <Link href="/work/" className="link">
+              See the work
+            </Link>
+          </div>
         </Wrap>
       </section>
     </>

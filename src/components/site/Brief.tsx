@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ME } from "@/lib/site";
 
-const KINDS = ["Freelance build", "Partnership", "Product role", "Something else"];
+const KINDS = ["Product build", "AI agent or automation", "Web or mobile app", "Integration or internal tool", "Prototype or MVP", "Partnership or role", "Something else"];
 
 /**
  * The site is static, so the brief composes an email in the visitor's own
@@ -34,7 +34,7 @@ export function Brief() {
   return (
     <form onSubmit={submit} noValidate className="border border-rule bg-plate p-5 md:p-8" aria-describedby="brief-note">
       <fieldset>
-        <legend className="font-[560]">What kind of work?</legend>
+        <legend className="font-[560]">What do you need?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {KINDS.map((k) => (
             <label
@@ -93,7 +93,17 @@ export function Brief() {
         Open in my email app
       </button>
       <p id="brief-note" className="mt-4 text-sm text-ink-2" role="status">
-        {sent ? "Your email app should have opened with the message ready to send." : "This opens your email app with the message filled in. Nothing is stored here."}
+        {sent ? (
+          <>
+            Your email app should have opened with the message ready. Nothing opened? Write to{" "}
+            <a className="link" href={`mailto:${ME.email}`}>
+              {ME.email}
+            </a>
+            .
+          </>
+        ) : (
+          "This opens your email app with the message filled in. Nothing is stored here."
+        )}
       </p>
     </form>
   );

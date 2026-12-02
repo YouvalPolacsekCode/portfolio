@@ -11,12 +11,25 @@ import { asset } from "@/lib/site";
  * phones stand in pairs, and products without captures are set in type. The
  * hallmark is stamped in the corner, the way a maker marks a piece.
  */
-export function Plate({ p, priority = false, sizes = "50vw", className = "" }: { p: Product; priority?: boolean; sizes?: string; className?: string }) {
+export function Plate({
+  p,
+  priority = false,
+  sizes = "50vw",
+  className = "",
+  art = false,
+}: {
+  p: Product;
+  priority?: boolean;
+  sizes?: string;
+  className?: string;
+  /** Use the art-directed plate even where a hero still exists. */
+  art?: boolean;
+}) {
   const pl = p.plate;
   // A still of the case's own hero (scripts/plates.mjs). When it exists it is
   // the plate, so the register preview and the hero are the same picture.
   const hero = `plates/${p.slug}`;
-  if (hero in manifest) {
+  if (!art && hero in manifest) {
     return (
       <div data-product={p.slug} className={`relative aspect-[16/10] overflow-hidden ${className}`}>
         <Img k={hero} alt={p.coverAlt} sizes={sizes} priority={priority} className="absolute inset-0 h-full w-full object-contain object-center" />
@@ -48,7 +61,7 @@ export function Plate({ p, priority = false, sizes = "50vw", className = "" }: {
           </p>
         </div>
       )}
-      <Hallmark size={22} className="absolute end-[3%] bottom-[4%] text-ink opacity-60" />
+      <span aria-hidden className="absolute end-[3%] bottom-[4%] text-ink"><Hallmark size={22} /></span>
     </div>
   );
 }

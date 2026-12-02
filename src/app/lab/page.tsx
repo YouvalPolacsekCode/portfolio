@@ -17,11 +17,11 @@ export default function Lab() {
       <Wrap className="pt-10 pb-8 md:pt-16 md:pb-10">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div className="lg:col-span-7">
-            <p className="t-label text-ink-3">L · The Bench</p>
+            <p className="t-label text-ink-3">Lab · Experiments</p>
             <h1 className="t-display-xl mt-4">The Bench</h1>
           </div>
           <div className="lg:col-span-5">
-            <p className="t-lead max-w-[40ch] text-ink-2">One question each, and where it went.</p>
+            <p className="t-lead max-w-[40ch] text-ink-2">Small experiments, each testing one idea. Several grew into the products on this site.</p>
             <p className="t-label mt-3 text-ink-3">
               {LAB.length} entries · {count("graduated")} graduated · {count("running")} running · {count("shelved")} shelved
             </p>

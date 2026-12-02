@@ -123,7 +123,7 @@ export default function Page() {
       <Chapter
         id="c2"
         className="bg-plate"
-        title="Preview equals export, right to left."
+        title="What you preview is what you export, Hebrew included."
         note={
           <Note title="One renderer for both">
             <Decision
@@ -152,7 +152,7 @@ export default function Page() {
       <Chapter
         id="c3"
         className="hidden md:block"
-        title="Cheap eyes first, the model second."
+        title="Cheap checks first, the AI model second."
         note={
           <Note title="Pipeline and shipping">
             <p>

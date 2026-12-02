@@ -62,7 +62,7 @@ function Section({ id, title, note, children, className = "" }: { id: string; ti
 
 export default function Page() {
   return (
-    <World p={p} ledger="Live with three brains. Still open: no cost cap on the oracle, phone voice sync unconfirmed.">
+    <World p={p} ledger="Live with three AI sources: my assistant, a product expert and an oracle.">
       {/* Hero: a specimen sheet of signatures */}
       <header className="pt-8 pb-8 md:pt-14 md:pb-24">
         <Wrap>
@@ -128,7 +128,7 @@ export default function Page() {
         <Wrap>
           <Mark />
           <Claim2 id="ch-brains" className={head}>
-            Any brain plugs in with a key.
+            Any AI plugs in with a key.
           </Claim2>
           <ul className="mt-12 grid grid-cols-3 gap-5">
             {SURFACES.map((x) => (

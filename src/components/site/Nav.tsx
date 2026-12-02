@@ -11,6 +11,7 @@ import { useTrap } from "./useTrap";
 
 const LINKS = [
   { href: "/work/", label: "Works", count: WORK.length },
+  { href: "/services/", label: "Services" },
   { href: "/lab/", label: "Lab" },
   { href: "/method/", label: "Method" },
   { href: "/about/", label: "About" },
@@ -56,13 +57,13 @@ export function Nav() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-5 md:flex lg:gap-7">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 aria-current={active(l.href) ? "page" : undefined}
-                className={`text-[0.95rem] transition-colors hover:text-ink ${active(l.href) ? "text-ink" : "text-ink-2"}`}
+                className={`text-[0.95rem] whitespace-nowrap transition-colors hover:text-ink ${active(l.href) ? "text-ink" : "text-ink-2"}`}
               >
                 {l.label}
                 {l.count && <sup className="num ms-0.5 text-[0.62rem] text-ink-3">{l.count}</sup>}
@@ -76,15 +77,15 @@ export function Nav() {
             >
               Cmd K
             </button>
-            <Link href="/contact/" className="text-[0.95rem] font-[560] underline decoration-rule-strong underline-offset-4 hover:decoration-ink">
-              Contact
+            <Link href="/contact/" className="btn btn-primary !px-4 !py-2 text-[0.92rem]">
+              Start a project
             </Link>
           </div>
 
           <div className="flex items-center gap-1 md:hidden">
-            <button type="button" onClick={() => setPalette(true)} className="t-label px-2 py-2 text-ink-2" aria-label="Jump, open the jump list">
-              Jump
-            </button>
+            <Link href="/contact/" className="t-label px-2 py-2 font-[600] text-ink underline decoration-rule-strong underline-offset-4">
+              Contact
+            </Link>
             <button
               type="button"
               className="-me-2 grid size-10 place-items-center"
@@ -150,6 +151,7 @@ function Palette({ onClose }: { onClose: () => void }) {
     return [
       ...WORK.map((p) => ({ label: p.name, hint: p.kind, code: p, run: go(`/work/${p.slug}/`) })),
       { label: "All works", hint: "Register", run: go("/work/") },
+      { label: "What I build for clients", hint: "Services", run: go("/services/") },
       { label: "The Bench", hint: "Lab", run: go("/lab/") },
       { label: "How I build with AI", hint: "Method", run: go("/method/") },
       { label: "About Youval", hint: "About", run: go("/about/") },

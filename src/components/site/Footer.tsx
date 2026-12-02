@@ -30,6 +30,7 @@ export function Footer() {
           <p className="t-label text-ink-3">Elsewhere</p>
           <ul className="mt-4 space-y-2 text-ink-2">
             {[
+              ["/services/", "Services"],
               ["/lab/", "The Bench"],
               ["/method/", "Method"],
               ["/about/", "About"],
@@ -40,6 +41,13 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            {ME.linkedin && (
+              <li>
+                <a href={ME.linkedin} className="inline-flex items-center gap-1 hover:text-ink" rel="me">
+                  LinkedIn <ArrowUpRight size={13} aria-hidden />
+                </a>
+              </li>
+            )}
             <li>
               <a href={ME.github} className="inline-flex items-center gap-1 hover:text-ink" rel="me">
                 GitHub <ArrowUpRight size={13} aria-hidden />
